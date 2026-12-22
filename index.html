@@ -786,6 +786,14 @@ dialog{background:#0f0b18;border-color:var(--line2)}
 @keyframes rwFall{to{transform:translateY(260px) rotate(540deg);opacity:0}}
 @media (max-width:760px){.rw:not(.rw-hist){right:12px;left:12px;width:auto;bottom:calc(96px + env(safe-area-inset-bottom))}}
 @media (prefers-reduced-motion:reduce){.rw-bar i{animation:none}}
+
+.ev.cont{opacity:.78;border-style:dashed}
+#evDlg .row>.field,.row>.field{min-width:0}
+#evDlg input[type=date],#evDlg input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;width:100%;max-width:100%;box-sizing:border-box;min-height:42px;text-align:left}
+#evDlg input::-webkit-date-and-time-value{text-align:left}
+#evDlg button:focus:not(:focus-visible){outline:none}
+@media (max-width:640px){dialog .dacts{flex-wrap:wrap;gap:8px}dialog .dacts .sp{display:none}dialog .dacts>button{flex:1 1 0;min-width:0;padding-left:8px;padding-right:8px;white-space:nowrap}
+#evDateRow{grid-template-columns:1fr}#evDlg #evMode{display:grid;grid-template-columns:1fr 1fr}#evDlg #evMode button{text-align:center}}
 </style>
 </head>
 <body>
@@ -912,7 +920,7 @@ dialog{background:#0f0b18;border-color:var(--line2)}
   <div class="field"><label>Type</label><div class="seg lq wrapseg" id="evType"></div></div>
   <div class="field" id="evSportBox"><label>Sport</label><div class="seg lq wrapseg" id="evSport"></div></div>
   <div class="field"><label>Intitulé <span style="text-transform:none;letter-spacing:0">(facultatif)</span></label><input name="title" placeholder="ex. Salle dos / biceps" autocomplete="off"></div>
-  <div class="row">
+  <div class="row" id="evDateRow">
     <div class="field"><label>Date</label><input type="date" name="date" required></div>
     <div class="field"><label>Créneau</label><div class="seg lq" id="evMode"></div></div>
   </div>
@@ -1406,6 +1414,8 @@ const evs=()=>DB.tasks.filter(x=>x.kind==='event'&&!x.deleted);
 const offDays=()=>new Set(DB.tasks.filter(x=>x.kind==='off'&&!x.deleted).map(x=>x.date));
 const toMin=s=>+s.slice(0,2)*60+ +s.slice(3,5);
 const fromMin=m=>{m=Math.max(0,Math.min(1439,m));return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const ZR={matin:[0,540],matinee:[540,720],midi:[720,840],aprem:[840,1020],soir:[1020,1440]};
+const inZone=(e,k)=>{if(e.zone===k)return true;if(!e.start||!e.end)return false;const a=toMin(e.start),b=toMin(e.end),r=ZR[k];return a<r[1]&&b>r[0]};
 const zoneOf=s=>{const m=toMin(s);return m<540?'matin':m<720?'matinee':m<840?'midi':m<1020?'aprem':'soir'};
 const evLabel=e=>e.title||(e.type==='sport'&&SPT[e.sport]?SPT[e.sport].l:(EVT[e.type]||EVT.perso).l);
 const evColor=e=>e.type==='sport'&&SPT[e.sport]?SPT[e.sport].c:(EVT[e.type]||EVT.perso).c;
@@ -1418,15 +1428,15 @@ const saveAG=()=>{localStorage.setItem('focus.ag',JSON.stringify({mode:AG.mode})
 const shown=e=>!AF.off.includes('t:'+e.type)&&!(e.type==='sport'&&AF.off.includes('s:'+e.sport));
 const isMobile=()=>matchMedia('(max-width:760px)').matches;
 function cellData(d,z,OFF){
-  const all=evs().filter(e=>e.date===d&&e.zone===z.k).sort((a,b)=>(a.start?1:0)-(b.start?1:0)||(a.start||'').localeCompare(b.start||''));
+  const all=evs().filter(e=>e.date===d&&inZone(e,z.k)).sort((a,b)=>(a.start?1:0)-(b.start?1:0)||(a.start||'').localeCompare(b.start||''));
   const items=all.filter(shown);
-  const work=!!WORKZ[z.k]&&isWeekday(d)&&!OFF.has(d)&&!AF.off.includes('t:travail')&&!all.some(e=>!e.start);
+  const work=!!WORKZ[z.k]&&isWeekday(d)&&!OFF.has(d)&&!AF.off.includes('t:travail')&&!all.some(e=>!e.start||(toMin(e.start)<=ZR[z.k][0]&&toMin(e.end||e.start)>=Math.min(ZR[z.k][1],z.k==='soir'?1140:ZR[z.k][1])));
   return {items,work};
 }
-function evChip(e){return `<div class="ev ${e.start?'':'full'}" draggable="true" data-ev="${esc(e.id)}" style="--ec:${evColor(e)};view-transition-name:${vtn(e.id)}" title="${esc(evLabel(e))}${e.start?' · '+e.start+(e.end?'–'+e.end:''):''}"><span class="ei">${evIcon(e)}</span><span class="et">${esc(evLabel(e))}</span>${e.start?`<span class="eh">${e.start}${e.end?' – '+e.end:''}</span>`:''}</div>`}
+function evChip(e,cont){return `<div class="ev ${e.start?'':'full'} ${cont?'cont':''}" draggable="true" data-ev="${esc(e.id)}" style="--ec:${evColor(e)};${cont?'':`view-transition-name:${vtn(e.id)}`}" title="${esc(evLabel(e))}${e.start?' · '+e.start+(e.end?'–'+e.end:''):''}"><span class="ei">${evIcon(e)}</span><span class="et">${cont?'↳ ':''}${esc(evLabel(e))}</span>${e.start?`<span class="eh">${e.start}${e.end?' – '+e.end:''}</span>`:''}</div>`}
 const workChip=z=>`<div class="ev work full" style="--ec:${EVT.travail.c}" title="Travail (automatique)"><span class="ei">💼</span><span class="et">Travail</span><span class="eh">${WORKZ[z.k]}</span></div>`;
 function cellHTML(d,z,OFF,today){const {items,work}=cellData(d,z,OFF);
-  return `<div class="cell ${OFF.has(d)?'off':''} ${d===today?'today':''}" data-date="${d}" data-zone="${z.k}">${work?workChip(z):''}${items.map(evChip).join('')}<button class="cadd" data-addev="1" data-date="${d}" data-zone="${z.k}" title="Ajouter une activité">+</button></div>`}
+  return `<div class="cell ${OFF.has(d)?'off':''} ${d===today?'today':''}" data-date="${d}" data-zone="${z.k}">${work?workChip(z):''}${items.map(e=>evChip(e,e.zone!==z.k)).join('')}<button class="cadd" data-addev="1" data-date="${d}" data-zone="${z.k}" title="Ajouter une activité">+</button></div>`}
 function offBtn(d,OFF){const on=OFF.has(d);return `<button class="offbtn ${on?'on':''}" data-off="${d}" title="${on?'Retirer les congés':'Marquer ce jour en congés'}">🏖 ${on?'En congés':'Congés'}</button>`}
 function renderAgenda(){
   if(!$('agGrid'))return;
@@ -1471,7 +1481,7 @@ function openEv(e,preset={}){
   EVD={type:e.type||preset.type||'perso',sport:e.sport||preset.sport||'muscu',mode:e.start?'time':(preset.mode||'zone'),zone:e.zone||preset.zone||'soir'};
   f.id.value=e.id||'';f.title.value=e.title||'';f.date.value=e.date||preset.date||ymd(new Date());f.start.value=e.start||'';f.end.value=e.end||'';
   $('evTitle').textContent=e.id?'Modifier l\'activité':(EVD.type==='sport'?'Nouvelle séance':'Nouvelle activité');$('evDel').hidden=!e.id;
-  renderEvForm();$('evDlg').showModal();requestAnimationFrame(()=>document.querySelectorAll('#evDlg .seg.lq').forEach(liquid));
+  renderEvForm();$('evDlg').showModal();try{document.activeElement&&document.activeElement.blur()}catch(e){}requestAnimationFrame(()=>document.querySelectorAll('#evDlg .seg.lq').forEach(liquid));
 }
 function renderEvForm(){
   $('evType').innerHTML=Object.entries(EVT).map(([k,t])=>`<button type="button" data-evtype="${k}" data-color="${t.c}" class="${EVD.type===k?'on':''}">${t.i} ${t.l}</button>`).join('');
@@ -1635,7 +1645,7 @@ function taskRow(t){const today=ymd(new Date()),late=t.due<today;
 function dayCard(d,isToday,OFF){
   const dt=new Date(d+'T12:00'),off=OFF.has(d),cz=isToday?zoneOf(hmNow()):null;
   const rows=ZONES.map(z=>{const {items,work}=cellData(d,z,OFF);if(!items.length&&!work&&z.k!==cz)return '';
-    return `<div class="tz ${z.k===cz?'now':''}"><div class="zl"><b>${z.l}</b><small>${z.s}</small></div><div class="chips">${work?workChip(z):''}${items.map(evChip).join('')}${!items.length&&!work?'<span class="dy-empty">Libre</span>':''}</div></div>`}).join('');
+    return `<div class="tz ${z.k===cz?'now':''}"><div class="zl"><b>${z.l}</b><small>${z.s}</small></div><div class="chips">${work?workChip(z):''}${items.map(e=>evChip(e,e.zone!==z.k)).join('')}${!items.length&&!work?'<span class="dy-empty">Libre</span>':''}</div></div>`}).join('');
   const ts=dayTasks(d),load=ts.reduce((a,t)=>a+(t.dur||0),0);
   return `<section class="glass dy-day ${isToday?'today':''} ${off?'off':''}">
    <div class="dy-hd"><h2>${isToday?"Aujourd'hui":'Demain'}</h2><span>${dt.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</span><span class="badge ${off?'off':''}">${off?'🏖 Congés':isWeekday(d)?'Jour travaillé':'Week-end'}</span></div>
