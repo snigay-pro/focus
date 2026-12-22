@@ -701,6 +701,52 @@ dialog{background:#0f0b18;border-color:var(--line2)}
   .lf-band .lf-mini:not(.lf-sport){flex-direction:row;align-items:center}.lf-band .lf-mini:not(.lf-sport) .lf-mh{flex:1}.lf-band .lf-mini:not(.lf-sport) .lf-tog{margin:0;width:auto;padding:12px 18px}
 }
 .lf-band .lf-sport,.lf-band .lf-water{grid-column:auto!important;grid-row:auto!important}
+/* ===== Créatine : gélule ===== */
+.lf-crea{align-items:center;text-align:center}
+.lf-crea .lf-mh{align-self:stretch}
+.caps{position:relative;display:block;margin:8px auto 4px;width:84px;height:164px;border-radius:42px;border:0;padding:0;cursor:pointer;overflow:hidden;flex:none;
+  background:linear-gradient(180deg,#3b3252 0 50%,#231c33 50% 100%);
+  box-shadow:inset 0 0 0 1.5px rgba(196,170,255,.22),inset 0 -14px 24px rgba(0,0,0,.35),0 20px 34px -18px rgba(0,0,0,.9);
+  transition:transform .4s cubic-bezier(.3,1.6,.5,1),box-shadow .35s,background .35s}
+.caps::before{content:"";position:absolute;left:14px;top:14px;width:13px;height:58%;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,0));pointer-events:none}
+.caps::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 1px);height:2px;background:rgba(0,0,0,.35);pointer-events:none}
+.caps:hover{transform:rotate(-8deg) scale(1.04);box-shadow:inset 0 0 0 1.5px rgba(255,160,74,.5),inset 0 -14px 24px rgba(0,0,0,.35),0 24px 40px -18px rgba(255,106,26,.45)}
+.caps:active{transform:scale(.94)}
+.caps .ck{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:700;z-index:2;
+  background:#41d69a;color:#03281a;box-shadow:0 0 0 4px rgba(65,214,154,.25),0 6px 18px rgba(0,0,0,.4);transform:scale(0);transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
+.caps.on{background:linear-gradient(180deg,#ffa04a 0,#ff6a1a 50%,#f3effa 50%,#d9d2ea 100%);box-shadow:0 0 0 2px rgba(65,214,154,.55),inset 0 -14px 24px rgba(0,0,0,.18),0 0 44px rgba(255,120,40,.45)}
+.caps.on .ck{transform:scale(1)}
+.caps.pop{animation:capsPop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes capsPop{30%{transform:scale(1.12) rotate(-10deg)}60%{transform:scale(.96) rotate(4deg)}}
+.caps-l{display:flex;flex-direction:column;gap:3px;margin-top:6px}
+.caps-l b{font-size:14px;font-weight:600}
+.caps-l span{font-size:12px;color:var(--muted)}
+.lf-crea:has(.caps.on) .caps-l b{color:#8ff0c6}
+/* ===== Eau : plus rempli ===== */
+.lf-band .lf-wbody{grid-template-columns:104px minmax(0,1fr);align-items:center;height:100%}
+.lf-band .glass-svg{width:104px;height:134px}
+.lf-band .lf-wnum b{font-size:44px}
+.lf-segs.two{grid-template-columns:repeat(5,1fr);gap:6px;margin:4px 0 10px}
+.lf-segs.two i{height:16px;border-radius:6px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(127,208,255,.12)}
+.lf-segs.two i.on{background:linear-gradient(180deg,#a9e1ff,#3a8ff0);box-shadow:0 0 12px rgba(79,184,255,.45)}
+.lf-left{font-size:12.5px;color:var(--muted);margin-bottom:12px}.lf-left b{color:#bfe6ff;font-weight:600}
+.lf-band .lf-wbtns button{padding:9px 13px}
+@media (max-width:760px){
+  .lf-band .lf-crea{flex-direction:row!important;align-items:center;text-align:left;gap:16px}
+  .lf-band .lf-crea .lf-mh{flex:1;align-self:center}
+  .caps{width:132px;height:54px;border-radius:27px;margin:0;background:linear-gradient(90deg,#3b3252 0 50%,#231c33 50% 100%)}
+  .caps.on{background:linear-gradient(90deg,#ffa04a 0,#ff6a1a 50%,#f3effa 50%,#d9d2ea 100%)}
+  .caps::before{left:14px;top:9px;width:55%;height:9px}
+  .caps::after{left:calc(50% - 1px);right:auto;top:0;bottom:0;width:2px;height:auto}
+  .caps .ck{width:30px;height:30px;margin:-15px 0 0 -15px;font-size:15px}
+  .lf-crea .caps-l{display:none}
+}
+.lf-score .lf-week .d.sel i{box-shadow:none}
+.lf-swk{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:14px;background:rgba(65,214,154,.06);border:1px solid rgba(65,214,154,.15)}
+.lf-swk b{font-family:var(--mono);font-size:24px;margin-right:4px;color:#8ff0c6}.lf-swk small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.lf-swd{display:flex;gap:6px}.lf-swd i{flex:1;height:8px;border-radius:5px;background:rgba(255,255,255,.08)}
+.lf-swd i.on{background:#41d69a;box-shadow:0 0 8px rgba(65,214,154,.5)}.lf-swd i.plan{background:transparent;box-shadow:inset 0 0 0 1.5px #41d69a}.lf-swd i.t{outline:1px solid rgba(255,255,255,.4);outline-offset:2px}
+.lf-swk .btn{align-self:flex-start}
 </style>
 </head>
 <body>
@@ -1522,13 +1568,16 @@ function renderLife(){
      <div class="lf-week" title="7 derniers jours">${days.map(x=>{const s=lifeScore(x).score;return `<div class="d ${x===d?'sel':''}" title="${new Date(x+'T12:00').toLocaleDateString('fr-FR',{weekday:'long'})} : ${s}"><em>${s||''}</em><i style="height:${Math.max(4,s*.5)}px;background:${s?scoreColor(s):''}"></i><span>${new Date(x+'T12:00').toLocaleDateString('fr-FR',{weekday:'narrow'})}</span></div>`}).join('')}</div></section>`;
   $('lfWaterBox').innerHTML=`<section class="glass lf-card lf-water"><div class="lf-wbody">${glassSVG(ml/LIFE_GOAL,'life')}
        <div><div class="lf-wh">💧 Eau <span class="pts">${S.parts[0].v}/50</span></div><div class="lf-wnum"><b>${gl}</b><span>/ ${LIFE_GOAL/GLASS} verres · ${(ml/1000).toFixed(2).replace('.',',')} L / 2,5 L</span></div>
-         <div class="lf-segs">${[...Array(LIFE_SEGS)].map((_,i)=>`<i class="${i<onS?'on':''}"></i>`).join('')}</div>
+         <div class="lf-segs two">${[...Array(LIFE_SEGS)].map((_,i)=>`<i class="${i<gl?'on':''}" title="Verre ${i+1}"></i>`).join('')}</div>
+         <div class="lf-left">${ml>=LIFE_GOAL?'✓ Objectif atteint, bravo':'Encore <b>'+((LIFE_GOAL-ml)/1000).toFixed(2).replace('.',',')+' L</b> pour l\'objectif'}</div>
          <div class="lf-wbtns"><button class="main" data-water="${GLASS}">＋ Verre</button><button data-water="500">＋ 0,5 L</button><button class="ghost" data-water="undo" title="Annuler le dernier ajout">↺</button></div></div></div></section>`;
-  $('lfCreaBox').innerHTML=`<section class="glass lf-card lf-mini"><div class="lf-mh">💊 Créatine <span class="pts">${S.parts[1].v}/25</span></div>
-     <button class="lf-tog ${L.crea?'on':''}" data-ltog="crea"><span class="ck">${L.crea?'✓':''}</span>${L.crea?'Prise':'À prendre'}</button></section>`;
+  let cst=0;for(let i=L.crea?0:1;i<400;i++){const x=lifeOf(ymd(addD(new Date(),-i)));if(x&&x.crea)cst++;else break}
+  $('lfCreaBox').innerHTML=`<section class="glass lf-card lf-mini lf-crea"><div class="lf-mh">💊 Créatine <span class="pts">${S.parts[1].v}/25</span></div>
+     <button class="caps ${L.crea?'on':''}" data-ltog="crea" aria-pressed="${!!L.crea}" title="${L.crea?'Annuler la prise':'Valider la prise du jour'}"><span class="ck">✓</span></button>
+     <div class="caps-l">${L.crea?`<b>Prise${L.creaAt?' à '+new Date(L.creaAt).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):''}</b>`:'<b>Touche la gélule</b>'}<span>${cst>1?`🔥 ${cst} jours d'affilée`:'1 dose par jour'}</span></div></section>`;
   $('lfSesBox').innerHTML=`<section class="glass lf-card lf-mini lf-sport"><div class="lf-mh">⚡ Séance <span class="pts">${sp?sp.v+'/25':'repos'}</span></div>
      ${ses.length?ses.map(e=>{const auto=e.ok===undefined,dn=sessDone(e);return `<div class="lf-s"><span class="em">${evIcon(e)}</span><div><div>${esc(evLabel(e))}</div><small>${e.start||ZONES.find(z=>z.k===e.zone).l}</small></div><div class="lf-yn"><button class="yes ${e.ok===true||(auto&&dn)?'on':''}" data-sesok="${esc(e.id)}" data-v="1" title="Faite">✓</button><button class="no ${e.ok===false?'on':''}" data-sesok="${esc(e.id)}" data-v="0" title="Ratée">✗</button></div></div>`}).join('')
-      :`<div class="lf-rest">Pas de séance prévue 😌<button class="btn sm" data-addsport="muscu" data-adate="${d}">+ Planifier</button></div>`}</section>`;
+      :`<div class="lf-rest">Pas de séance prévue 😌<button class="btn sm" data-addsport="muscu" data-adate="${d}">+ Planifier</button></div>`}${(()=>{const w=wkStart(new Date()),a=ymd(w),b=ymd(addD(w,6)),all=evs().filter(e=>e.type==='sport'&&e.date>=a&&e.date<=b),dn=all.filter(sessDone).length;return `<div class="lf-swk"><div><b>${all.length}</b> séance${all.length>1?'s':''} cette semaine<small>${dn} faite${dn>1?'s':''}</small></div><div class="lf-swd">${[...Array(7)].map((_,i)=>{const x=ymd(addD(w,i)),l=all.filter(e=>e.date===x);return `<i class="${l.some(sessDone)?'on':l.length?'plan':''} ${x===d?'t':''}" title="${new Date(x+'T12:00').toLocaleDateString('fr-FR',{weekday:'long'})}"></i>`}).join('')}</div><button class="btn sm" data-tab="sport">Voir le suivi</button></div>`})()}</section>`;
   animGlass($('v-focus'));
 }
 
@@ -1574,7 +1623,7 @@ function renderDay(){
 /* ===== Interactions ===== */
 document.addEventListener('click',e=>{
   const w=e.target.closest('[data-water]');if(w){e.stopPropagation();const d=w.dataset.wday||LD.d;if(w.dataset.water==='undo')undoWater(d);else addWater(d,+w.dataset.water);return}
-  const lt=e.target.closest('[data-ltog]');if(lt){const k=lt.dataset.ltog,L=lifeOf(LD.d)||{};lifeSet(LD.d,{[k]:!L[k]});if(!L[k])toast('Créatine prise 💊');return}
+  const lt=e.target.closest('[data-ltog]');if(lt){const k=lt.dataset.ltog,L=lifeOf(LD.d)||{};lifeSet(LD.d,{[k]:!L[k],...(k==='crea'?{creaAt:!L[k]?Date.now():null}:{})});requestAnimationFrame(()=>{const c=document.querySelector('.caps');if(c){c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),600)}});if(!L[k])toast('Créatine prise 💊');return}
   const so=e.target.closest('[data-sesok]');if(so){const ev=DB.tasks.find(x=>x.id===so.dataset.sesok);if(ev){const v=so.dataset.v==='1';touch(ev,{ok:ev.ok===v?undefined:v})}return}
   const ln=e.target.closest('[data-lnav]');if(ln){const n=+ln.dataset.lnav;const t=ymd(new Date());LD.d=n===0?t:ymd(addD(new Date(LD.d+'T12:00'),n));if(LD.d>t)LD.d=t;vt(renderLife);return}
   const ldy=e.target.closest('[data-lday]');if(ldy){LD.d=ldy.dataset.lday;vt(renderLife);return}
