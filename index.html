@@ -644,6 +644,63 @@ dialog{background:#0f0b18;border-color:var(--line2)}
 .lf-score .lf-week .d.sel i{outline:none;box-shadow:0 0 0 2px rgba(196,170,255,.45)}
 @media (max-width:760px){.lf-strip .lf-mini{grid-column:1/-1;flex-direction:row;align-items:center}.lf-strip .lf-mini .lf-mh{flex:1}.lf-strip .lf-mini .lf-tog{margin:0;width:auto;padding:12px 18px}
   .lf-strip .lf-sport{flex-direction:column;align-items:stretch}.lf-strip .lf-sport .lf-mh{flex:none}}
+/* ===== Barre latérale plus fine ===== */
+@media (min-width:1000px){
+  .wrap{padding-left:calc(204px + 28px + max(0px,env(safe-area-inset-left)))}
+  .top{width:204px;padding:16px 10px 12px;border-radius:22px}
+  .top .logo{font-size:16px;padding:2px 8px 16px;gap:8px}.top .logo i{width:22px;height:22px;border-radius:8px}
+  .top .tabs button{padding:9px 12px;font-size:13.5px;gap:10px;border-radius:12px}
+  .top .tabs .ti{width:18px;font-size:14px}
+  .top .tabs>.ind{border-radius:12px}.top .tabs>.ind::before{left:-10px;top:9px;bottom:9px;width:3px}
+  .top .sync{padding:7px 10px;font-size:11px}.top .ib{padding:8px 10px}.top .ib .lbl{font-size:13px}
+}
+/* ===== Focus : score + notes, puis bandeau Créatine / Séance / Météo / Eau ===== */
+.dc{display:contents}
+.lf-top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+.lf-band{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.1fr) minmax(0,1.35fr) minmax(0,1.5fr);gap:12px;margin-bottom:14px;align-items:stretch}
+.lf-top .lf-card,.lf-band .lf-card,.lf-band .wx,.lf-top .ntc{margin:0;padding:16px 18px}
+.lf-score{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center}
+.lf-score .lf-ring{width:112px!important;height:112px!important}
+.lf-score .lf-ring .c b{font-size:34px}.lf-score .lf-ring .c small{font-size:11px;letter-spacing:0;text-transform:none}
+.lf-sh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.lf-sh h3{margin:0;font-size:16px;font-weight:600}
+.lf-score .lf-mood{margin:0}
+.lf-score .lf-parts{margin:0;gap:6px}.lf-score .lf-part{font-size:12.5px;padding:5px 10px}
+.lf-score .lf-week{height:auto;gap:6px;align-items:flex-end}
+.lf-score .lf-week .d{width:20px;gap:4px;cursor:default}
+.lf-score .lf-week .d em{font-style:normal;font-size:10px;color:var(--dim);height:12px}
+.lf-score .lf-week .d.sel em{color:var(--ink)}
+.lf-score .lf-week .d i{border-radius:4px}
+.lf-score .lf-week .d span{font-size:10px}
+.lf-streak{font-size:12px;color:var(--o2)}
+.lf-top .ntc{display:flex;flex-direction:column}.lf-top .ntc .card-h{margin-bottom:8px}
+.lf-top .ntc textarea{flex:1;min-height:96px}
+.lf-band .lf-mini{display:flex;flex-direction:column;gap:10px}
+.lf-band .lf-mini .lf-tog{margin:auto 0 0;padding:14px 10px;font-size:14px;border-radius:14px}
+.lf-band .lf-water{grid-row:auto}
+.lf-band .lf-wbody{grid-template-columns:78px minmax(0,1fr);gap:14px;margin:0}
+.lf-band .glass-svg{width:78px;height:100px}
+.lf-band .lf-wnum{margin:6px 0 8px;flex-wrap:wrap;gap:4px 6px}.lf-band .lf-wnum b{font-size:34px}.lf-band .lf-wnum span{font-size:12px}
+.lf-band .lf-segs{margin-bottom:10px}
+.lf-band .lf-wbtns{gap:6px}.lf-band .lf-wbtns button{padding:7px 11px;font-size:13px}
+.lf-band .lf-s{padding:7px 9px;grid-template-columns:22px minmax(0,1fr) auto;gap:8px}
+.lf-band .lf-s small{font-size:10.5px}
+.lf-band .lf-yn button{padding:5px 9px}
+.lf-band .lf-rest{margin:auto 0 0;padding:10px;font-size:12.5px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.lf-band .wx-ic{font-size:34px}.lf-band .wx-t{font-size:34px}
+.lf-band .wx-hours{margin-top:10px}.lf-band .wx-h{padding:6px 0;font-size:11px}.lf-band .wx-h b{font-size:14px}
+.lf-band .wx-run{margin-top:10px;font-size:12px;padding:7px 10px}
+.lf-band .wx-meta{margin-top:8px}.lf-band .wx-meta span{font-size:11px;padding:3px 8px}
+.lf-band .card-h{margin-bottom:8px}
+.dy-days{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:1280px){.lf-band{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lf-score{grid-template-columns:auto minmax(0,1fr)}.lf-score .lf-week{grid-column:1/-1;justify-content:flex-start}}
+@media (max-width:900px){.lf-top{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+  .lf-band{grid-template-columns:minmax(0,1fr)}.dy-days{grid-template-columns:minmax(0,1fr)}
+  .lf-score{grid-template-columns:92px minmax(0,1fr);gap:14px}.lf-score .lf-ring{width:92px!important;height:92px!important}.lf-score .lf-ring .c b{font-size:28px}
+  .lf-band .lf-mini:not(.lf-sport){flex-direction:row;align-items:center}.lf-band .lf-mini:not(.lf-sport) .lf-mh{flex:1}.lf-band .lf-mini:not(.lf-sport) .lf-tog{margin:0;width:auto;padding:12px 18px}
+}
+.lf-band .lf-sport,.lf-band .lf-water{grid-column:auto!important;grid-row:auto!important}
 </style>
 </head>
 <body>
@@ -694,12 +751,10 @@ dialog{background:#0f0b18;border-color:var(--line2)}
 
   <main class="view" id="v-focus" hidden>
     <section class="glass dy-hero" id="dyHero"></section>
-    <div class="lf-strip" id="dyLife"></div>
-    <div class="dy-grid"><div class="dy-days" id="dyGrid"></div>
-      <aside class="dy-side">
-        <section class="glass wx" id="wxCard"></section>
-        <section class="glass ntc"><div class="card-h"><h3>Bloc-notes</h3><span class="meta">Synchronisé</span></div><textarea id="noteText" placeholder="Une idée, un nom, un chiffre à retenir…" spellcheck="true"></textarea><div class="ninfo" id="noteInfo"></div></section>
-      </aside></div>
+    <div class="lf-top"><div class="dc" id="lfScoreBox"></div>
+      <section class="glass ntc"><div class="card-h"><h3>Bloc-notes</h3><span class="meta">Synchronisé</span></div><textarea id="noteText" placeholder="Une idée, un nom, un chiffre à retenir…" spellcheck="true"></textarea><div class="ninfo" id="noteInfo"></div></section></div>
+    <div class="lf-band"><div class="dc" id="lfCreaBox"></div><div class="dc" id="lfSesBox"></div><section class="glass wx" id="wxCard"></section><div class="dc" id="lfWaterBox"></div></div>
+    <div class="dy-days" id="dyGrid"></div>
   </main>
 
 
@@ -1455,28 +1510,26 @@ function glassSVG(level,key){const y=Math.round(146-Math.min(1,level)*138),py=LW
   <path d="M22 16 L29 118" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round"/></svg>`}
 const animGlass=root=>requestAnimationFrame(()=>requestAnimationFrame(()=>root.querySelectorAll('.glass-svg .lvl').forEach(g=>g.style.transform=`translateY(${g.dataset.y}px)`)));
 function renderLife(){
-  if(!$('dyLife'))return;
+  if(!$('lfScoreBox'))return;
   const d=ymd(new Date());LD.d=d;const S=lifeScore(d),[em,mood]=scoreMood(S.score),col=scoreColor(S.score);
   const days=[...Array(7)].map((_,i)=>ymd(addD(new Date(),i-6)));
   let streak=0;for(let i=0;i<60;i++){const x=ymd(addD(new Date(),-i));if(lifeScore(x).score>=70)streak++;else if(i>0)break}
   const L=S.L,ml=L.water||0,gl=Math.floor(ml/GLASS),onS=Math.min(LIFE_SEGS,Math.round(ml/LIFE_GOAL*LIFE_SEGS));
   const ses=S.ses.slice().sort((a,b)=>(a.start||'').localeCompare(b.start||'')),sp=S.parts.find(p=>p.k==='sport');
-  $('dyLife').innerHTML=`
-   <section class="glass lf-card lf-score"><div class="lf-ring">${miniRing(S.score/100,104,9,col)}<div class="c"><div><b>${S.score}</b><small>Lifestyle</small></div></div></div>
-     <div class="lf-sc"><div class="lf-mood" style="border-color:${col}55;color:${col}">${em} ${mood}</div>
-       <div class="lf-parts">${S.parts.map(p=>`<span class="lf-part ${p.v===p.max?'ok':''}" title="${p.l}">${p.i} <b>${p.v}/${p.max}</b></span>`).join('')}</div>
-       <div class="lf-week">${days.map(x=>{const s=lifeScore(x).score;return `<div class="d ${x===d?'sel':''}" title="${new Date(x+'T12:00').toLocaleDateString('fr-FR',{weekday:'long'})} : ${s}"><i style="height:${Math.max(4,s*.34)}px;background:${s?scoreColor(s):''}"></i><span>${new Date(x+'T12:00').toLocaleDateString('fr-FR',{weekday:'narrow'})}</span></div>`}).join('')}${streak>1?`<span class="lf-streak">🔥 ${streak} j</span>`:''}</div></div></section>
-   <section class="glass lf-card lf-water"><div class="lf-wbody">${glassSVG(ml/LIFE_GOAL,'life')}
+  $('lfScoreBox').innerHTML=`<section class="glass lf-card lf-score"><div class="lf-ring">${miniRing(S.score/100,112,10,col)}<div class="c"><div><b>${S.score}</b><small>sur 100</small></div></div></div>
+     <div class="lf-sc"><div class="lf-sh"><h3>Lifestyle score</h3><div class="lf-mood" style="border-color:${col}55;color:${col}">${em} ${mood}</div>${streak>1?`<span class="lf-streak">🔥 ${streak} jours à 70+</span>`:''}</div>
+       <div class="lf-parts">${S.parts.map(p=>`<span class="lf-part ${p.v===p.max?'ok':''}">${p.i} ${p.l} <b>${p.v}/${p.max}</b></span>`).join('')}</div></div>
+     <div class="lf-week" title="7 derniers jours">${days.map(x=>{const s=lifeScore(x).score;return `<div class="d ${x===d?'sel':''}" title="${new Date(x+'T12:00').toLocaleDateString('fr-FR',{weekday:'long'})} : ${s}"><em>${s||''}</em><i style="height:${Math.max(4,s*.5)}px;background:${s?scoreColor(s):''}"></i><span>${new Date(x+'T12:00').toLocaleDateString('fr-FR',{weekday:'narrow'})}</span></div>`}).join('')}</div></section>`;
+  $('lfWaterBox').innerHTML=`<section class="glass lf-card lf-water"><div class="lf-wbody">${glassSVG(ml/LIFE_GOAL,'life')}
        <div><div class="lf-wh">💧 Eau <span class="pts">${S.parts[0].v}/50</span></div><div class="lf-wnum"><b>${gl}</b><span>/ ${LIFE_GOAL/GLASS} verres · ${(ml/1000).toFixed(2).replace('.',',')} L / 2,5 L</span></div>
          <div class="lf-segs">${[...Array(LIFE_SEGS)].map((_,i)=>`<i class="${i<onS?'on':''}"></i>`).join('')}</div>
-         <div class="lf-wbtns"><button class="main" data-water="${GLASS}">＋ Verre</button><button data-water="500">＋ 0,5 L</button><button class="ghost" data-water="undo" title="Annuler">↺</button></div></div></div></section>
-   <section class="glass lf-card lf-mini"><div class="lf-mh">💊 Créatine <span class="pts">${S.parts[1].v}/25</span></div>
-     <button class="lf-tog ${L.crea?'on':''}" data-ltog="crea"><span class="ck">${L.crea?'✓':''}</span>${L.crea?'Prise':'À prendre'}</button></section>
-
-   <section class="glass lf-card lf-mini lf-sport"><div class="lf-mh">⚡ Séance <span class="pts">${sp?sp.v+'/25':'repos'}</span></div>
+         <div class="lf-wbtns"><button class="main" data-water="${GLASS}">＋ Verre</button><button data-water="500">＋ 0,5 L</button><button class="ghost" data-water="undo" title="Annuler le dernier ajout">↺</button></div></div></div></section>`;
+  $('lfCreaBox').innerHTML=`<section class="glass lf-card lf-mini"><div class="lf-mh">💊 Créatine <span class="pts">${S.parts[1].v}/25</span></div>
+     <button class="lf-tog ${L.crea?'on':''}" data-ltog="crea"><span class="ck">${L.crea?'✓':''}</span>${L.crea?'Prise':'À prendre'}</button></section>`;
+  $('lfSesBox').innerHTML=`<section class="glass lf-card lf-mini lf-sport"><div class="lf-mh">⚡ Séance <span class="pts">${sp?sp.v+'/25':'repos'}</span></div>
      ${ses.length?ses.map(e=>{const auto=e.ok===undefined,dn=sessDone(e);return `<div class="lf-s"><span class="em">${evIcon(e)}</span><div><div>${esc(evLabel(e))}</div><small>${e.start||ZONES.find(z=>z.k===e.zone).l}</small></div><div class="lf-yn"><button class="yes ${e.ok===true||(auto&&dn)?'on':''}" data-sesok="${esc(e.id)}" data-v="1" title="Faite">✓</button><button class="no ${e.ok===false?'on':''}" data-sesok="${esc(e.id)}" data-v="0" title="Ratée">✗</button></div></div>`}).join('')
       :`<div class="lf-rest">Pas de séance prévue 😌<button class="btn sm" data-addsport="muscu" data-adate="${d}">+ Planifier</button></div>`}</section>`;
-  animGlass($('dyLife'));
+  animGlass($('v-focus'));
 }
 
 /* ===== Focus : ma journée ===== */
