@@ -794,6 +794,71 @@ dialog{background:#0f0b18;border-color:var(--line2)}
 #evDlg button:focus:not(:focus-visible){outline:none}
 @media (max-width:640px){dialog .dacts{flex-wrap:wrap;gap:8px}dialog .dacts .sp{display:none}dialog .dacts>button{flex:1 1 0;min-width:0;padding-left:8px;padding-right:8px;white-space:nowrap}
 #evDateRow{grid-template-columns:1fr}#evDlg #evMode{display:grid;grid-template-columns:1fr 1fr}#evDlg #evMode button{text-align:center}}
+/* ===== Ciel nocturne + hero « Bonjour » ===== */
+#sky{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;display:block}
+body{background:transparent!important}
+body::before{display:none}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02)),rgba(8,9,12,.34)!important;-webkit-backdrop-filter:blur(22px) saturate(130%);backdrop-filter:blur(22px) saturate(130%);border:1px solid rgba(255,255,255,.11)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 24px 60px -30px rgba(0,0,0,.85)!important}
+.glass .glass,.glass .dc{background:rgba(255,255,255,.035)!important}
+.nh{padding:26px 4px 6px;margin-bottom:14px;background:none;border:0;box-shadow:none;min-height:min(54vh,520px);display:flex;flex-direction:column}
+.nh .nh-cap{margin-bottom:auto}
+.nh-date{font-size:13px;color:rgba(243,239,250,.72);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nh-hello{font-family:var(--mono);font-weight:500;font-size:clamp(40px,6.4vw,76px);line-height:1.02;letter-spacing:-.035em;margin:6px 0 22px;color:#fbf8ff;text-shadow:0 2px 30px rgba(10,6,20,.6)}
+.nh-hello button{all:unset;cursor:text;border-bottom:2px dashed transparent;transition:border-color .2s}
+.nh-hello button:hover{border-color:rgba(255,255,255,.3)}
+.nh-hello input{font:inherit;color:inherit;letter-spacing:inherit;background:transparent;border:0;border-bottom:2px solid var(--o);outline:0;width:6.5em;padding:0}
+.nh-addname{all:unset;cursor:pointer;font-size:12px;color:var(--muted);padding:3px 9px;border-radius:99px;border:1px dashed rgba(255,255,255,.18)}
+.nh-addname:hover{color:var(--ink);border-color:rgba(255,255,255,.35)}
+.nh-cap{position:relative;display:block;max-width:760px;border-radius:24px;padding:16px 18px 14px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03)),rgba(10,11,14,.30);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 70px -30px rgba(0,0,0,.9);transition:border-color .25s,box-shadow .25s}
+.nh-cap:focus-within{border-color:rgba(255,140,70,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 4px rgba(255,106,26,.10),0 30px 70px -30px rgba(0,0,0,.9)}
+.nh-cap input{width:100%;background:none;border:0;outline:0;color:#fff;font:500 17px/1.4 var(--sans);padding:2px 0 0}
+.nh-cap input::placeholder{color:rgba(243,239,250,.42)}
+.nh-row{display:flex;align-items:flex-end;gap:10px;margin-top:12px;min-height:40px}
+.nh-prev{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:rgba(243,239,250,.6)}
+.nh-prev .hint{padding:8px 0}
+.nh-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);color:var(--ink);animation:nhIn .35s cubic-bezier(.3,1.4,.5,1) both;max-width:100%}
+.nh-chip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nh-chip em{font-style:normal;color:var(--o);font-weight:600;white-space:nowrap}
+.nh-chip.nsp em{color:#41d69a}
+@keyframes nhIn{from{opacity:0;transform:translateY(4px) scale(.96)}}
+.nh-mic,.nh-go{flex:none;width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.4,.5,1),background .2s,opacity .2s}
+.nh-mic{background:rgba(255,255,255,.07);color:var(--ink);font-size:16px}
+.nh-mic:hover{background:rgba(255,255,255,.13)}
+.nh-mic.on{background:var(--o);box-shadow:0 0 0 6px rgba(255,106,26,.18);animation:nhPulse 1.2s ease-in-out infinite}
+@keyframes nhPulse{50%{box-shadow:0 0 0 11px rgba(255,106,26,.05)}}
+.nh-go{background:#fbf8ff;color:#140c22;font-size:18px;font-weight:700}
+.nh-go:hover{transform:translateY(-2px)}
+.nh-go:disabled{opacity:.35;cursor:default;transform:none}
+.nh-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0 14px;border-radius:20px;overflow:hidden}
+.nh-strip>div{padding:14px 18px;min-width:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.nh-strip>div+div{border-left:1px solid rgba(255,255,255,.09)}
+.nh-strip b{font-family:var(--mono);font-size:22px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.nh-strip span{color:rgba(243,239,250,.68);font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nh-strip [data-tab]{cursor:pointer}
+.nh-three{padding:18px 20px;margin-bottom:14px}
+.nh-three h2{font-family:var(--mono);font-size:19px;font-weight:600;margin:0 0 10px;letter-spacing:-.01em}
+.nh-three .tk{display:grid;gap:6px}
+.nh-three .nh-empty{color:rgba(243,239,250,.6);padding:6px 0 2px}
+.nh-three .more{display:inline-block;margin-top:10px;font-size:12.5px;color:var(--muted);cursor:pointer}
+.nh-three .more:hover{color:var(--ink)}
+@media (max-width:760px){
+  .nh{padding:14px 2px 2px;min-height:min(50vh,430px)}
+  .nh-hello{margin:4px 0 16px}
+  .nh-cap{padding:14px 14px 12px;border-radius:20px}
+  .nh-cap input{font-size:16px}
+  .nh-row{flex-wrap:wrap;justify-content:flex-end}
+  .nh-prev{flex-basis:100%}
+  .nh-prev:has(.hint){flex-basis:auto;flex:1}
+  .nh-strip>div{padding:11px 12px;flex-direction:column;align-items:flex-start;gap:2px}
+  .nh-strip b{font-size:20px}
+  .nh-strip span{white-space:normal;font-size:12px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+}
+@media (prefers-reduced-motion:reduce){.nh-chip,.nh-mic.on{animation:none}}
+
+@media (min-width:1000px){.top{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015)),rgba(8,9,12,.40)!important;border-color:rgba(255,255,255,.10)!important}}
+@media (max-width:999px){.top .tabs{background:rgba(12,13,16,.82)!important;border-color:rgba(255,255,255,.12)!important;-webkit-backdrop-filter:blur(24px) saturate(140%)!important;backdrop-filter:blur(24px) saturate(140%)!important}}
+dialog{background:rgba(14,15,18,.80)!important;-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);border:1px solid rgba(255,255,255,.12)!important}
+:root{--bg:#06070a}html{background:#06070a}
 </style>
 </head>
 <body>
@@ -843,7 +908,14 @@ dialog{background:#0f0b18;border-color:var(--line2)}
   </main>
 
   <main class="view" id="v-focus" hidden>
-    <section class="glass dy-hero" id="dyHero"></section>
+    <section class="nh" id="dyHero">
+      <div class="nh-date" id="nhDate"></div>
+      <h1 class="nh-hello" id="nhHello">Bonjour</h1>
+      <form class="nh-cap" id="nhCap" autocomplete="off"><input id="nhQ" placeholder="Relancer Durand à 18h30, sport à 20h…" enterkeyhint="send" aria-label="Ajouter des tâches ou des séances">
+        <div class="nh-row"><div class="nh-prev" id="nhPrev" aria-live="polite"></div><button type="button" class="nh-mic" id="nhMic" title="Dicter" aria-label="Dicter">🎙</button><button class="nh-go" id="nhGo" title="Ajouter" aria-label="Ajouter" disabled>↑</button></div></form>
+    </section>
+    <div class="glass nh-strip" id="nhStrip"></div>
+    <section class="glass nh-three" id="nhThree"></section>
     <div class="lf-top"><div class="dc" id="lfScoreBox"></div>
       <section class="glass ntc"><div class="card-h"><h3>Bloc-notes</h3><span class="meta">Synchronisé</span></div><textarea id="noteText" placeholder="Une idée, un nom, un chiffre à retenir…" spellcheck="true"></textarea><div class="ninfo" id="noteInfo"></div></section></div>
     <div class="lf-band"><div class="dc" id="lfCreaBox"></div><div class="dc" id="lfSesBox"></div><section class="glass wx" id="wxCard"></section><div class="dc" id="lfWaterBox"></div></div>
@@ -1301,15 +1373,15 @@ function handleVoice(raw){
   if(/(qu est ce que j ai|quoi faire|lis moi|lis mes|mes urgences|ma journee|programme du jour|resume)/.test(n)){briefing();return}
   const f=$('composer');f.q.value=spoken(text.replace(/^(ajoute|ajouter|nouvelle tache|note)\s+/i,''));f.requestSubmit();
 }
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,DICT=null,dictOn=false,dictBuf='';
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let MICNH=false;const micQ=()=>MICNH?$('nhQ'):$('composer').q;let rec=null,DICT=null,dictOn=false,dictBuf='';
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-function micUI(on){$('micBtn').classList.toggle('on',on);$('vhint').classList.toggle('on',on)}
-function keyboardFallback(){const q=$('composer').q;q.focus();toast(isIOS?'Touche le 🎙 du clavier pour dicter, puis Entrée':'Micro indisponible ici : utilise la dictée de ton système')}
+function micUI(on){$('micBtn').classList.toggle('on',on&&!MICNH);$('nhMic')&&$('nhMic').classList.toggle('on',on&&MICNH);$('vhint').classList.toggle('on',on)}
+function keyboardFallback(){const q=micQ();q.focus();toast(isIOS?'Touche le 🎙 du clavier pour dicter, puis Entrée':'Micro indisponible ici : utilise la dictée de ton système')}
 /* Dictée fournie par Claude (quand l'app est ouverte dans Claude) */
 (async()=>{try{if(window.claude&&claude.use){const d=await claude.use('dictation');if(!d)return;DICT=d;
-  d.onPartial(({text})=>{$('composer').q.value=(dictBuf+' '+text).trim()});
-  d.onFinal(({text})=>{dictBuf=(dictBuf+' '+text).trim();$('composer').q.value=dictBuf});
-  d.onState(({state})=>{dictOn=state==='listening';micUI(dictOn);if(state==='idle'&&dictBuf){const t=dictBuf;dictBuf='';$('composer').q.value='';handleVoice(t)}});
+  d.onPartial(({text})=>{micQ().value=(dictBuf+' '+text).trim()});
+  d.onFinal(({text})=>{dictBuf=(dictBuf+' '+text).trim();micQ().value=dictBuf;if(MICNH)nhPrev()});
+  d.onState(({state})=>{dictOn=state==='listening';micUI(dictOn);if(state==='idle'&&dictBuf){const t=dictBuf;dictBuf='';if(MICNH){$('nhQ').value=t;nhPrev();$('nhQ').focus()}else{$('composer').q.value='';handleVoice(t)}}});
 }}catch(e){}})();
 function toggleMic(){
   if(DICT){if(dictOn){DICT.stop().catch(()=>{});return}dictBuf='';
@@ -1317,16 +1389,16 @@ function toggleMic(){
   if(rec){rec.stop();return}
   if(!SR){keyboardFallback();return}
   let started=false;rec=new SR();rec.lang='fr-FR';rec.interimResults=true;rec.continuous=false;
-  const q=$('composer').q,prev=q.value;let fin='';
+  const q=micQ(),prev=q.value;let fin='';
   rec.onstart=()=>{started=true;micUI(true)};
   rec.onresult=e=>{let it='';for(const r of e.results){if(r.isFinal)fin=r[0].transcript;else it+=r[0].transcript}q.value=fin||it};
   rec.onerror=e=>{if(e.error!=='no-speech'&&e.error!=='aborted'){rec&&rec.abort();keyboardFallback()}};
-  rec.onend=()=>{micUI(false);rec=null;if(fin){q.value=prev;handleVoice(fin)}};
+  rec.onend=()=>{micUI(false);rec=null;if(fin){if(MICNH){q.value=fin;nhPrev();q.focus()}else{q.value=prev;handleVoice(fin)}}};
   try{rec.start()}catch(e){rec=null;keyboardFallback();return}
   setTimeout(()=>{if(rec&&!started){try{rec.abort()}catch(e){}rec=null;micUI(false);keyboardFallback()}},1500);
 }
-$('micBtn').onclick=toggleMic;
-document.addEventListener('keydown',e=>{if(e.key==='m'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!document.querySelector('dialog[open]')){e.preventDefault();toggleMic()}});
+$('micBtn').onclick=()=>{MICNH=false;toggleMic()};
+document.addEventListener('keydown',e=>{if(e.key==='m'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!document.querySelector('dialog[open]')){e.preventDefault();MICNH=false;toggleMic()}});
 
 /* ===== Synchronisation (Google Apps Script) ===== */
 const GS=`// Focus — synchronisation de la TODO (Google Apps Script)
@@ -1660,12 +1732,7 @@ function renderDay(){
   const now=new Date(),today=ymd(now),tom=ymd(addD(now,1)),OFF=offDays(),hm=hmNow(),h=now.getHours();
   const tsT=dayTasks(today),late=tsT.filter(t=>t.due<today).length;
   const up=evs().filter(e=>e.date===today&&shown(e)&&(e.start?(e.end||e.start)>hm:ZONES.findIndex(z=>z.k===e.zone)>=ZONES.findIndex(z=>z.k===zoneOf(hm)))).sort((a,b)=>(a.start||ZONES.find(z=>z.k===a.zone).from).localeCompare(b.start||ZONES.find(z=>z.k===b.zone).from))[0];
-  $('dyHero').innerHTML=`<div><div class="dy-hello">${h<12?'Bonjour':h<18?'Bon après-midi':'Bonsoir'} 👋</div><div class="dy-sub">${now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} · semaine ${isoWeek(now)}</div>
-     <div class="dy-next">
-       <div class="dy-pill"><span style="font-size:20px">${up?evIcon(up):'☕'}</span><div><small>À suivre</small><b>${up?esc(evLabel(up))+(up.start?' · '+up.start:''):'Rien d\'autre aujourd\'hui'}</b></div></div>
-       <div class="dy-pill" data-tab="todo" style="cursor:pointer"><span class="big" style="color:${late?'var(--red)':'var(--o)'}">${tsT.length}</span><div><small>Tâches du jour</small><b>${late?late+' en retard':'dans les temps'}</b></div></div>
-     </div></div>
-`;
+  renderNH();
   $('dyGrid').innerHTML=dayCard(today,true,OFF)+dayCard(tom,false,OFF);
 }
 
@@ -2068,6 +2135,83 @@ function checkDayDone(){const today=ymd(new Date());if(localStorage.getItem('foc
   if(!left&&doneToday>0){localStorage.setItem('focus.daydone',today);setTimeout(showHistory,700)}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-rwclose]'))rwClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')rwClose()});
+
+/* ===== Ciel nocturne (canvas) ===== */
+const SKY={c:null,x:null,wins:[],lights:[],W:0,H:0,t:null};
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function drawSky(){const c=SKY.c=document.getElementById('sky');if(!c)return;const W=innerWidth,H=Math.max(innerHeight,560),d=Math.min(2,devicePixelRatio||1);
+  SKY.W=W;SKY.H=H;c.width=Math.round(W*d);c.height=Math.round(H*d);c.style.height=H+'px';const x=SKY.x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);const r=rng(20271);
+  let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#05070b');g.addColorStop(.2,'#0d1117');g.addColorStop(.45,'#1a1f28');g.addColorStop(.68,'#232833');g.addColorStop(1,'#11141a');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const glow=(cx,cy,rad,col)=>{const q=x.createRadialGradient(cx,cy,0,cx,cy,rad);q.addColorStop(0,col);q.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=q;x.fillRect(0,0,W,H)};
+  glow(W*.6,H*.62,W*.8,'rgba(150,165,190,.10)');glow(W*.18,H*.85,W*.5,'rgba(255,170,90,.04)');
+  for(let i=0;i<70;i++){x.fillStyle=`rgba(225,230,240,${.12+r()*.35})`;x.fillRect(r()*W,r()*H*.4,r()<.9?1:1.6,r()<.9?1:1.6)}
+  for(let i=0;i<9;i++){const cx=r()*W,cy=H*(.04+r()*.32),rw=W*(.18+r()*.3),rh=rw*(.16+r()*.12);x.save();x.translate(cx,cy);x.scale(1,rh/rw);const q=x.createRadialGradient(0,0,0,0,0,rw);q.addColorStop(0,`rgba(150,160,178,${.10+r()*.12})`);q.addColorStop(1,'rgba(150,160,178,0)');x.fillStyle=q;x.beginPath();x.arc(0,0,rw,0,7);x.fill();x.restore()}
+  SKY.wins=[];SKY.lights=[];
+  const L=[{hmin:.40,hmax:.80,col:'#07080b',ww:1.6,wh:2.2,gx:4.2,gy:5.6,p:.30,a:.7},{hmin:.26,hmax:.62,col:'#050608',ww:2.2,wh:3,gx:5.6,gy:7.2,p:.26,a:.8},{hmin:.12,hmax:.44,col:'#020304',ww:2.8,wh:3.8,gx:7,gy:9,p:.20,a:.95}];
+  L.forEach((l,li)=>{let bx=-r()*30;while(bx<W){const bw=(li===0?26:li===1?36:48)+r()*(li===0?40:60),bh=H*(l.hmin+Math.pow(r(),1.4)*(l.hmax-l.hmin)),by=H-bh;
+      x.fillStyle=l.col;x.fillRect(bx,by,bw,bh);
+      if(r()>.75){x.fillRect(bx+bw/2-1,by-14-r()*20,2,30);if(li>0&&r()>.4)SKY.lights.push([bx+bw/2,by-14-r()*6])}
+      for(let wy=by+6;wy<H-4;wy+=l.gy)for(let wx=bx+4;wx<bx+bw-4;wx+=l.gx){if(r()<l.p){const k=r(),col=k<.06?'255,170,100':k<.16?'235,240,255':'255,236,196',a=l.a*(.45+r()*.55);
+          x.fillStyle=`rgba(${col},${a})`;x.fillRect(wx,wy,l.ww,l.wh);if(li>0)SKY.wins.push([wx,wy,l.ww,l.wh,col,a,l.col,1])}}
+      bx+=bw+(li===2?r()*10:r()*4)}
+    if(li===0){x.fillStyle='rgba(38,44,56,.32)';x.fillRect(0,0,W,H)}});
+  g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(3,2,9,.0)');g.addColorStop(.75,'rgba(4,5,8,.18)');g.addColorStop(1,'rgba(4,5,8,.55)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  skyLights(true)}
+function skyLights(on){const x=SKY.x;if(!x)return;SKY.lights.forEach(([lx,ly])=>{x.fillStyle=on?'rgba(255,70,60,.9)':'#0b0716';x.beginPath();x.arc(lx,ly,1.6,0,7);x.fill()})}
+let skyBlink=0;
+function skyTick(){if(document.hidden||!SKY.x||!SKY.wins.length)return;const x=SKY.x;
+  for(let i=0;i<5;i++){const w=SKY.wins[Math.floor(Math.random()*SKY.wins.length)];w[7]=w[7]?0:1;x.fillStyle=w[6];x.fillRect(w[0],w[1],w[2],w[3]);if(w[7]){x.fillStyle=`rgba(${w[4]},${w[5]})`;x.fillRect(w[0],w[1],w[2],w[3])}}
+  skyBlink=(skyBlink+1)%4;if(skyBlink<2)skyLights(skyBlink===0)}
+(()=>{const c=document.createElement('canvas');c.id='sky';c.setAttribute('aria-hidden','true');document.body.prepend(c);drawSky();
+  let lw=innerWidth,rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(innerWidth-lw)>40||innerHeight>SKY.H+80){lw=innerWidth;drawSky()}},200)});
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(skyTick,650)})();
+
+/* ===== Prénom (synchronisé) ===== */
+const getName=()=>{const p=DB.tasks.find(t=>t.id==='pref-name'&&!t.deleted);return p&&p.value||''};
+function setName(v){v=v.trim().slice(0,30);const p=DB.tasks.find(t=>t.id==='pref-name');if(p)touch(p,{value:v,deleted:false});else{DB.tasks.push({id:'pref-name',kind:'pref',value:v,created:Date.now(),updated:Date.now(),deleted:false});persist()}}
+let nhEditing=false;
+
+/* ===== Barre de saisie libre ===== */
+const SPRE=/\b(sport|s[ée]ance|muscu(?:lation)?|salle|running|course à pied|courir|footing|jogging|[ée]tirements?|stretching|yoga|foot(?:ball)?|five|natation|piscine|v[ée]lo)\b/i;
+function nhItems(s){const out=[];s.split(/\s*(?:[,;\n]|\bpuis\b)\s*/i).map(x=>x.trim()).filter(Boolean).forEach(seg=>{
+    const p=parseQuick(seg);if(!p.title&&out.length){const last=out.pop();seg=last.seg+' '+seg;out.push(nhItem(seg));return}if(p.title)out.push(nhItem(seg))});return out}
+function nhItem(seg){const p=parseQuick(seg),today=ymd(new Date());
+  const date=p.date||(p.hz&&p.hz!=='date'?ymd(addD(new Date(),p.hz==='d0'?0:HZ.find(h=>h[0]===p.hz)[2])):today);
+  const sp=SPRE.test(seg);let sport=null,title=p.title;
+  if(sp){sport=/muscu|salle/i.test(seg)?'muscu':/running|course|courir|footing|jogging/i.test(seg)?'running':/[ée]tirement|stretching|yoga/i.test(seg)?'etirement':/foot|five/i.test(seg)?'foot':'autres';
+    const rest=title.replace(/\b(sport|s[ée]ance(?: de)?|faire(?: du| de la)?|aller (?:à la|au))\b/gi,'').replace(/\s+/g,' ').trim();
+    title=rest?rest.charAt(0).toUpperCase()+rest.slice(1):(sport==='autres'?'Sport':'')}
+  return {seg,p,sp,sport,date,time:p.time||null,title}}
+function nhDayLbl(d){const t=ymd(new Date());if(d===t)return '';if(d===ymd(addD(new Date(),1)))return 'demain';return new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'})}
+function nhPrev(){const q=document.getElementById('nhQ'),box=document.getElementById('nhPrev'),go=document.getElementById('nhGo');if(!q)return;const its=nhItems(q.value);go.disabled=!its.length;
+  box.innerHTML=its.length?its.map(i=>{const when=[nhDayLbl(i.date),i.time?i.time.replace(/:00$/,'h').replace(':','h'):'',i.p.star&&!i.sp?'urgent':''].filter(Boolean).join(' · ');
+      return `<span class="nh-chip ${i.sp?'nsp':''}">${i.sp?(SPT[i.sport]||SPT.autres).i:'✓'} <span>${esc(i.sp?(i.title||(SPT[i.sport]||SPT.autres).l):smartSplit(i.p.title).title)}</span>${when?`<em>${esc(when)}</em>`:''}</span>`}).join('')
+    :'<span class="hint">Plusieurs choses ? Sépare-les par une virgule.</span>'}
+function nhSubmit(){const q=document.getElementById('nhQ'),its=nhItems(q.value);if(!its.length)return;let nt=0,ne=0;
+  its.forEach(i=>{if(i.sp){const st=i.time;DB.tasks.push({id:'ev-'+uid(),kind:'event',type:'sport',sport:i.sport,title:i.title,date:i.date,zone:st?zoneOf(st):'soir',start:st,end:st?fromMin(toMin(st)+60):null,created:Date.now(),updated:Date.now(),deleted:false});ne++}
+    else{const sp=smartSplit(i.p.title),p=i.p;DB.tasks.push({id:uid(),title:sp.title,due:i.date,time:p.time||null,dur:p.dur||null,star:p.star,note:sp.note,cat:guessCat(i.seg),to:'',client:'',rec:p.rec||null,created:Date.now(),updated:Date.now(),done:null,deleted:false});nt++}});
+  vt(()=>persist());q.value='';nhPrev();
+  toast([nt?`${nt} tâche${nt>1?'s':''}`:'',ne?`${ne} séance${ne>1?'s':''}`:''].filter(Boolean).join(' et ')+' ajoutée'+(nt+ne>1?'s':''))}
+
+/* ===== Rendu du hero ===== */
+function renderNH(){if(!document.getElementById('nhDate'))return;const now=new Date(),h=now.getHours(),today=ymd(now),name=getName();
+  document.getElementById('nhDate').innerHTML=`<span style="text-transform:capitalize">${now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</span>${name?'':' <button class="nh-addname" data-nhname>＋ Ajouter ton prénom</button>'}`;
+  if(!nhEditing){const hi=h<5?'Bonne nuit':h<18?'Bonjour':'Bonsoir';document.getElementById('nhHello').innerHTML=name?`${hi}, <button data-nhname title="Modifier ton prénom">${esc(name)}</button>`:hi}
+  const ts=dayTasks(today),late=ts.filter(t=>t.due<today).length,hm=hmNow(),sc=lifeScore(today).score;
+  const up=evs().filter(e=>e.date===today&&shown(e)&&(e.start?(e.end||e.start)>hm:ZONES.findIndex(z=>z.k===e.zone)>=ZONES.findIndex(z=>z.k===zoneOf(hm)))).sort((a,b)=>(a.start||ZONES.find(z=>z.k===a.zone).from).localeCompare(b.start||ZONES.find(z=>z.k===b.zone).from))[0];
+  document.getElementById('nhStrip').innerHTML=`<div data-tab="todo"><b style="color:${late?'var(--red)':'var(--ink)'}">${ts.length}</b><span>à faire${late?` · ${late} en retard`:' aujourd\'hui'}</span></div>
+    <div><b style="color:${scoreColor(sc)}">${sc}</b><span>score lifestyle du jour</span></div>
+    <div data-tab="agenda"><b>${up?evIcon(up):'☕'}</b><span>${up?esc(evLabel(up))+(up.start?' à '+up.start.replace(/:00$/,'h').replace(':','h'):''):'Plus rien à l\'agenda'}</span></div>`;
+  document.getElementById('nhThree').innerHTML=`<h2>Aujourd'hui, ${ts.length===1?'une chose':ts.length===2?'deux choses':'trois choses'}</h2>
+    ${ts.length?`<div class="tk">${ts.slice(0,3).map(taskRow).join('')}</div>${ts.length>3?`<span class="more" data-tab="todo">+ ${ts.length-3} autre${ts.length>4?'s':''} dans TODO</span>`:''}`:'<div class="nh-empty">Écris ta première chose dans la barre du haut.</div>'}`}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-nhname]');if(!b)return;e.preventDefault();nhEditing=true;const el=document.getElementById('nhHello'),h=new Date().getHours();
+  el.innerHTML=`${h<5?'Bonne nuit':h<18?'Bonjour':'Bonsoir'}, <input id="nhName" value="${esc(getName())}" placeholder="prénom" maxlength="30" enterkeyhint="done">`;const i=document.getElementById('nhName');i.focus();i.select();
+  const done=()=>{if(!nhEditing)return;nhEditing=false;setName(i.value);renderNH()};i.addEventListener('blur',done);i.addEventListener('keydown',k=>{if(k.key==='Enter'){k.preventDefault();i.blur()}if(k.key==='Escape'){i.value=getName();i.blur()}})});
+document.getElementById('nhQ').addEventListener('input',nhPrev);
+document.getElementById('nhCap').addEventListener('submit',e=>{e.preventDefault();nhSubmit()});
+document.getElementById('nhMic').addEventListener('click',()=>{MICNH=true;toggleMic()});
+nhPrev();
 
 /* ===== Démarrage ===== */
 /* Nettoyage : retire les tâches d'exemple jamais modifiées (une seule fois) */
