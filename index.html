@@ -890,6 +890,13 @@ dialog{background:rgba(14,15,18,.94)!important;border:1px solid rgba(255,255,255
 .md .mwk{font-style:normal;font-size:11px;opacity:.4}
 .md .mics{display:none}
 @media (max-width:640px){.md .mls,.md .msp{display:none}.md .mics{display:flex;flex-wrap:wrap;gap:2px;margin-top:auto}.md .mic{width:15px;height:15px;font-size:9px;border-radius:4px}.md .mwk{display:none}}
+.md{background:rgba(0,0,0,.28)}.md.ma{background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.12)}
+.md.mtop{box-shadow:inset 0 2px 0 rgba(255,160,80,.7)}
+.md.mleft{box-shadow:inset 0 2px 0 rgba(255,160,80,.7),inset 2px 0 0 rgba(255,160,80,.7)}
+.md.m1 .mdh b{color:#ffb37a}
+.md .mmn{font-style:normal;font-family:var(--sans);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-left:5px;color:#ffb37a}
+.md.past{opacity:.4}
+@media (max-width:640px){.md .mmn{display:block;margin:0;font-size:8.5px}}
 </style>
 </head>
 <body>
@@ -1560,8 +1567,8 @@ function renderAgenda(){
       h+='</div>';
     }
   }else{
-    const m0=new Date(ref.getFullYear(),ref.getMonth(),1),mEnd=new Date(ref.getFullYear(),ref.getMonth()+1,0),s=wkStart(m0),n=Math.ceil((Math.round((sod(mEnd)-s)/DAY)+1)/7);
-    $('agTitle').innerHTML=`${m0.toLocaleDateString('fr-FR',{month:'long',year:'numeric'}).replace(/^./,c=>c.toUpperCase())}`;
+    const s=wkStart(ref),n=5,last=addD(s,n*7-1),MN=x=>x.toLocaleDateString('fr-FR',{month:'long'}).replace(/^./,c=>c.toUpperCase());
+    $('agTitle').innerHTML=`${s.getMonth()===last.getMonth()?MN(s)+' '+last.getFullYear():s.getFullYear()!==last.getFullYear()?MN(s)+' '+s.getFullYear()+' – '+MN(last)+' '+last.getFullYear():MN(s)+' – '+MN(last)+' '+last.getFullYear()}<small>${s.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})} – ${last.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</small>`;
     h='<div class="mo">'+['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map(x=>`<div class="mh">${x}</div>`).join('');
     for(let i=0;i<n*7;i++){const dt=addD(s,i),d=ymd(dt),off=OFF.has(d),seen=new Set(),list=[];let work=false;
       ZONES.forEach(z=>{const c=cellData(d,z,OFF);if(c.work)work=true;c.items.forEach(e=>{if(!seen.has(e.id)){seen.add(e.id);list.push(e)}})});
@@ -1569,7 +1576,8 @@ function renderAgenda(){
       const tip=list.map(e=>`${e.start?e.start.replace(':','h')+' ':''}${evLabel(e)}`),spt=list.filter(e=>e.type==='sport'),oth=list.filter(e=>e.type!=='sport'),MAX=3;
       const rows=oth.slice(0,MAX).map(e=>`<div class="mev" style="--ec:${evColor(e)}"><span class="mic">${evIcon(e)}</span><span class="mt">${esc(evLabel(e))}</span></div>`).join('')+(oth.length>MAX?`<div class="mmore">+${oth.length-MAX}</div>`:'');
       const icons=list.map(e=>`<span class="mic ${e.type==='sport'?'sp':''}" style="--ec:${evColor(e)}">${evIcon(e)}</span>`).join('');
-      h+=`<div class="md ${dt.getMonth()===ref.getMonth()?'':'out'} ${d===today?'today':''} ${off?'off':''}" data-day="${d}" title="${esc((off?'Congés\n':'')+(tip.join('\n')||(off?'':'Aucune activité')))}"><div class="mdh"><b>${dt.getDate()}</b><span>${off?'🏖':work&&!list.length?'<em class="mwk" title="Travail">💼</em>':''}</span></div>
+      const dn=dt.getDate(),mcls=[dt.getMonth()%2?'ma':'',dn===1?'m1':'',dn<=7&&i>=7?'mtop':'',dn===1&&i%7?'mleft':'',d<today?'past':''].join(' ');
+      h+=`<div class="md ${mcls} ${d===today?'today':''} ${off?'off':''}" data-day="${d}" title="${esc((off?'Congés\n':'')+(tip.join('\n')||(off?'':'Aucune activité')))}"><div class="mdh"><b>${dn}${dn===1||i===0?`<em class="mmn">${dt.toLocaleDateString('fr-FR',{month:'short'}).replace('.','')}</em>`:''}</b><span>${off?'🏖':work&&!list.length?'<em class="mwk" title="Travail">💼</em>':''}</span></div>
         <div class="mls">${rows}</div>${spt.length?`<div class="msp">${spt.map(e=>`<span class="mic sp" style="--ec:${evColor(e)}" title="${esc(evLabel(e))}">${evIcon(e)}</span>`).join('')}</div>`:''}<div class="mics">${icons}</div></div>`}
     h+='</div>';
   }
@@ -1579,7 +1587,7 @@ function renderAgenda(){
 function toggleOff(d){const id='off-'+d;let o=DB.tasks.find(x=>x.id===id);const on=!(o&&!o.deleted);
   if(o){o.deleted=!on;o.updated=Date.now()}else DB.tasks.push({id,kind:'off',date:d,updated:Date.now(),deleted:false});
   vt(()=>persist());toast(on?'Jour en congés 🏖':'Congés retirés')}
-function agNav(n){if(n===0)AG.ref=ymd(new Date());else{const r=new Date(AG.ref+'T12:00');AG.ref=ymd(AG.mode==='week'?addD(r,7*n):new Date(r.getFullYear(),r.getMonth()+n,1))}vt(renderAgenda)}
+function agNav(n){if(n===0)AG.ref=ymd(new Date());else{const r=new Date(AG.ref+'T12:00');AG.ref=ymd(addD(r,(AG.mode==='week'?7:28)*n))}vt(renderAgenda)}
 
 /* ===== Fenêtre d'activité ===== */
 let EVD={type:'perso',sport:'muscu',mode:'zone',zone:'soir'};
