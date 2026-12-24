@@ -868,6 +868,17 @@ dialog{background:rgba(14,15,18,.94)!important;border:1px solid rgba(255,255,255
 .nh-prev:empty,.nh-prev:has(.hint){display:none!important}
 .nh-prev:not(:empty){margin-top:8px}
 @media (max-width:760px){.nh-hello{font-size:38px!important;margin:0 0 12px!important}.nh-cap{padding:6px 6px 6px 14px!important}}
+.nh-sum{color:rgba(243,239,250,.78);font-size:14.5px;line-height:1.5;margin-bottom:12px}.nh-sum b{color:var(--ink);font-weight:600}
+.nh-sum .lk{display:inline-block;margin-left:4px;color:var(--o);cursor:pointer;font-weight:500}
+.nh-ag{display:grid;gap:2px}
+.nh-ag .r{display:grid;grid-template-columns:62px 28px 1fr;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;transition:background .2s;position:relative}
+.nh-ag .r[data-ev]{cursor:pointer}.nh-ag .r[data-ev]:hover{background:rgba(255,255,255,.05)}
+.nh-ag .t{font-family:var(--mono);font-size:14px;font-weight:600;display:flex;flex-direction:column;line-height:1.15}
+.nh-ag .t small{font-size:11px;font-weight:500;color:var(--muted)}
+.nh-ag .nh-ic{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:14px;background:color-mix(in srgb,var(--ec) 18%,transparent);border:1px solid color-mix(in srgb,var(--ec) 35%,transparent)}
+.nh-ag .lb{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px}
+.nh-ag .r.past{opacity:.45}
+.nh-ag .r.now{background:rgba(255,106,26,.08)}.nh-ag .r.now::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--o)}
 </style>
 </head>
 <body>
@@ -2202,6 +2213,22 @@ function nhSubmit(){const q=document.getElementById('nhQ'),its=nhItems(q.value);
   vt(()=>persist());q.value='';nhPrev();
   toast([nt?`${nt} tâche${nt>1?'s':''}`:'',ne?`${ne} séance${ne>1?'s':''}`:''].filter(Boolean).join(' et ')+' ajoutée'+(nt+ne>1?'s':''))}
 
+
+function nhDay(today,ts,hm){const OFF=offDays(),fmt=t=>t.replace(/^0/,'').replace(/:00$/,'h').replace(':','h'),zf=k=>ZONES.find(z=>z.k===k).from;
+  if(OFF.has(today))return `<h2>Ta journée</h2><div class="nh-sum">Jour de congé 🌴 Profite.${ts.length?` <span class="lk" data-tab="todo">${ts.length} tâche${ts.length>1?'s':''} en attente</span>`:''}</div>`;
+  const ev=evs().filter(e=>e.date===today&&shown(e)).map(e=>({e,s:e.start||zf(e.zone),en:e.end||null})),work=[];
+  ZONES.forEach(z=>{if(cellData(today,z,OFF).work)work.push(z)});
+  const rows=[...ev.map(o=>({s:o.s,en:o.en,html:`<span class="nh-ic" style="--ec:${evColor(o.e)}">${evIcon(o.e)}</span><span class="lb">${esc(evLabel(o.e))}</span>`,id:o.e.id,timed:!!o.e.start,zone:o.e.zone})),
+    ...work.map(z=>({s:z.from,en:z.k==='matinee'?'12:00':'17:00',html:`<span class="nh-ic" style="--ec:#5b8def">💼</span><span class="lb">Travail</span>`,timed:true}))].sort((a,b)=>a.s.localeCompare(b.s));
+  const nEv=ev.length,first=rows[0],last=rows[rows.length-1];
+  let sum;if(!rows.length)sum='Rien à l\'agenda aujourd\'hui. Journée libre.';
+  else{const bits=[];if(work.length)bits.push('journée travaillée');if(nEv)bits.push(`${nEv} activité${nEv>1?'s':''}`);
+    sum=bits.join(' et ').replace(/^./,c=>c.toUpperCase())+(rows.length>1?`, de ${fmt(first.s)} à ${fmt(last.en||last.s)}.`:`, à ${fmt(first.s)}.`);
+    const nm=r=>r.html.replace(/<span class="nh-ic"[^>]*>.*?<\/span>/,'').replace(/<[^>]+>/g,'').trim(),cur=rows.find(r=>r.s<=hm&&(r.en||r.s)>hm),nx=rows.find(r=>r.s>hm);
+    if(cur)sum+=` En ce moment : <b>${nm(cur)}</b>.`;if(nx)sum+=` Ensuite : <b>${nm(nx)}</b> à ${fmt(nx.s)}.`;if(!cur&&!nx)sum+=' Tout est passé, bonne fin de journée.'}
+  if(ts.length)sum+=` <span class="lk" data-tab="todo">${ts.length} tâche${ts.length>1?'s':''} à caser</span>`;
+  return `<h2>Ta journée</h2><div class="nh-sum">${sum}</div>${rows.length?`<div class="nh-ag">${rows.map(r=>`<div class="r ${(r.en||r.s)<=hm?'past':''} ${r.s<=hm&&(r.en||r.s)>hm?'now':''}" ${r.id?`data-ev="${esc(r.id)}"`:''}><span class="t">${r.timed?fmt(r.s):ZONES.find(z=>z.k===r.zone).l}${r.en&&r.timed?`<small>${fmt(r.en)}</small>`:''}</span>${r.html}</div>`).join('')}</div>`:''}
+    <span class="more" data-tab="agenda">Voir l'agenda</span>`}
 /* ===== Rendu du hero ===== */
 function renderNH(){if(!document.getElementById('nhDate'))return;const now=new Date(),h=now.getHours(),today=ymd(now),name=getName();
   document.getElementById('nhDate').innerHTML=`<span style="text-transform:capitalize">${now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</span>${name?'':' <button class="nh-addname" data-nhname>＋ Ajouter ton prénom</button>'}`;
@@ -2211,8 +2238,7 @@ function renderNH(){if(!document.getElementById('nhDate'))return;const now=new D
   document.getElementById('nhStrip').innerHTML=`<div data-tab="todo"><b style="color:${late?'var(--red)':'var(--ink)'}">${ts.length}</b><span>à faire${late?` · ${late} en retard`:' aujourd\'hui'}</span></div>
     <div><b style="color:${scoreColor(sc)}">${sc}</b><span>score lifestyle du jour</span></div>
     <div data-tab="agenda"><b>${up?evIcon(up):'☕'}</b><span>${up?esc(evLabel(up))+(up.start?' à '+up.start.replace(/:00$/,'h').replace(':','h'):''):'Plus rien à l\'agenda'}</span></div>`;
-  document.getElementById('nhThree').innerHTML=`<h2>Aujourd'hui, ${ts.length===1?'une chose':ts.length===2?'deux choses':'trois choses'}</h2>
-    ${ts.length?`<div class="tk">${ts.slice(0,3).map(taskRow).join('')}</div>${ts.length>3?`<span class="more" data-tab="todo">+ ${ts.length-3} autre${ts.length>4?'s':''} dans TODO</span>`:''}`:'<div class="nh-empty">Écris ta première chose dans la barre du haut.</div>'}`}
+  document.getElementById('nhThree').innerHTML=nhDay(today,ts,hm);}
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nhname]');if(!b)return;e.preventDefault();nhEditing=true;const el=document.getElementById('nhHello'),h=new Date().getHours();
   el.innerHTML=`${h<5?'Bonne nuit':h<18?'Bonjour':'Bonsoir'}, <input id="nhName" value="${esc(getName())}" placeholder="prénom" maxlength="30" enterkeyhint="done">`;const i=document.getElementById('nhName');i.focus();i.select();
