@@ -898,13 +898,79 @@ dialog{background:rgba(14,15,18,.94)!important;border:1px solid rgba(255,255,255
 .md .mmn{font-style:normal;font-family:var(--sans);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-left:5px;color:#fff}
 .md.past{opacity:.4}
 @media (max-width:640px){.md .mmn{display:block;margin:0;font-size:8.5px}}
+/* ===== Projets ===== */
+.pj-hero{display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;padding:22px 26px;margin-bottom:14px}
+.pj-count{font-family:var(--mono);font-size:64px;font-weight:600;line-height:.95;letter-spacing:-.04em;background:linear-gradient(180deg,#fff,#ffb37a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pj-lbl{color:var(--muted);font-size:13px;margin-top:4px}
+.pj-kpis{display:flex;gap:34px}.pj-kpis b{display:block;font-family:var(--mono);font-size:26px;font-weight:600}.pj-kpis span{color:var(--muted);font-size:12.5px}
+.pj-bar{margin:0 0 14px}.pj-bar .seg{display:inline-flex}.pj-bar .seg small{margin-left:6px;opacity:.6;font-size:11px}
+.pj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.pj-card{position:relative;padding:18px 20px 16px;cursor:pointer;overflow:hidden;transition:transform .25s cubic-bezier(.3,1.4,.5,1),border-color .2s}
+.pj-card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--pc);opacity:.9}
+.pj-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--pc) 45%,transparent)!important}
+.pj-card:focus-visible{outline:2px solid var(--pc);outline-offset:2px}
+.pj-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pj-dot{width:10px;height:10px;border-radius:50%;background:var(--pc);box-shadow:0 0 12px var(--pc);flex:none}
+.pj-top h3{margin:0;font-family:var(--mono);font-size:18px;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pj-due{font-size:11.5px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--muted);white-space:nowrap}
+.pj-due.soon{background:rgba(255,106,26,.15);color:#ffb37a}.pj-due.late{background:rgba(255,61,46,.16);color:#ff7b70}
+.pj-note{margin:8px 0 0;color:rgba(243,239,250,.62);font-size:13px;line-height:1.45}
+.pj-prog{display:flex;align-items:center;gap:10px;margin:14px 0 4px}
+.pj-track{flex:1;height:7px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden}
+.pj-track i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 60%,#fff 0%),var(--pc));box-shadow:0 0 14px color-mix(in srgb,var(--pc) 60%,transparent);transition:width .6s cubic-bezier(.3,1.2,.5,1)}
+.pj-prog b{font-family:var(--mono);font-size:13px;min-width:34px;text-align:right}
+.pj-prog.big{margin-top:16px}.pj-prog.big .pj-track{height:10px}.pj-prog.big b{font-size:18px}.pj-prog.big span{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.pj-next{margin-top:10px;display:grid;gap:4px}
+.pj-ni{display:flex;align-items:center;gap:10px;font-size:13.5px;min-width:0}.pj-ni span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pj-more{color:var(--muted);font-size:12px;margin-top:8px}
+.pj-ck{flex:none;width:20px;height:20px;border-radius:7px;border:1.5px solid color-mix(in srgb,var(--pc,#fff) 70%,transparent);background:transparent;cursor:pointer;display:grid;place-items:center;color:#111;font-size:12px;font-weight:800;transition:background .2s,transform .2s cubic-bezier(.3,1.6,.5,1)}
+.pj-ck:hover{background:color-mix(in srgb,var(--pc,#fff) 22%,transparent);transform:scale(1.08)}
+.pj-sub.ok .pj-ck{background:var(--pc);border-color:var(--pc)}
+.pj-emptyc{padding:40px 24px;text-align:center}.pj-emptyc h3{font-family:var(--mono);margin:8px 0 6px;font-size:20px}.pj-emptyc p{color:var(--muted);margin:0 0 16px}
+.pj-ei{font-size:28px;color:var(--o)}
+.pj-detail{position:relative;padding:18px 22px 20px;margin-bottom:14px;overflow:hidden}
+.pj-detail::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--pc)}
+.pj-dh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pj-dh .sp{flex:1}
+.pj-del{color:#ff7b70;border-color:rgba(255,61,46,.3)}
+.pj-title{width:100%;background:none;border:0;outline:0;color:#fff;font-family:var(--mono);font-size:clamp(26px,3.4vw,38px);font-weight:600;letter-spacing:-.02em;margin:16px 0 4px;padding:0}
+.pj-title::placeholder{color:rgba(255,255,255,.25)}
+.pj-desc{width:100%;background:none;border:0;outline:0;color:rgba(243,239,250,.75);font:14.5px/1.5 var(--sans);resize:vertical;padding:0;min-height:44px}
+.pj-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}.pj-meta .sp{flex:1}
+.pj-dl{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.pj-dl input{background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:10px;color:var(--ink);padding:6px 10px;font:inherit;color-scheme:dark}
+.pj-colors{display:flex;gap:7px}.pj-colors button{width:20px;height:20px;border-radius:50%;border:2px solid transparent;background:var(--c);cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.4) inset;transition:transform .2s}
+.pj-colors button:hover{transform:scale(1.15)}.pj-colors button.on{border-color:#fff}
+.pj-subs{padding:18px 20px 16px}
+.pj-subs h2{font-family:var(--mono);font-size:19px;margin:0 0 12px;display:flex;align-items:baseline;gap:10px}.pj-subs h2 span{font-family:var(--sans);font-size:12.5px;color:var(--muted);font-weight:500}
+.pj-add{display:flex;gap:8px;margin-bottom:10px}
+.pj-add input{flex:1;min-width:0;background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:12px;padding:10px 14px;color:var(--ink);font:15px var(--sans);outline:0;transition:border-color .2s}
+.pj-add input:focus{border-color:color-mix(in srgb,var(--pc) 60%,transparent)}
+.pj-list{display:grid;gap:2px}
+.pj-sub{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:12px;transition:background .2s}
+.pj-sub:hover{background:rgba(255,255,255,.04)}
+.pj-st{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:14.5px var(--sans);padding:4px 0;border-bottom:1px solid transparent}
+.pj-st:focus{border-bottom-color:var(--line2)}
+.pj-sub.ok .pj-st{color:var(--muted);text-decoration:line-through}
+.pj-today,.pj-x,.pj-intodo{flex:none;border:0;background:none;color:var(--muted);cursor:pointer;font-size:12px;padding:4px 8px;border-radius:8px;opacity:0;transition:opacity .2s,background .2s,color .2s}
+.pj-intodo{opacity:1;background:rgba(255,106,26,.12);color:#ffb37a}
+.pj-sub:hover .pj-today,.pj-sub:hover .pj-x,.pj-sub:focus-within .pj-today,.pj-sub:focus-within .pj-x{opacity:1}
+.pj-today:hover{background:rgba(255,106,26,.14);color:#ffb37a}.pj-x{font-size:16px}.pj-x:hover{color:#ff7b70}
+.pj-empty{color:var(--muted);padding:10px 8px}
+.pj-donel{margin-top:10px}.pj-donel summary{cursor:pointer;color:var(--muted);font-size:13px;padding:6px 8px;list-style:none}.pj-donel summary::-webkit-details-marker{display:none}.pj-donel summary::before{content:"▸ "}.pj-donel[open] summary::before{content:"▾ "}
+@media (hover:none){.pj-today,.pj-x{opacity:1}}
+@media (max-width:760px){
+  .pj-hero{grid-template-columns:1fr;gap:14px;padding:18px}.pj-kpis span{font-size:12px}.pj-count{font-size:52px}.pj-kpis{gap:18px}.pj-kpis b{font-size:22px}
+  .pj-grid{grid-template-columns:minmax(0,1fr)}
+  .pj-detail{padding:16px}.pj-subs{padding:16px 14px}
+  .pj-today{font-size:0;padding:4px 6px}.pj-today::after{content:"→ Auj.";font-size:11.5px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
     <div class="logo"><i></i>Focus</div>
-    <nav class="tabs" id="tabs"><button data-tab="focus"><span class="ti">◉</span><span>Focus</span></button><button data-tab="todo"><span class="ti">✓</span><span>TODO</span></button><button data-tab="sport"><span class="ti">⚡</span><span>Sport</span></button><button data-tab="agenda"><span class="ti">▦</span><span>Agenda</span></button></nav>
+    <nav class="tabs" id="tabs"><button data-tab="focus"><span class="ti">◉</span><span>Focus</span></button><button data-tab="todo"><span class="ti">✓</span><span>TODO</span></button><button data-tab="projets"><span class="ti">◆</span><span>Projets</span></button><button data-tab="sport"><span class="ti">⚡</span><span>Sport</span></button><button data-tab="agenda"><span class="ti">▦</span><span>Agenda</span></button></nav>
     <div class="sp"></div>
     <div class="sync" id="sync" title="Synchronisation"><b></b><span>Local</span></div>
     <button class="ib" data-act="settings" title="Synchronisation & réglages">⚙<span class="lbl">Réglages</span></button>
@@ -962,6 +1028,8 @@ dialog{background:rgba(14,15,18,.94)!important;border:1px solid rgba(255,255,255
   </main>
 
 
+
+  <main class="view" id="v-projets" hidden><div id="pjRoot"></div></main>
 
   <main class="view" id="v-sport" hidden>
     <section class="glass sp-hero" id="spHero"></section>
@@ -1128,7 +1196,7 @@ function parseRec(x,today){
   return {rec,x};
 }
 function completeTask(t,quiet){
-  if(!t||t.done)return;let nx=null;
+  if(!t||t.done)return;if(t.psub){const sb=byId(t.psub);if(sb&&!sb.ok){sb.ok=Date.now();sb.updated=Date.now()}}let nx=null;
   if(t.rec){const today=ymd(new Date());let nd=nextOcc(t.rec,t.due);let g=0;while(nd<today&&g++<500)nd=nextOcc(t.rec,nd);
     if(t.rec.freq==='month'||t.rec.freq==='year'){}
     nx={...t,id:uid(),due:nd,done:null,deleted:false,created:Date.now(),updated:Date.now(),nextId:null};DB.tasks.push(nx)}
@@ -1340,7 +1408,7 @@ function renderComposer(){
   $('datebox').classList.toggle('on',C.hz==='date');
   requestAnimationFrame(()=>['hz','du','cat'].forEach(id=>liquid($(id))));$('starBtn').classList.toggle('on',C.star);
 }
-function render(){renderHero();renderFilters();renderBoard();renderDone();renderAgenda();renderSport();renderDay();renderLife();renderNotes();renderWx();renderPg()}
+function render(){renderProjects();renderHero();renderFilters();renderBoard();renderDone();renderAgenda();renderSport();renderDay();renderLife();renderNotes();renderWx();renderPg()}
 
 /* ===== Interactions ===== */
 let toastT,toastFn;
@@ -1499,15 +1567,15 @@ function liquid(seg){
   seg._lq=to;
 }
 const refreshLiquids=()=>document.querySelectorAll('#tabs,.view:not([hidden]) .seg.lq,dialog[open] .seg.lq').forEach(liquid);
-const TABS=['focus','todo','sport','agenda'];let TAB=(location.hash.slice(1)||localStorage.getItem('focus.tab')||'focus');if(!TABS.includes(TAB))TAB='focus';
-function renderPg(){const T={todo:['TODO',()=>open().length+' tâche'+(open().length>1?'s':'')+' ouverte'+(open().length>1?'s':'')],sport:['Sport',()=>'Tes séances, semaine par semaine'],agenda:['Agenda',()=>'Pro, perso et sport au même endroit']};
+const TABS=['focus','todo','projets','sport','agenda'];let TAB=(location.hash.slice(1)||localStorage.getItem('focus.tab')||'focus');if(!TABS.includes(TAB))TAB='focus';
+function renderPg(){const T={todo:['TODO',()=>open().length+' tâche'+(open().length>1?'s':'')+' ouverte'+(open().length>1?'s':'')],projets:['Projets',()=>'Tes chantiers au long cours, étape par étape'],sport:['Sport',()=>'Tes séances, semaine par semaine'],agenda:['Agenda',()=>'Pro, perso et sport au même endroit']};
   const h=$('pghead');if(!h)return;const t=T[TAB];h.hidden=!t;if(t){$('pgTitle').textContent=t[0];$('pgSub').textContent=t[1]()}}
 function showTab(k){
   if(!TABS.includes(k))return;TAB=k;localStorage.setItem('focus.tab',k);
   if(location.hash!=='#'+k)history.replaceState(null,'','#'+k);
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===k));liquid($('tabs'));
   document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+k);
-  if(k==='agenda')renderAgenda();if(k==='sport')renderSport();if(k==='focus'){renderDay();wxLoad()}renderPg();
+  if(k==='agenda')renderAgenda();if(k==='sport')renderSport();if(k==='projets')renderProjects();if(k==='focus'){renderDay();wxLoad()}renderPg();
   requestAnimationFrame(refreshLiquids);
   const td=k==='agenda'&&isMobile()&&document.querySelector('.mday.today');
   if(td)setTimeout(()=>window.scrollTo({top:td.getBoundingClientRect().top+window.scrollY-80,behavior:'smooth'}),250);else window.scrollTo({top:0,behavior:'smooth'});
@@ -2271,6 +2339,90 @@ document.getElementById('nhQ').addEventListener('input',nhPrev);
 document.getElementById('nhCap').addEventListener('submit',e=>{e.preventDefault();nhSubmit()});
 document.getElementById('nhMic').addEventListener('click',()=>{MICNH=true;toggleMic()});
 nhPrev();
+
+/* ===== Projets ===== */
+const PJC=['#ff8a3d','#5b8def','#41d69a','#b68cff','#ff5d8f','#f7d26a'];
+const PJ={id:null,filter:'actif'};
+const projs=()=>DB.tasks.filter(t=>t.kind==='project'&&!t.deleted);
+const subsOf=pid=>DB.tasks.filter(t=>t.kind==='sub'&&t.pid===pid&&!t.deleted).sort((a,b)=>(a.order||0)-(b.order||0)||(a.created||0)-(b.created||0));
+const pjStat=p=>p.fin?'fini':p.pause?'pause':'actif';
+function pjProg(p){const s=subsOf(p.id),d=s.filter(x=>x.ok).length;return {s,d,n:s.length,pc:s.length?d/s.length:0}}
+function pjDue(p){if(!p.due||p.fin)return '';const n=Math.round((new Date(p.due+'T12:00')-new Date(ymd(new Date())+'T12:00'))/864e5),lb=new Date(p.due+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+  return n<0?`<span class="pj-due late">Échéance dépassée · ${lb}</span>`:n===0?`<span class="pj-due soon">Aujourd'hui</span>`:n<=14?`<span class="pj-due soon">J-${n} · ${lb}</span>`:`<span class="pj-due">${lb}</span>`}
+const pjLinked=s=>{const t=s.tid&&byId(s.tid);return t&&!t.deleted&&!t.done?t:null};
+function pjSubRow(s){const lk=pjLinked(s);
+  return `<div class="pj-sub ${s.ok?'ok':''}"><button class="pj-ck" data-pjsub="${esc(s.id)}" aria-label="${s.ok?'Rouvrir':'Valider'}">${s.ok?'✓':''}</button>
+    <input class="pj-st" data-pjedit="${esc(s.id)}" value="${esc(s.title)}" aria-label="Sous-tâche">
+    ${s.ok?'':lk?`<span class="pj-intodo" data-tab="todo">Dans TODO</span>`:`<button class="pj-today" data-pjtoday="${esc(s.id)}" title="L'ajouter à TODO pour aujourd'hui">→ Aujourd'hui</button>`}
+    <button class="pj-x" data-pjdelsub="${esc(s.id)}" aria-label="Supprimer">×</button></div>`}
+function renderProjects(){const root=$('pjRoot');if(!root)return;
+  const ae=document.activeElement,keep=ae&&root.contains(ae)&&ae.id?{id:ae.id,v:ae.value,a:ae.selectionStart,b:ae.selectionEnd}:null;
+  const all=projs(),p=PJ.id&&all.find(x=>x.id===PJ.id);if(PJ.id&&!p)PJ.id=null;
+  if(p){const {s,d,n,pc}=pjProg(p),open=s.filter(x=>!x.ok),done=s.filter(x=>x.ok),st=pjStat(p);
+    root.innerHTML=`<section class="glass pj-detail" style="--pc:${p.color||PJC[0]}">
+      <div class="pj-dh"><button class="btn sm" data-pj="back">‹ Projets</button><span class="sp"></span>
+        <div class="seg lq" id="pjStat">${[['actif','En cours'],['pause','En pause'],['fini','Terminé']].map(([k,l])=>`<button type="button" data-pjstat="${k}" class="${st===k?'on':''}">${l}</button>`).join('')}</div>
+        <button class="btn sm pj-del" data-pj="del">Supprimer</button></div>
+      <input class="pj-title" id="pjTitle" value="${esc(p.title||'')}" placeholder="Nom du projet" maxlength="80">
+      <textarea class="pj-desc" id="pjDesc" rows="2" placeholder="Objectif, contexte, liens utiles…">${esc(p.note||'')}</textarea>
+      <div class="pj-meta"><label class="pj-dl">Échéance <input type="date" id="pjDue" value="${p.due||''}"></label>${pjDue(p)}<span class="sp"></span>
+        <div class="pj-colors">${PJC.map(c=>`<button type="button" data-pjcolor="${c}" class="${(p.color||PJC[0])===c?'on':''}" style="--c:${c}" aria-label="Couleur"></button>`).join('')}</div></div>
+      <div class="pj-prog big"><div class="pj-track"><i style="width:${Math.round(pc*100)}%"></i></div><b>${Math.round(pc*100)}%</b><span>${d}/${n} sous-tâche${n>1?'s':''}</span></div>
+    </section>
+    <section class="glass pj-subs" style="--pc:${p.color||PJC[0]}">
+      <h2>Sous-tâches <span>${open.length} à faire</span></h2>
+      <form class="pj-add" id="pjAdd" autocomplete="off"><input id="pjAddQ" placeholder="Ajouter une sous-tâche… (colle une liste pour en créer plusieurs)" enterkeyhint="done"><button class="go">Ajouter</button></form>
+      <div class="pj-list">${open.map(pjSubRow).join('')||`<div class="pj-empty">${n?'Tout est validé 🎉':'Découpe ton projet en petites étapes concrètes.'}</div>`}</div>
+      ${done.length?`<details class="pj-donel"${PJ.showDone?' open':''}><summary>Terminées (${done.length})</summary><div class="pj-list">${done.map(pjSubRow).join('')}</div></details>`:''}
+    </section>`;
+  }else{const cnt={actif:0,pause:0,fini:0};all.forEach(x=>cnt[pjStat(x)]++);
+    const list=all.filter(x=>pjStat(x)===PJ.filter).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')||(b.updated||0)-(a.updated||0));
+    const left=all.filter(x=>pjStat(x)==='actif').reduce((n,x)=>n+subsOf(x.id).filter(s=>!s.ok).length,0);
+    const wk=Date.now()-7*864e5,doneWk=DB.tasks.filter(t=>t.kind==='sub'&&!t.deleted&&t.ok&&t.ok>wk).length;
+    root.innerHTML=`<section class="glass pj-hero"><div><div class="pj-count">${cnt.actif}</div><div class="pj-lbl">projet${cnt.actif>1?'s':''} en cours</div></div>
+      <div class="pj-kpis"><div><b>${left}</b><span>sous-tâches à faire</span></div><div><b>${doneWk}</b><span>validées cette semaine</span></div></div>
+      <button class="go" data-pj="new">+ Projet</button></section>
+      <div class="pj-bar"><div class="seg lq" id="pjSeg">${[['actif','En cours'],['pause','En pause'],['fini','Terminés']].map(([k,l])=>`<button type="button" data-pjf="${k}" class="${PJ.filter===k?'on':''}">${l}<small>${cnt[k]}</small></button>`).join('')}</div></div>
+      ${list.length?`<div class="pj-grid">${list.map(x=>{const {s,d,n,pc}=pjProg(x),nx=s.filter(y=>!y.ok).slice(0,3);
+        return `<article class="glass pj-card" data-pjopen="${esc(x.id)}" style="--pc:${x.color||PJC[0]}" tabindex="0">
+          <div class="pj-top"><span class="pj-dot"></span><h3>${esc(x.title||'Projet sans nom')}</h3>${pjDue(x)}</div>
+          ${x.note?`<p class="pj-note">${esc(x.note.slice(0,140))}${x.note.length>140?'…':''}</p>`:''}
+          <div class="pj-prog"><div class="pj-track"><i style="width:${Math.round(pc*100)}%"></i></div><b>${d}/${n}</b></div>
+          ${nx.length?`<div class="pj-next">${nx.map(y=>`<div class="pj-ni"><button class="pj-ck" data-pjsub="${esc(y.id)}" aria-label="Valider"></button><span>${esc(y.title)}</span></div>`).join('')}${s.filter(y=>!y.ok).length>3?`<div class="pj-more">+ ${s.filter(y=>!y.ok).length-3} autres</div>`:''}</div>`:`<div class="pj-more">${n?'Toutes les sous-tâches sont faites':'Aucune sous-tâche pour l\'instant'}</div>`}
+        </article>`}).join('')}</div>`
+      :`<section class="glass pj-emptyc"><div class="pj-ei">◆</div><h3>${PJ.filter==='actif'?'Aucun projet en cours':PJ.filter==='pause'?'Aucun projet en pause':'Aucun projet terminé'}</h3><p>${PJ.filter==='actif'?'Note ici tes chantiers au long cours, puis découpe-les en sous-tâches à valider.':'Ils apparaîtront ici.'}</p>${PJ.filter==='actif'?'<button class="go" data-pj="new">+ Créer un projet</button>':''}</section>`}`}
+  if(keep){const el=document.getElementById(keep.id);if(el){el.focus();if('value' in el&&el.value!==keep.v&&keep.id==='pjAddQ')el.value=keep.v;try{el.setSelectionRange(keep.a,keep.b)}catch(e){}}}
+  requestAnimationFrame(()=>{['pjSeg','pjStat'].forEach(i=>{const el=$(i);if(el&&TAB==='projets')liquid(el)})})}
+function pjNew(){const n=projs().length,p={id:'pj-'+uid(),kind:'project',title:'',note:'',due:null,color:PJC[n%PJC.length],created:Date.now(),updated:Date.now(),deleted:false};
+  DB.tasks.push(p);PJ.id=p.id;PJ.filter='actif';persist();vt(renderProjects);setTimeout(()=>$('pjTitle')&&$('pjTitle').focus(),80)}
+function pjBack(){const p=PJ.id&&byId(PJ.id);if(p&&!p.deleted&&!p.title&&!p.note&&!subsOf(p.id).length){p.deleted=true;p.updated=Date.now();persist()}PJ.id=null;vt(renderProjects);window.scrollTo({top:0,behavior:'smooth'})}
+function pjToggle(id){const s=byId(id);if(!s)return;const on=!s.ok;touch(s,{ok:on?Date.now():null});
+  const t=pjLinked(s)||(s.tid&&byId(s.tid));if(on&&t&&!t.done&&!t.deleted)touch(t,{done:Date.now()});
+  if(on){const p=byId(s.pid),{d,n}=pjProg(p);if(n&&d===n&&!p.fin)toast('Toutes les sous-tâches sont validées 🎉 Tu peux passer le projet en « Terminé ».');else toast('Sous-tâche validée')}}
+document.addEventListener('click',e=>{if(!e.target.closest('#pjRoot'))return;
+  const ck=e.target.closest('[data-pjsub]');if(ck){e.stopPropagation();pjToggle(ck.dataset.pjsub);return}
+  const a=e.target.closest('[data-pj]');if(a){const k=a.dataset.pj;
+    if(k==='new')pjNew();else if(k==='back')pjBack();
+    else if(k==='del'){const p=byId(PJ.id);if(!p)return;const ss=subsOf(p.id);[p,...ss].forEach(x=>{x.deleted=true;x.updated=Date.now()});PJ.id=null;persist();vt(renderProjects);
+      toast('Projet supprimé',()=>{[p,...ss].forEach(x=>{x.deleted=false;x.updated=Date.now()});PJ.id=p.id;persist();renderProjects()})}return}
+  const f=e.target.closest('[data-pjf]');if(f){PJ.filter=f.dataset.pjf;vt(renderProjects);return}
+  const st=e.target.closest('[data-pjstat]');if(st){const p=byId(PJ.id),k=st.dataset.pjstat;touch(p,{fin:k==='fini'?Date.now():null,pause:k==='pause'});if(k==='fini')toast('Projet terminé 🎉 Bravo !');return}
+  const co=e.target.closest('[data-pjcolor]');if(co){touch(byId(PJ.id),{color:co.dataset.pjcolor});return}
+  const td=e.target.closest('[data-pjtoday]');if(td){const s=byId(td.dataset.pjtoday),p=byId(s.pid),t={id:uid(),title:s.title,due:ymd(new Date()),time:null,dur:null,star:false,note:'Projet : '+(p.title||''),cat:guessCat(s.title),to:'',client:'',rec:null,psub:s.id,created:Date.now(),updated:Date.now(),done:null,deleted:false};
+    DB.tasks.push(t);touch(s,{tid:t.id});toast('Ajoutée à TODO pour aujourd\'hui');return}
+  const dl=e.target.closest('[data-pjdelsub]');if(dl){const s=byId(dl.dataset.pjdelsub);touch(s,{deleted:true});toast('Sous-tâche supprimée',()=>touch(s,{deleted:false}));return}
+  const sm=e.target.closest('.pj-donel summary');if(sm){PJ.showDone=!sm.parentElement.open;return}
+  const op=e.target.closest('[data-pjopen]');if(op&&!e.target.closest('button,input,a')){PJ.id=op.dataset.pjopen;vt(renderProjects);window.scrollTo({top:0,behavior:'smooth'})}});
+document.addEventListener('keydown',e=>{const op=e.target.closest&&e.target.closest('[data-pjopen]');if(op&&e.key==='Enter'&&e.target===op){PJ.id=op.dataset.pjopen;vt(renderProjects)}
+  if(e.target.matches&&e.target.matches('.pj-st')&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
+document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closest('#pjRoot'))return;const p=PJ.id&&byId(PJ.id);
+  if(t.id==='pjTitle'&&p)touch(p,{title:t.value.trim()});else if(t.id==='pjDesc'&&p)touch(p,{note:t.value.trim()});else if(t.id==='pjDue'&&p)touch(p,{due:t.value||null});
+  else if(t.dataset.pjedit){const s=byId(t.dataset.pjedit),v=t.value.trim();if(!v){touch(s,{deleted:true});toast('Sous-tâche supprimée',()=>touch(s,{deleted:false}))}else if(v!==s.title)touch(s,{title:v})}});
+document.addEventListener('submit',e=>{if(e.target.id!=='pjAdd')return;e.preventDefault();const q=$('pjAddQ'),p=byId(PJ.id);if(!p)return;
+  const lines=q.value.split(/\n|;/).map(x=>x.replace(/^\s*(?:[-*•]|\d+[.)])\s*/,'').trim()).filter(Boolean);if(!lines.length)return;
+  let o=subsOf(p.id).reduce((m,x)=>Math.max(m,x.order||0),0);lines.forEach(l=>DB.tasks.push({id:'sb-'+uid(),kind:'sub',pid:p.id,title:l,ok:null,order:++o,created:Date.now(),updated:Date.now(),deleted:false}));
+  q.value='';persist();setTimeout(()=>$('pjAddQ')&&$('pjAddQ').focus(),30)});
+document.addEventListener('paste',e=>{if(e.target.id!=='pjAddQ')return;const t=(e.clipboardData||window.clipboardData).getData('text');if(t&&t.includes('\n')){e.preventDefault();e.target.value=t;$('pjAdd').requestSubmit()}});
 
 /* ===== Démarrage ===== */
 /* Nettoyage : retire les tâches d'exemple jamais modifiées (une seule fois) */
