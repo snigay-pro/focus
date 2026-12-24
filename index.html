@@ -879,6 +879,17 @@ dialog{background:rgba(14,15,18,.94)!important;border:1px solid rgba(255,255,255
 .nh-ag .lb{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px}
 .nh-ag .r.past{opacity:.45}
 .nh-ag .r.now{background:rgba(255,106,26,.08)}.nh-ag .r.now::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--o)}
+.md.off{background:repeating-linear-gradient(135deg,rgba(247,210,106,.24) 0 8px,rgba(247,210,106,.13) 8px 16px)!important;border-color:rgba(247,210,106,.6)!important}
+.md.off.out{opacity:.5}
+.md .mls{display:flex;flex-direction:column;gap:3px;min-width:0}
+.md .mev{display:flex;align-items:center;gap:5px;min-width:0;font-size:12px;line-height:1.2;padding:2px 5px 2px 2px;border-radius:7px;background:color-mix(in srgb,var(--ec) 14%,transparent)}
+.md .mev .mt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.md .mic{flex:none;width:18px;height:18px;display:inline-grid;place-items:center;font-size:11px;border-radius:6px;background:color-mix(in srgb,var(--ec) 22%,transparent)}
+.md .msp{display:flex;flex-wrap:wrap;gap:3px;margin-top:auto}
+.md .mmore{font-size:11px;color:var(--muted);padding-left:4px}
+.md .mwk{font-style:normal;font-size:11px;opacity:.4}
+.md .mics{display:none}
+@media (max-width:640px){.md .mls,.md .msp{display:none}.md .mics{display:flex;flex-wrap:wrap;gap:2px;margin-top:auto}.md .mic{width:15px;height:15px;font-size:9px;border-radius:4px}.md .mwk{display:none}}
 </style>
 </head>
 <body>
@@ -1552,10 +1563,14 @@ function renderAgenda(){
     const m0=new Date(ref.getFullYear(),ref.getMonth(),1),mEnd=new Date(ref.getFullYear(),ref.getMonth()+1,0),s=wkStart(m0),n=Math.ceil((Math.round((sod(mEnd)-s)/DAY)+1)/7);
     $('agTitle').innerHTML=`${m0.toLocaleDateString('fr-FR',{month:'long',year:'numeric'}).replace(/^./,c=>c.toUpperCase())}`;
     h='<div class="mo">'+['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map(x=>`<div class="mh">${x}</div>`).join('');
-    for(let i=0;i<n*7;i++){const dt=addD(s,i),d=ymd(dt),off=OFF.has(d);let tip=[],sp='';
-      const bars=ZONES.map(z=>{const {items,work}=cellData(d,z,OFF);items.forEach(e=>tip.push(`${z.l} : ${evLabel(e)}${e.start?' ('+e.start+')':''}`));const c=items[0]?evColor(items[0]):work?EVT.travail.c:'';return `<i style="${c?`background:${c};opacity:${items[0]?1:.35}`:''}"></i>`}).join('');
-      evs().filter(e=>e.date===d&&e.type==='sport'&&shown(e)).forEach(e=>sp+=evIcon(e));
-      h+=`<div class="md ${dt.getMonth()===ref.getMonth()?'':'out'} ${d===today?'today':''} ${off?'off':''}" data-day="${d}" title="${esc(tip.join('\n')||'Aucune activité')}"><div class="mdh"><b>${dt.getDate()}</b><span>${off?'🏖':''}</span></div><div class="mi">${sp}</div><div class="mz">${bars}</div></div>`}
+    for(let i=0;i<n*7;i++){const dt=addD(s,i),d=ymd(dt),off=OFF.has(d),seen=new Set(),list=[];let work=false;
+      ZONES.forEach(z=>{const c=cellData(d,z,OFF);if(c.work)work=true;c.items.forEach(e=>{if(!seen.has(e.id)){seen.add(e.id);list.push(e)}})});
+      list.sort((a,b)=>(a.start||ZONES.find(z=>z.k===a.zone).from).localeCompare(b.start||ZONES.find(z=>z.k===b.zone).from));
+      const tip=list.map(e=>`${e.start?e.start.replace(':','h')+' ':''}${evLabel(e)}`),spt=list.filter(e=>e.type==='sport'),oth=list.filter(e=>e.type!=='sport'),MAX=3;
+      const rows=oth.slice(0,MAX).map(e=>`<div class="mev" style="--ec:${evColor(e)}"><span class="mic">${evIcon(e)}</span><span class="mt">${esc(evLabel(e))}</span></div>`).join('')+(oth.length>MAX?`<div class="mmore">+${oth.length-MAX}</div>`:'');
+      const icons=list.map(e=>`<span class="mic ${e.type==='sport'?'sp':''}" style="--ec:${evColor(e)}">${evIcon(e)}</span>`).join('');
+      h+=`<div class="md ${dt.getMonth()===ref.getMonth()?'':'out'} ${d===today?'today':''} ${off?'off':''}" data-day="${d}" title="${esc((off?'Congés\n':'')+(tip.join('\n')||(off?'':'Aucune activité')))}"><div class="mdh"><b>${dt.getDate()}</b><span>${off?'🏖':work&&!list.length?'<em class="mwk" title="Travail">💼</em>':''}</span></div>
+        <div class="mls">${rows}</div>${spt.length?`<div class="msp">${spt.map(e=>`<span class="mic sp" style="--ec:${evColor(e)}" title="${esc(evLabel(e))}">${evIcon(e)}</span>`).join('')}</div>`:''}<div class="mics">${icons}</div></div>`}
     h+='</div>';
   }
   $('agGrid').innerHTML=h;
