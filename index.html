@@ -1027,6 +1027,8 @@ dialog .row>.field{min-width:0}
 dialog input[type=date],dialog input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;width:100%;max-width:100%;box-sizing:border-box;min-height:42px;text-align:left}
 dialog input::-webkit-date-and-time-value{text-align:left}
 @media (max-width:640px){#infoDlg .row{grid-template-columns:1fr!important}.md .mdh span{display:none}.md.mtop::before{left:-2px;right:-2px;top:-3.5px}.md.mleft::after{left:-3.5px;top:-3.5px;bottom:-2px}}
+@keyframes wdFlash{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}25%,60%{box-shadow:0 0 0 3px rgba(255,255,255,.8)}}
+.wd-flash{animation:wdFlash 1.6s ease both}
 </style>
 </head>
 <body>
@@ -1700,9 +1702,9 @@ function renderAgenda(){
     const ws=wkStart(ref),days=[...Array(7)].map((_,i)=>ymd(addD(ws,i))),we=addD(ws,6);
     $('agTitle').innerHTML=`Semaine ${isoWeek(ws)}<small>${ws.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})} – ${we.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'})}</small>`;
     if(isMobile()){
-      h='<div class="mlist">'+days.map(d=>{const dt=new Date(d+'T12:00');return `<div class="mday ${d===today?'today':''} ${OFF.has(d)?'off':''}"><div class="mdhd"><span class="dd">${dt.getDate()}</span><span class="dn">${dt.toLocaleDateString('fr-FR',{weekday:'long'})}${d===today?' · aujourd\'hui':''}</span>${offBtn(d,OFF)}</div>${infoChips(d)}${ZONES.map(z=>`<div class="mz2"><div class="zl"><b>${z.l}</b><small>${z.s}</small></div>${cellHTML(d,z,OFF,today)}</div>`).join('')}</div>`}).join('')+'</div>';
+      h='<div class="mlist">'+days.map(d=>{const dt=new Date(d+'T12:00');return `<div class="mday ${d===today?'today':''} ${OFF.has(d)?'off':''}" data-wd="${d}"><div class="mdhd"><span class="dd">${dt.getDate()}</span><span class="dn">${dt.toLocaleDateString('fr-FR',{weekday:'long'})}${d===today?' · aujourd\'hui':''}</span>${offBtn(d,OFF)}</div>${infoChips(d)}${ZONES.map(z=>`<div class="mz2"><div class="zl"><b>${z.l}</b><small>${z.s}</small></div>${cellHTML(d,z,OFF,today)}</div>`).join('')}</div>`}).join('')+'</div>';
     }else{
-      h='<div class="wk"><div></div>'+days.map(d=>{const dt=new Date(d+'T12:00');return `<div class="dh ${d===today?'today':''} ${OFF.has(d)?'off':''}"><div class="dn">${dt.toLocaleDateString('fr-FR',{weekday:'short'})}</div><div class="dd">${dt.getDate()}</div>${offBtn(d,OFF)}${infoChips(d)}</div>`}).join('');
+      h='<div class="wk"><div></div>'+days.map(d=>{const dt=new Date(d+'T12:00');return `<div class="dh ${d===today?'today':''} ${OFF.has(d)?'off':''}" data-wd="${d}"><div class="dn">${dt.toLocaleDateString('fr-FR',{weekday:'short'})}</div><div class="dd">${dt.getDate()}</div>${offBtn(d,OFF)}${infoChips(d)}</div>`}).join('');
       ZONES.forEach(z=>{h+=`<div class="zl"><b>${z.l}</b><small>${z.s}</small></div>`+days.map(d=>cellHTML(d,z,OFF,today)).join('')});
       h+='</div>';
     }
@@ -1802,7 +1804,8 @@ document.addEventListener('click',e=>{
   const an=e.target.closest('[data-agnav]');if(an){agNav(+an.dataset.agnav);return}
   const af=e.target.closest('[data-af]');if(af){const k=af.dataset.af;if(k==='reset')AF.off=[];else AF.off=AF.off.includes(k)?AF.off.filter(x=>x!==k):[...AF.off,k];saveAG();vt(renderAgenda);return}
   const of=e.target.closest('[data-off]');if(of){toggleOff(of.dataset.off);return}
-  const md=e.target.closest('[data-day]');if(md){AG.mode='week';AG.ref=md.dataset.day;saveAG();vt(renderAgenda);return}
+  const md=e.target.closest('[data-day]');if(md){const d=md.dataset.day;AG.mode='week';AG.ref=d;saveAG();vt(renderAgenda);setTimeout(()=>{const el=document.querySelector(`#v-agenda [data-wd="${d}"]`);if(!el)return;
+    const y=el.getBoundingClientRect().top+scrollY-(isMobile()?14:90);window.scrollTo({top:Math.max(0,y),behavior:'smooth'});el.classList.remove('wd-flash');void el.offsetWidth;el.classList.add('wd-flash')},380);return}
   const de=e.target.closest('[data-delev]');if(de){e.stopPropagation();const ev=DB.tasks.find(x=>x.id===de.dataset.delev);if(ev){touch(ev,{deleted:true});toast('Séance supprimée',()=>touch(ev,{deleted:false}))}return}
   const ee=e.target.closest('[data-ev],[data-editev]');if(ee){const ev=DB.tasks.find(x=>x.id===(ee.dataset.ev||ee.dataset.editev));if(ev)openEv(ev);return}
   const ad=e.target.closest('[data-addev]');if(ad){openEv(null,{date:ad.dataset.date,zone:ad.dataset.zone});return}
