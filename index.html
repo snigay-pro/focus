@@ -1014,6 +1014,13 @@ dialog{background:rgba(14,15,18,.94)!important;border:1px solid rgba(255,255,255
   .sw-ph{margin:0;text-align:left;padding:8px 0}
   .sw-pal{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px 12px;padding:0 14px;flex-wrap:wrap}
 }
+.ifs{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.if{display:block;max-width:100%;text-align:left;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--ink);font-size:11.5px;line-height:1.3;padding:4px 8px;border-radius:8px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:background .2s}
+.if:hover{background:rgba(255,255,255,.12)}
+.mday .ifs{flex-direction:row;flex-wrap:wrap;margin:4px 0 8px}
+.md .mev.minf{background:rgba(255,255,255,.08);cursor:pointer}.md .mev.minf .mic,.md .mic.minf{background:rgba(255,255,255,.14);font-size:10px}
+.nh-inf{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 10px}.nh-inf .if{display:inline-block;font-size:13px;padding:5px 11px;border-radius:99px}
+.if-hint{color:var(--muted);font-size:13px;margin:-4px 0 12px}
 </style>
 </head>
 <body>
@@ -1097,7 +1104,7 @@ dialog{background:rgba(14,15,18,.94)!important;border:1px solid rgba(255,255,255
       <div class="ag-nav"><button class="ib" data-agnav="-1" title="Précédent (←)">‹</button><button class="btn sm" data-agnav="0">Aujourd'hui</button><button class="ib" data-agnav="1" title="Suivant (→)">›</button></div>
       <h2 id="agTitle"></h2>
       <div class="sp"></div>
-      <button class="go" data-act="newev">+ Activité</button>
+      <button class="btn" data-act="newinfo" title="Ajouter une info sans créneau">ℹ︎ Info</button><button class="go" data-act="newev">+ Activité</button>
     </div>
     <div class="ag-filters" id="agFilters"></div>
     <section class="glass ag" id="agGrid"></section>
@@ -1145,6 +1152,14 @@ dialog{background:rgba(14,15,18,.94)!important;border:1px solid rgba(255,255,255
   <div class="dacts"><button class="btn" value="export">Exporter (sauvegarde)</button><span class="sp"></span><button class="btn" value="cancel">Fermer</button><button class="go" value="save">Enregistrer</button></div>
 </form></dialog>
 
+<dialog id="infoDlg"><form method="dialog" id="infoForm">
+  <h3 id="infoTitle">Nouvelle info</h3>
+  <p class="if-hint">Un repère dans ton agenda, sans créneau : anniversaire, grève, livraison, salon…</p>
+  <div class="field"><label>Info</label><input name="title" maxlength="80" placeholder="Anniversaire de Léa, grève SNCF…" required></div>
+  <div class="row"><div class="field"><label>Le</label><input type="date" name="date" required></div><div class="field"><label>Jusqu'au (facultatif)</label><input type="date" name="end"></div></div>
+  <input type="hidden" name="id">
+  <div class="dacts"><button class="btn danger" value="delete" id="infoDel" formnovalidate>Supprimer</button><span class="sp"></span><button class="btn" value="cancel" formnovalidate>Annuler</button><button class="go" value="save">Enregistrer</button></div>
+</form></dialog>
 <dialog id="evDlg"><form method="dialog" id="evForm">
   <h3 id="evTitle">Nouvelle activité</h3>
   <div class="field"><label>Type</label><div class="seg lq wrapseg" id="evType"></div></div>
@@ -1680,9 +1695,9 @@ function renderAgenda(){
     const ws=wkStart(ref),days=[...Array(7)].map((_,i)=>ymd(addD(ws,i))),we=addD(ws,6);
     $('agTitle').innerHTML=`Semaine ${isoWeek(ws)}<small>${ws.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})} – ${we.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'})}</small>`;
     if(isMobile()){
-      h='<div class="mlist">'+days.map(d=>{const dt=new Date(d+'T12:00');return `<div class="mday ${d===today?'today':''} ${OFF.has(d)?'off':''}"><div class="mdhd"><span class="dd">${dt.getDate()}</span><span class="dn">${dt.toLocaleDateString('fr-FR',{weekday:'long'})}${d===today?' · aujourd\'hui':''}</span>${offBtn(d,OFF)}</div>${ZONES.map(z=>`<div class="mz2"><div class="zl"><b>${z.l}</b><small>${z.s}</small></div>${cellHTML(d,z,OFF,today)}</div>`).join('')}</div>`}).join('')+'</div>';
+      h='<div class="mlist">'+days.map(d=>{const dt=new Date(d+'T12:00');return `<div class="mday ${d===today?'today':''} ${OFF.has(d)?'off':''}"><div class="mdhd"><span class="dd">${dt.getDate()}</span><span class="dn">${dt.toLocaleDateString('fr-FR',{weekday:'long'})}${d===today?' · aujourd\'hui':''}</span>${offBtn(d,OFF)}</div>${infoChips(d)}${ZONES.map(z=>`<div class="mz2"><div class="zl"><b>${z.l}</b><small>${z.s}</small></div>${cellHTML(d,z,OFF,today)}</div>`).join('')}</div>`}).join('')+'</div>';
     }else{
-      h='<div class="wk"><div></div>'+days.map(d=>{const dt=new Date(d+'T12:00');return `<div class="dh ${d===today?'today':''} ${OFF.has(d)?'off':''}"><div class="dn">${dt.toLocaleDateString('fr-FR',{weekday:'short'})}</div><div class="dd">${dt.getDate()}</div>${offBtn(d,OFF)}</div>`}).join('');
+      h='<div class="wk"><div></div>'+days.map(d=>{const dt=new Date(d+'T12:00');return `<div class="dh ${d===today?'today':''} ${OFF.has(d)?'off':''}"><div class="dn">${dt.toLocaleDateString('fr-FR',{weekday:'short'})}</div><div class="dd">${dt.getDate()}</div>${offBtn(d,OFF)}${infoChips(d)}</div>`}).join('');
       ZONES.forEach(z=>{h+=`<div class="zl"><b>${z.l}</b><small>${z.s}</small></div>`+days.map(d=>cellHTML(d,z,OFF,today)).join('')});
       h+='</div>';
     }
@@ -1693,12 +1708,12 @@ function renderAgenda(){
     for(let i=0;i<n*7;i++){const dt=addD(s,i),d=ymd(dt),off=OFF.has(d),seen=new Set(),list=[];let work=false;
       ZONES.forEach(z=>{const c=cellData(d,z,OFF);if(c.work)work=true;c.items.forEach(e=>{if(!seen.has(e.id)){seen.add(e.id);list.push(e)}})});
       list.sort((a,b)=>(a.start||ZONES.find(z=>z.k===a.zone).from).localeCompare(b.start||ZONES.find(z=>z.k===b.zone).from));
-      const tip=list.map(e=>`${e.start?e.start.replace(':','h')+' ':''}${evLabel(e)}`),spt=list.filter(e=>e.type==='sport'),oth=list.filter(e=>e.type!=='sport'),MAX=3;
+      const tip=infosOn(d).map(x=>'ℹ︎ '+x.title).concat(list.map(e=>`${e.start?e.start.replace(':','h')+' ':''}${evLabel(e)}`)),spt=list.filter(e=>e.type==='sport'),oth=list.filter(e=>e.type!=='sport'),MAX=3;
       const rows=oth.slice(0,MAX).map(e=>`<div class="mev" style="--ec:${evColor(e)}"><span class="mic">${evIcon(e)}</span><span class="mt">${esc(evLabel(e))}</span></div>`).join('')+(oth.length>MAX?`<div class="mmore">+${oth.length-MAX}</div>`:'');
-      const icons=list.map(e=>`<span class="mic ${e.type==='sport'?'sp':''}" style="--ec:${evColor(e)}">${evIcon(e)}</span>`).join('');
+      const icons=infosOn(d).map(()=>'<span class="mic minf">ℹ︎</span>').join('')+list.map(e=>`<span class="mic ${e.type==='sport'?'sp':''}" style="--ec:${evColor(e)}">${evIcon(e)}</span>`).join('');
       const dn=dt.getDate(),mcls=[dt.getMonth()%2?'ma':'',dn===1?'m1':'',dn<=7&&i>=7?'mtop':'',dn===1&&i%7?'mleft':'',d<today?'past':''].join(' ');
       h+=`<div class="md ${mcls} ${d===today?'today':''} ${off?'off':''}" data-day="${d}" title="${esc((off?'Congés\n':'')+(tip.join('\n')||(off?'':'Aucune activité')))}"><div class="mdh"><b>${dn}${dn===1||i===0?`<em class="mmn">${dt.toLocaleDateString('fr-FR',{month:'short'}).replace('.','')}</em>`:''}</b><span>${off?'🏖':work&&!list.length?'<em class="mwk" title="Travail">💼</em>':''}</span></div>
-        <div class="mls">${rows}</div>${spt.length?`<div class="msp">${spt.map(e=>`<span class="mic sp" style="--ec:${evColor(e)}" title="${esc(evLabel(e))}">${evIcon(e)}</span>`).join('')}</div>`:''}<div class="mics">${icons}</div></div>`}
+        <div class="mls">${infosOn(d).map(x=>`<div class="mev minf" data-info="${esc(x.id)}"><span class="mic">ℹ︎</span><span class="mt">${esc(x.title)}</span></div>`).join('')}${rows}</div>${spt.length?`<div class="msp">${spt.map(e=>`<span class="mic sp" style="--ec:${evColor(e)}" title="${esc(evLabel(e))}">${evIcon(e)}</span>`).join('')}</div>`:''}<div class="mics">${icons}</div></div>`}
     h+='</div>';
   }
   $('agGrid').innerHTML=h;
@@ -2358,7 +2373,8 @@ function nhSubmit(){const q=document.getElementById('nhQ'),its=nhItems(q.value);
 
 
 function nhDay(today,ts,hm){const OFF=offDays(),fmt=t=>t.replace(/^0/,'').replace(/:00$/,'h').replace(':','h'),zf=k=>ZONES.find(z=>z.k===k).from;
-  if(OFF.has(today))return `<h2>Ta journée</h2><div class="nh-sum">Jour de congé 🌴 Profite.${ts.length?` <span class="lk" data-tab="todo">${ts.length} tâche${ts.length>1?'s':''} en attente</span>`:''}</div>`;
+  const inf=infosOn(today),infH=inf.length?`<div class="nh-inf">${inf.map(x=>`<span class="if" data-info="${esc(x.id)}">ℹ︎ ${esc(x.title)}</span>`).join('')}</div>`:'';
+  if(OFF.has(today))return `<h2>Ta journée</h2>${infH}<div class="nh-sum">Jour de congé 🌴 Profite.${ts.length?` <span class="lk" data-tab="todo">${ts.length} tâche${ts.length>1?'s':''} en attente</span>`:''}</div>`;
   const ev=evs().filter(e=>e.date===today&&shown(e)).map(e=>({e,s:e.start||zf(e.zone),en:e.end||null})),work=[];
   ZONES.forEach(z=>{if(cellData(today,z,OFF).work)work.push(z)});
   const rows=[...ev.map(o=>({s:o.s,en:o.en,html:`<span class="nh-ic" style="--ec:${evColor(o.e)}">${evIcon(o.e)}</span><span class="lb">${esc(evLabel(o.e))}</span>`,id:o.e.id,timed:!!o.e.start,zone:o.e.zone})),
@@ -2370,7 +2386,7 @@ function nhDay(today,ts,hm){const OFF=offDays(),fmt=t=>t.replace(/^0/,'').replac
     const nm=r=>r.html.replace(/<span class="nh-ic"[^>]*>.*?<\/span>/,'').replace(/<[^>]+>/g,'').trim(),cur=rows.find(r=>r.s<=hm&&(r.en||r.s)>hm),nx=rows.find(r=>r.s>hm);
     if(cur)sum+=` En ce moment : <b>${nm(cur)}</b>.`;if(nx)sum+=` Ensuite : <b>${nm(nx)}</b> à ${fmt(nx.s)}.`;if(!cur&&!nx)sum+=' Tout est passé, bonne fin de journée.'}
   if(ts.length)sum+=` <span class="lk" data-tab="todo">${ts.length} tâche${ts.length>1?'s':''} à caser</span>`;
-  return `<h2>Ta journée</h2><div class="nh-sum">${sum}</div>${rows.length?`<div class="nh-ag">${rows.map(r=>`<div class="r ${(r.en||r.s)<=hm?'past':''} ${r.s<=hm&&(r.en||r.s)>hm?'now':''}" ${r.id?`data-ev="${esc(r.id)}"`:''}><span class="t">${r.timed?fmt(r.s):ZONES.find(z=>z.k===r.zone).l}${r.en&&r.timed?`<small>${fmt(r.en)}</small>`:''}</span>${r.html}</div>`).join('')}</div>`:''}
+  return `<h2>Ta journée</h2>${infH}<div class="nh-sum">${sum}</div>${rows.length?`<div class="nh-ag">${rows.map(r=>`<div class="r ${(r.en||r.s)<=hm?'past':''} ${r.s<=hm&&(r.en||r.s)>hm?'now':''}" ${r.id?`data-ev="${esc(r.id)}"`:''}><span class="t">${r.timed?fmt(r.s):ZONES.find(z=>z.k===r.zone).l}${r.en&&r.timed?`<small>${fmt(r.en)}</small>`:''}</span>${r.html}</div>`).join('')}</div>`:''}
     <span class="more" data-tab="agenda">Voir l'agenda</span>`}
 /* ===== Rendu du hero ===== */
 function renderNH(){if(!document.getElementById('nhDate'))return;const now=new Date(),h=now.getHours(),today=ymd(now),name=getName();
@@ -2523,6 +2539,21 @@ document.addEventListener('dragend',e=>{document.querySelectorAll('#spWeek .drag
 document.addEventListener('dragover',e=>{const d=e.target.closest&&e.target.closest('#spWeek [data-swday]');if(!d)return;e.preventDefault();document.querySelectorAll('#spWeek .over').forEach(x=>x!==d&&x.classList.remove('over'));d.classList.add('over')});
 document.addEventListener('drop',e=>{const d=e.target.closest&&e.target.closest('#spWeek [data-swday]');if(!d)return;e.preventDefault();const v=e.dataTransfer.getData('text/plain')||'';
   if(v.startsWith('b:')&&SBL[v.slice(2)]){swAdd(v.slice(2),d.dataset.swday);persist()}else if(v.startsWith('m:'))swMove(v.slice(2),d.dataset.swday)});
+
+
+/* ===== Infos agenda ===== */
+const infos=()=>DB.tasks.filter(t=>t.kind==='info'&&!t.deleted);
+const infosOn=d=>infos().filter(x=>x.date<=d&&(x.end||x.date)>=d).sort((a,b)=>a.date.localeCompare(b.date)||(a.created||0)-(b.created||0));
+const infoChips=d=>{const l=infosOn(d);return l.length?`<div class="ifs">${l.map(x=>`<button type="button" class="if" data-info="${esc(x.id)}" title="${esc(x.title)}">ℹ︎ ${esc(x.title)}</button>`).join('')}</div>`:''};
+function openInfo(x,date){const f=$('infoForm');f.reset();f.id.value=x?x.id:'';f.title.value=x?x.title:'';f.date.value=x?x.date:(date||ymd(new Date()));f.end.value=x&&x.end||'';
+  $('infoTitle').textContent=x?'Modifier l\'info':'Nouvelle info';$('infoDel').hidden=!x;$('infoDlg').showModal();try{document.activeElement.blur()}catch(e){}setTimeout(()=>f.title.focus(),60)}
+$('infoForm').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();if($('infoForm').reportValidity())$('infoDlg').close('save')}});
+$('infoDlg').addEventListener('close',()=>{const f=$('infoForm'),v=$('infoDlg').returnValue,x=f.id.value&&byId(f.id.value);
+  if(v==='delete'&&x){touch(x,{deleted:true});toast('Info supprimée',()=>touch(x,{deleted:false}));return}
+  if(v!=='save')return;const t=f.title.value.trim(),d=f.date.value;if(!t||!d)return;let e=f.end.value||null;if(e&&e<=d)e=null;
+  if(x)touch(x,{title:t,date:d,end:e});else{DB.tasks.push({id:'inf-'+uid(),kind:'info',title:t,date:d,end:e,created:Date.now(),updated:Date.now(),deleted:false});vt(()=>persist());toast('Info ajoutée')}});
+document.addEventListener('click',e=>{const i=e.target.closest('[data-info]');if(i){e.preventDefault();e.stopPropagation();openInfo(byId(i.dataset.info));return}
+  if(e.target.closest('[data-act="newinfo"]')){e.stopPropagation();openInfo(null,AG.mode==='week'?(()=>{const ws=wkStart(new Date(AG.ref+'T12:00')),t=ymd(new Date());return t>=ymd(ws)&&t<=ymd(addD(ws,6))?t:ymd(ws)})():ymd(new Date()))}},true);
 
 /* ===== Démarrage ===== */
 /* Nettoyage : retire les tâches d'exemple jamais modifiées (une seule fois) */
