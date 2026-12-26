@@ -1668,9 +1668,9 @@ const evIcon=e=>e.type==='sport'&&SPT[e.sport]?SPT[e.sport].i:(EVT[e.type]||EVT.
 const evDur=e=>e.start&&e.end?Math.max(0,toMin(e.end)-toMin(e.start)):null;
 const isWeekday=d=>{const g=new Date(d+'T12:00').getDay();return g>=1&&g<=5};
 const AG=Object.assign({mode:'week'},ld('focus.ag',{}),{ref:ymd(new Date())});
-const AF=Object.assign({off:[]},ld('focus.agf',{}));
+const AF=Object.assign({off:[]},ld('focus.agf',{}));AF.off=AF.off.filter(x=>!x.startsWith('s:'));
 const saveAG=()=>{localStorage.setItem('focus.ag',JSON.stringify({mode:AG.mode}));localStorage.setItem('focus.agf',JSON.stringify(AF))};
-const shown=e=>!AF.off.includes('t:'+e.type)&&!(e.type==='sport'&&AF.off.includes('s:'+e.sport));
+const shown=e=>!AF.off.includes('t:'+e.type);
 const isMobile=()=>matchMedia('(max-width:760px)').matches;
 function cellData(d,z,OFF){
   const all=evs().filter(e=>e.date===d&&inZone(e,z.k)).sort((a,b)=>(a.start?1:0)-(b.start?1:0)||(a.start||'').localeCompare(b.start||''));
@@ -1688,8 +1688,7 @@ function renderAgenda(){
   const ref=new Date(AG.ref+'T12:00'),today=ymd(new Date()),OFF=offDays();
   $('agMode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.agmode===AG.mode));
   const tf=Object.entries(EVT).map(([k,t])=>`<button class="af ${AF.off.includes('t:'+k)?'off':''}" data-af="t:${k}" style="--fc:${t.c}"><i></i>${t.i} ${t.l}</button>`).join('');
-  const sf=Object.entries(SPT).map(([k,t])=>`<button class="af ${AF.off.includes('s:'+k)?'off':''}" data-af="s:${k}" style="--fc:${t.c}"><i></i>${t.i} ${t.l}</button>`).join('');
-  $('agFilters').innerHTML=`<span class="af-lbl">Afficher</span>${tf}<span class="af-sep"></span><span class="af-lbl">Sports</span>${sf}${AF.off.length?'<button class="af" data-af="reset" style="--fc:var(--o)">↺ Tout</button>':''}`;
+  $('agFilters').innerHTML=`<span class="af-lbl">Afficher</span>${tf}${AF.off.length?'<button class="af" data-af="reset" style="--fc:var(--o)">↺ Tout</button>':''}`;
   let h='';
   if(AG.mode==='week'){
     const ws=wkStart(ref),days=[...Array(7)].map((_,i)=>ymd(addD(ws,i))),we=addD(ws,6);
