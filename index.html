@@ -37,7 +37,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;letter-spacing:-.02em}
 .logo i{width:24px;height:24px;border-radius:8px;background:conic-gradient(from 200deg,var(--o),var(--o2),var(--o));box-shadow:0 0 22px rgba(255,106,26,.55);display:block}
 .sp{flex:1}
-.sync{font-family:var(--mono);font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:7px;padding:6px 11px;border-radius:99px;border:1px solid var(--line)}
+.sync{font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px;padding:6px 11px;border-radius:99px;border:1px solid var(--line)}
 .sync b{width:7px;height:7px;border-radius:50%;background:var(--dim)}
 .sync.ok b{background:var(--ok);box-shadow:0 0 8px var(--ok)}.sync.err b{background:var(--red)}.sync.busy b{background:var(--o2);animation:pulse 1s infinite}
 .ib{width:36px;height:36px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);display:grid;place-items:center;cursor:pointer}
@@ -51,7 +51,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .kpis{display:flex;gap:34px;flex-wrap:wrap}
 .kpi .v{font-family:var(--mono);font-size:34px;font-weight:600;letter-spacing:-.04em;line-height:1}
 .kpi .v small{font-size:15px;color:var(--muted);margin-left:2px}
-.kpi .l{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-top:7px}
+.kpi .l{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-top:7px}
 .kpi.hot .v{color:var(--o);text-shadow:0 0 24px rgba(255,106,26,.5)}
 .kpi.red .v{color:var(--red)}
 .strip{display:flex;gap:4px;margin-top:18px;align-items:flex-end;height:34px}
@@ -62,7 +62,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ring svg{transform:rotate(-90deg);overflow:visible}
 .ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
 .ring .c b{font-family:var(--mono);font-size:30px;font-weight:600;letter-spacing:-.04em}
-.ring .c small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ring .c small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 /* composer */
 .composer{padding:14px 16px;margin-bottom:16px;position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:6}
 .crow{display:flex;gap:10px;align-items:center}
@@ -73,7 +73,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .go:active{transform:translateY(1px)}
 .go:disabled{opacity:.6;cursor:wait}
 .spin{display:inline-block;width:12px;height:12px;border:2px solid rgba(255,160,74,.3);border-top-color:var(--o2);border-radius:50%;animation:sp .7s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.pv .ai{font-size:11px;color:var(--o2)}
+.pv .ai{font-size:12px;color:var(--o2)}
 .mic{width:40px;height:38px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.04);display:grid;place-items:center;cursor:pointer;color:var(--muted);flex:none;position:relative}
 .mic:hover{color:var(--ink)}
 .mic.on{color:#fff;background:var(--o);border-color:var(--o);box-shadow:0 0 0 0 rgba(255,106,26,.6);animation:ping 1.2s infinite}
@@ -82,10 +82,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pv.on{display:flex}
 .pv .ar{color:var(--o)}
 .pv b{font-weight:600}
-.pv .tag{font-size:11px}
-.pv button{margin-left:auto;border:1px solid var(--line2);background:none;border-radius:8px;padding:2px 8px;font-size:11.5px;color:var(--muted);cursor:pointer}
+.pv .tag{font-size:12px}
+.pv button{margin-left:auto;border:1px solid var(--line2);background:none;border-radius:8px;padding:2px 8px;font-size:12px;color:var(--muted);cursor:pointer}
 .pv button.on{color:var(--o2);border-color:rgba(255,160,74,.5)}
-.vhint{font-size:11.5px;color:var(--o2);margin-top:8px;display:none}.vhint.on{display:block}
+.vhint{font-size:12px;color:var(--o2);margin-top:8px;display:none}.vhint.on{display:block}
 .opts{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
 .seg{display:flex;gap:4px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:3px;overflow-x:auto;scrollbar-width:none}
 .seg::-webkit-scrollbar{display:none}
@@ -97,8 +97,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .datebox input,.field input,.field select,.field textarea{background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:10px;padding:6px 9px;color-scheme:dark;outline:0}
 .star{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:12px;padding:5px 11px;cursor:pointer;color:var(--muted);font-size:12.5px}
 .star.on{color:var(--o2);border-color:rgba(255,160,74,.5);background:var(--os)}
-.aib{font-size:11.5px;color:var(--dim);padding:5px 10px;border-radius:10px;border:1px dashed var(--line2)}.aib.on{color:var(--o2);border:1px solid rgba(255,160,74,.35);background:var(--os)}
-.hint{font-size:11.5px;color:var(--dim);margin-left:auto}
+.aib{font-size:12px;color:var(--dim);padding:5px 10px;border-radius:10px;border:1px dashed var(--line2)}.aib.on{color:var(--o2);border:1px solid rgba(255,160,74,.35);background:var(--os)}
+.hint{font-size:12px;color:var(--dim);margin-left:auto}
 /* board */
 .board{display:grid;grid-template-columns:repeat(6,minmax(220px,1fr));gap:12px;align-items:start}
 .lane{padding:12px;min-height:200px;transition:.15s}
@@ -108,7 +108,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .lh h2{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
 .lane.now .lh h2{color:var(--o)}
 .lh .n{font-family:var(--mono);font-size:12px;color:var(--muted)}
-.lh .load{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--dim)}
+.lh .load{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--dim)}
 .lbar{height:3px;border-radius:3px;background:rgba(255,255,255,.06);margin:0 4px 12px;overflow:hidden}
 .lbar i{display:block;height:100%;background:linear-gradient(90deg,var(--o),var(--o2))}
 .card{position:relative;padding:11px 12px 13px;border-radius:15px;background:var(--panel2);border:1px solid var(--line);margin-bottom:8px;display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;cursor:grab;transition:transform .15s,border-color .15s,background .15s;overflow:hidden;animation:in .25s ease}
@@ -140,13 +140,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 .card .nt{color:var(--muted);font-size:12px;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card .ti{font-weight:500;line-height:1.35;word-break:break-word}
 .meta{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
-.tag{font-family:var(--mono);font-size:10.5px;padding:2px 7px;border-radius:7px;background:rgba(255,255,255,.06);color:var(--muted);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.tag{font-family:var(--mono);font-size:12px;padding:2px 7px;border-radius:7px;background:rgba(255,255,255,.06);color:var(--muted);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .tag.o{background:var(--os);color:var(--o2)}
 .tag.r{background:rgba(255,61,46,.15);color:#ff7a6e}
 .heat{position:absolute;left:0;bottom:0;height:2px;background:linear-gradient(90deg,rgba(255,160,74,.3),var(--o),var(--red));border-radius:2px}
 .cact{position:absolute;right:8px;top:8px;display:flex;gap:4px;opacity:0;transition:.15s}
 .card:hover .cact{opacity:1}
-.cact button{border:1px solid var(--line2);background:rgba(10,10,12,.85);border-radius:8px;font-size:11px;padding:2px 7px;cursor:pointer;color:var(--muted);font-family:var(--mono)}
+.cact button{border:1px solid var(--line2);background:rgba(10,10,12,.85);border-radius:8px;font-size:12px;padding:2px 7px;cursor:pointer;color:var(--muted);font-family:var(--mono)}
 .cact button:hover{color:var(--ink);border-color:var(--muted)}
 .empty{color:var(--dim);font-size:12.5px;text-align:center;padding:22px 4px;border:1px dashed var(--line);border-radius:14px}
 /* done */
@@ -156,14 +156,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 .done summary .n{font-family:var(--mono);color:var(--ok)}
 .dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .dl .tag{font-family:var(--sans);font-size:12.5px;padding:5px 10px;text-decoration:line-through;text-decoration-color:rgba(255,255,255,.25)}
-.dl .tag button{background:none;border:0;color:var(--o2);cursor:pointer;font-size:11px;margin-left:6px;text-decoration:none}
+.dl .tag button{background:none;border:0;color:var(--o2);cursor:pointer;font-size:12px;margin-left:6px;text-decoration:none}
 /* dialogs */
 dialog{border:1px solid var(--line2);border-radius:24px;background:#111113;color:var(--ink);padding:0;max-width:560px;width:calc(100% - 24px);box-shadow:0 40px 120px -20px rgba(0,0,0,.9),0 0 0 1px rgba(255,106,26,.08)}
 dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(6px)}
 dialog form{padding:22px}
 dialog h3{margin:0 0 6px;font-size:18px;letter-spacing:-.01em}
 .field{margin-top:14px}
-.field>label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.field>label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .field input,.field select,.field textarea{width:100%;padding:9px 11px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .dacts{display:flex;gap:8px;margin-top:20px;align-items:center}
@@ -230,19 +230,19 @@ pre{max-height:180px;overflow:auto;background:#09090a;border:1px solid var(--lin
 .af:hover{transform:translateY(-1px);border-color:var(--fc)}
 .af.off{color:var(--dim);border-style:dashed;background:none}.af.off i{background:transparent;border:1.5px solid var(--dim)}
 .af-sep{width:1px;height:20px;background:var(--line2);margin:0 4px}
-.af-lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-right:2px}
+.af-lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-right:2px}
 .ag{padding:12px}
 .wk{display:grid;grid-template-columns:96px repeat(7,minmax(0,1fr));gap:6px}
 .dh{padding:8px 8px 9px;border-radius:14px;background:rgba(255,255,255,.02);border:1px solid var(--line);transition:background .3s,border-color .3s}
-.dh .dn{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.dh .dn{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
 .dh .dd{font-family:var(--mono);font-size:24px;font-weight:600;letter-spacing:-.04em;line-height:1.1}
 .dh.today{border-color:rgba(255,106,26,.5);background:var(--os)}.dh.today .dd{color:var(--o)}
 .dh.off{background:rgba(247,210,106,.12);border-color:rgba(247,210,106,.45)}.dh.off .dd{color:var(--offc)}
-.offbtn{margin-top:6px;border:1px dashed var(--line2);background:none;color:var(--dim);font-size:10.5px;border-radius:8px;padding:3px 7px;cursor:pointer;width:100%}
+.offbtn{margin-top:6px;border:1px dashed var(--line2);background:none;color:var(--dim);font-size:12px;border-radius:8px;padding:3px 7px;cursor:pointer;width:100%}
 .offbtn:hover{color:var(--offc);border-color:var(--offc);transform:translateY(-1px)}
 .offbtn.on{border-style:solid;border-color:transparent;background:var(--offc);color:#2a2000;font-weight:600}
 .zl{padding:10px 6px;display:flex;flex-direction:column;justify-content:center}
-.zl b{font-size:12.5px;font-weight:600}.zl small{font-family:var(--mono);font-size:10px;color:var(--dim)}
+.zl b{font-size:12.5px;font-weight:600}.zl small{font-family:var(--mono);font-size:12px;color:var(--dim)}
 .cell{position:relative;min-height:80px;border-radius:12px;background:rgba(255,255,255,.025);border:1px solid var(--line);padding:5px 5px 28px;display:flex;flex-direction:column;gap:4px;cursor:copy;transition:background .2s,border-color .2s,box-shadow .25s}
 .cell:hover{background:rgba(255,255,255,.05);border-color:var(--line2)}
 .cell.today{background:rgba(255,106,26,.04)}
@@ -256,7 +256,7 @@ pre{max-height:180px;overflow:auto;background:#09090a;border:1px solid var(--lin
 .ev:hover{transform:translateY(-1px) scale(1.02);box-shadow:0 8px 20px -10px var(--ec);filter:brightness(1.12);z-index:2}
 .ev.full{flex:1;align-content:flex-start}
 .ev .ei{font-size:12px;line-height:1}.ev .et{font-weight:500;line-height:1.25;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ev .eh{font-family:var(--mono);font-size:10px;color:color-mix(in srgb,var(--ec) 65%,#fff);width:100%;padding-left:18px}
+.ev .eh{font-family:var(--mono);font-size:12px;color:color-mix(in srgb,var(--ec) 65%,#fff);width:100%;padding-left:18px}
 .ev.work{background:repeating-linear-gradient(135deg,rgba(138,151,179,.13) 0 10px,rgba(138,151,179,.06) 10px 20px);border-style:dashed;cursor:copy;color:#c3cbe0}
 .ev.work::before{box-shadow:none}
 .mo{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
@@ -282,7 +282,7 @@ pre{max-height:180px;overflow:auto;background:#09090a;border:1px solid var(--lin
 /* ===== Sport ===== */
 .sp-hero{display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;padding:22px 26px;margin-bottom:14px}
 .sp-count{font-family:var(--mono);font-size:96px;font-weight:600;letter-spacing:-.06em;line-height:.85;background:linear-gradient(180deg,#fff,#ffb27a 55%,var(--o));-webkit-background-clip:text;background-clip:text;color:transparent;transition:opacity .3s}
-.sp-lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.sp-lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:10px}
 .sp-week{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .sp-week h2{margin:0 6px;font-size:19px;font-weight:600;letter-spacing:-.01em}
 .sp-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
@@ -309,7 +309,7 @@ pre{max-height:180px;overflow:auto;background:#09090a;border:1px solid var(--lin
 .hb b{position:absolute;top:-18px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:500}
 .hb.sel b{color:var(--o2)}
 .hl{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin-top:6px;font-family:var(--mono);font-size:9.5px;color:var(--dim);text-align:center}
-.legend2{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--muted)}.legend2 i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.legend2{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--muted)}.legend2 i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
 .slist{display:flex;flex-direction:column;gap:6px}
 .si{display:grid;grid-template-columns:72px 26px 1fr auto auto;gap:10px;align-items:center;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line);cursor:pointer;transition:transform .2s cubic-bezier(.3,1.4,.5,1),border-color .2s,background .2s}
 .si:hover{border-color:var(--sc);transform:translateX(3px);background:rgba(255,255,255,.05)}
@@ -337,7 +337,7 @@ pre{max-height:180px;overflow:auto;background:#09090a;border:1px solid var(--lin
 .recrow{display:none;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap;padding:10px;border-radius:14px;background:rgba(255,106,26,.05);border:1px dashed rgba(255,106,26,.25);animation:vin .35s cubic-bezier(.2,.8,.2,1)}
 .recrow.on{display:flex}
 .wdays{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
-.wdays .rl{font-size:11.5px;color:var(--muted);margin-right:4px}
+.wdays .rl{font-size:12px;color:var(--muted);margin-right:4px}
 .wdays button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--muted);cursor:pointer;font-size:12px;font-weight:600;transition:transform .2s cubic-bezier(.3,1.5,.5,1),background .2s,color .2s,box-shadow .2s}
 .wdays button:hover{transform:translateY(-1px) scale(1.06);color:var(--ink);border-color:var(--o2)}
 .wdays button.on{background:var(--o);border-color:var(--o);color:#fff;box-shadow:0 0 12px rgba(255,106,26,.5)}
@@ -350,14 +350,14 @@ pre{max-height:180px;overflow:auto;background:#09090a;border:1px solid var(--lin
 .dy-next{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 .dy-pill{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);min-width:0;transition:transform .2s cubic-bezier(.3,1.4,.5,1),border-color .2s,background .2s}
 .dy-pill:hover{transform:translateY(-2px);border-color:var(--line2);background:rgba(255,255,255,.06)}
-.dy-pill small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.dy-pill small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .dy-pill b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px;display:block}
 .dy-pill .big{font-family:var(--mono);font-size:22px;font-weight:600}
 .dy-life{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid var(--line);cursor:pointer;transition:transform .25s cubic-bezier(.3,1.4,.5,1),border-color .2s,box-shadow .25s}
 .dy-life:hover{transform:translateY(-2px);border-color:rgba(255,160,74,.45);box-shadow:0 16px 30px -18px rgba(255,106,26,.6)}
 .dy-life .mr{position:relative;width:74px;height:74px}.dy-life .mr svg{transform:rotate(-90deg)}
 .dy-life .mr b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:20px;font-weight:600}
-.dy-life .lt small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.dy-life .lt small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .dy-life .lt div{font-weight:600;margin:2px 0 6px}
 .wbtn{border:1px solid rgba(79,184,255,.4);background:rgba(79,184,255,.12);color:#9fd8ff;border-radius:10px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;transition:transform .18s cubic-bezier(.3,1.5,.5,1),background .2s}
 .wbtn:hover{background:rgba(79,184,255,.22);transform:translateY(-1px)}.wbtn:active{transform:scale(.94)}
@@ -369,9 +369,9 @@ pre{max-height:180px;overflow:auto;background:#09090a;border:1px solid var(--lin
 .dy-hd h2{margin:0;font-size:20px;font-weight:600;letter-spacing:-.01em}
 .dy-day.today .dy-hd h2{color:var(--o)}
 .dy-hd span{color:var(--muted);text-transform:capitalize}
-.dy-hd .badge{text-transform:none;margin-left:auto;font-size:11.5px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--muted)}
+.dy-hd .badge{text-transform:none;margin-left:auto;font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--muted)}
 .dy-hd .badge.off{background:var(--offc);color:#2a2000;font-weight:600}
-.dy-sec{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:8px}
+.dy-sec{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:8px}
 .dy-sec .meta{margin-left:auto;font-family:var(--mono);letter-spacing:0;text-transform:none;font-weight:400;color:var(--dim)}
 .dy-sec button{margin-left:auto;text-transform:none;letter-spacing:0}
 .tl2{display:flex;flex-direction:column;gap:6px}
@@ -380,7 +380,7 @@ pre{max-height:180px;overflow:auto;background:#09090a;border:1px solid var(--lin
 .tz.now{background:rgba(255,106,26,.07);box-shadow:inset 3px 0 0 var(--o)}
 .tz .zl{padding:4px 0 0 4px}
 .tz .zl b{display:flex;align-items:center;gap:6px}
-.tz.now .zl::after{content:"● maintenant";display:block;margin-top:4px;font-size:11px;font-weight:600;color:var(--o)}
+.tz.now .zl::after{content:"● maintenant";display:block;margin-top:4px;font-size:12px;font-weight:600;color:var(--o)}
 .tz .chips{display:flex;flex-wrap:wrap;gap:5px}
 .tz .ev{flex:1 1 150px;max-width:100%}
 .dy-empty{color:var(--dim);font-size:13px;padding:8px 4px}
@@ -404,7 +404,7 @@ pre{max-height:180px;overflow:auto;background:#09090a;border:1px solid var(--lin
 .lf-ring{position:relative;width:150px;height:150px}.lf-ring svg{transform:rotate(-90deg);overflow:visible}
 .lf-ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
 .lf-ring .c b{font-family:var(--mono);font-size:44px;font-weight:600;letter-spacing:-.05em;line-height:1}
-.lf-ring .c small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.lf-ring .c small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 .lf-ring circle.p{transition:stroke-dashoffset .9s cubic-bezier(.3,1.2,.4,1)}
 .lf-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .lf-title h2{margin:0 6px;font-size:22px;font-weight:600;letter-spacing:-.01em;text-transform:capitalize}
@@ -459,7 +459,7 @@ pre{max-height:180px;overflow:auto;background:#09090a;border:1px solid var(--lin
 .lf-hint{font-size:12px;color:var(--dim);margin-top:10px;text-align:center}
 .lf-ses{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .lf-s{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
-.lf-s .em{font-size:18px}.lf-s small{display:block;color:var(--muted);font-family:var(--mono);font-size:11px}
+.lf-s .em{font-size:18px}.lf-s small{display:block;color:var(--muted);font-family:var(--mono);font-size:12px}
 .lf-yn{display:flex;gap:4px}
 .lf-yn button{border:1px solid var(--line2);background:none;color:var(--muted);border-radius:10px;padding:6px 10px;cursor:pointer;font-weight:600;font-size:12.5px;transition:all .2s}
 .lf-yn button:hover{color:var(--ink);transform:translateY(-1px)}
@@ -480,26 +480,26 @@ pre{max-height:180px;overflow:auto;background:#09090a;border:1px solid var(--lin
 .lf-strip .lf-card{padding:14px 16px;margin:0}
 .lf-score{display:flex;gap:14px;align-items:center}
 .lf-score .lf-ring{width:104px!important;height:104px!important;flex:none}
-.lf-score .lf-ring .c b{font-size:30px}.lf-score .lf-ring .c small{font-size:9px;letter-spacing:.1em}
+.lf-score .lf-ring .c b{font-size:30px}.lf-score .lf-ring .c small{font-size:12px;letter-spacing:.1em}
 .lf-sc{min-width:0;display:flex;flex-direction:column;gap:8px}
 .lf-score .lf-mood{margin:0;font-size:12px;padding:4px 10px;align-self:flex-start}
-.lf-score .lf-parts{margin:0;gap:4px}.lf-score .lf-part{padding:3px 7px;font-size:11.5px}
+.lf-score .lf-parts{margin:0;gap:4px}.lf-score .lf-part{padding:3px 7px;font-size:12px}
 .lf-score .lf-week{height:46px;gap:4px;align-items:flex-end}
 .lf-score .lf-week .d{width:14px;cursor:default}.lf-score .lf-week .d span{font-size:9px}
-.lf-streak{font-size:11px;color:var(--o2);margin-left:6px;align-self:center}
+.lf-streak{font-size:12px;color:var(--o2);margin-left:6px;align-self:center}
 .lf-strip .lf-water{grid-row:auto}
 .lf-strip .lf-wbody{grid-template-columns:86px 1fr;gap:14px;margin:0}
 .lf-strip .glass-svg{width:86px;height:110px}
 .lf-wh,.lf-mh{display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px}
-.lf-wh .pts,.lf-mh .pts{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:500}
+.lf-wh .pts,.lf-mh .pts{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500}
 .lf-strip .lf-wnum{margin:6px 0 8px;flex-wrap:wrap;gap:6px}.lf-strip .lf-wnum b{font-size:36px}.lf-strip .lf-wnum span{font-size:12px}
 .lf-strip .lf-segs{margin-bottom:10px}
 .lf-strip .lf-wbtns{gap:6px}.lf-strip .lf-wbtns button{padding:7px 12px;font-size:13px}
 .lf-mini{display:flex;flex-direction:column;gap:10px}
 .lf-mini .lf-tog{margin:auto 0 0;padding:14px 10px;font-size:14px;border-radius:14px}
-.lf-mini .lf-tog .ck{width:20px;height:20px;font-size:11px}
+.lf-mini .lf-tog .ck{width:20px;height:20px;font-size:12px}
 .lf-strip .lf-s{padding:7px 9px;grid-template-columns:22px 1fr auto;gap:8px}
-.lf-strip .lf-s small{font-size:10.5px}
+.lf-strip .lf-s small{font-size:12px}
 .lf-strip .lf-yn button{padding:5px 9px}
 .lf-strip .lf-rest{margin:auto 0 0;padding:10px;font-size:12.5px;display:flex;flex-direction:column;gap:8px;align-items:center}
 .lf-strip .lf-sport{grid-column:auto}
@@ -520,7 +520,7 @@ pre{max-height:180px;overflow:auto;background:#09090a;border:1px solid var(--lin
   .dy-pill{min-width:0}.dy-pill>div{min-width:0}.dy-pill b{max-width:100%}
   .hero .date .d{font-size:44px}
   .lf-strip .lf-wnum span{flex-basis:100%}
-  .ag-filters{gap:5px}.af{padding:5px 9px;font-size:11.5px}
+  .ag-filters{gap:5px}.af{padding:5px 9px;font-size:12px}
 }
 @media (max-width:380px){
   .sp-grid>*{min-width:0}.srow{grid-template-columns:24px 1fr auto 24px 28px;gap:6px}.sdots{gap:3px}.sdots span{width:8px;height:8px}.hist{gap:3px}.hl{gap:3px;font-size:8px}
@@ -566,8 +566,8 @@ h1,h2,h3,.dy-hello,.date .d,.kpi .v,.sp-count,.lf-wnum b,.lf-ring .c b,.wx-t,.dd
 .dy-pill small{font-size:12px;font-weight:500}
 .field>label{font-size:12.5px;font-weight:500}
 .done summary{font-size:14px;font-weight:600;font-family:var(--mono);color:var(--ink)}
-.tag{font-family:var(--sans);font-size:11.5px;font-weight:500}
-.lf-ring .c small{font-size:11px}
+.tag{font-family:var(--sans);font-size:12px;font-weight:500}
+.lf-ring .c small{font-size:12px}
 /* couleurs des données en violet */
 .lbar i{background:linear-gradient(90deg,var(--v),var(--v2))}
 .lane.now{border-color:rgba(255,106,26,.32);background:linear-gradient(180deg,rgba(255,106,26,.08),rgba(14,10,22,.82) 40%)}
@@ -652,7 +652,7 @@ dialog{background:#0f0b18;border-color:var(--line2)}
   .top .tabs button{padding:9px 12px;font-size:13.5px;gap:10px;border-radius:12px}
   .top .tabs .ti{width:18px;font-size:14px}
   .top .tabs>.ind{border-radius:12px}.top .tabs>.ind::before{left:-10px;top:9px;bottom:9px;width:3px}
-  .top .sync{padding:7px 10px;font-size:11px}.top .ib{padding:8px 10px}.top .ib .lbl{font-size:13px}
+  .top .sync{padding:7px 10px;font-size:12px}.top .ib{padding:8px 10px}.top .ib .lbl{font-size:13px}
 }
 /* ===== Focus : score + notes, puis bandeau Créatine / Séance / Météo / Eau ===== */
 .dc{display:contents}
@@ -661,7 +661,7 @@ dialog{background:#0f0b18;border-color:var(--line2)}
 .lf-top .lf-card,.lf-band .lf-card,.lf-band .wx,.lf-top .ntc{margin:0;padding:16px 18px}
 .lf-score{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center}
 .lf-score .lf-ring{width:112px!important;height:112px!important}
-.lf-score .lf-ring .c b{font-size:34px}.lf-score .lf-ring .c small{font-size:11px;letter-spacing:0;text-transform:none}
+.lf-score .lf-ring .c b{font-size:34px}.lf-score .lf-ring .c small{font-size:12px;letter-spacing:0;text-transform:none}
 .lf-sh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .lf-sh h3{margin:0;font-size:16px;font-weight:600}
 .lf-score .lf-mood{margin:0}
@@ -684,13 +684,13 @@ dialog{background:#0f0b18;border-color:var(--line2)}
 .lf-band .lf-segs{margin-bottom:10px}
 .lf-band .lf-wbtns{gap:6px}.lf-band .lf-wbtns button{padding:7px 11px;font-size:13px}
 .lf-band .lf-s{padding:7px 9px;grid-template-columns:22px minmax(0,1fr) auto;gap:8px}
-.lf-band .lf-s small{font-size:10.5px}
+.lf-band .lf-s small{font-size:12px}
 .lf-band .lf-yn button{padding:5px 9px}
 .lf-band .lf-rest{margin:auto 0 0;padding:10px;font-size:12.5px;display:flex;flex-direction:column;gap:8px;align-items:center}
 .lf-band .wx-ic{font-size:34px}.lf-band .wx-t{font-size:34px}
-.lf-band .wx-hours{margin-top:10px}.lf-band .wx-h{padding:6px 0;font-size:11px}.lf-band .wx-h b{font-size:14px}
+.lf-band .wx-hours{margin-top:10px}.lf-band .wx-h{padding:6px 0;font-size:12px}.lf-band .wx-h b{font-size:14px}
 .lf-band .wx-run{margin-top:10px;font-size:12px;padding:7px 10px}
-.lf-band .wx-meta{margin-top:8px}.lf-band .wx-meta span{font-size:11px;padding:3px 8px}
+.lf-band .wx-meta{margin-top:8px}.lf-band .wx-meta span{font-size:12px;padding:3px 8px}
 .lf-band .card-h{margin-bottom:8px}
 .dy-days{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 @media (max-width:1280px){.lf-band{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lf-score{grid-template-columns:auto minmax(0,1fr)}.lf-score .lf-week{grid-column:1/-1;justify-content:flex-start}}
@@ -748,42 +748,7 @@ dialog{background:#0f0b18;border-color:var(--line2)}
 .lf-swd i.on{background:#41d69a;box-shadow:0 0 8px rgba(65,214,154,.5)}.lf-swd i.plan{background:transparent;box-shadow:inset 0 0 0 1.5px #41d69a}.lf-swd i.t{outline:1px solid rgba(255,255,255,.4);outline-offset:2px}
 .lf-swk .btn{align-self:flex-start}
 /* ===== Récompenses ===== */
-.rw{position:fixed;right:22px;bottom:22px;z-index:60;width:min(380px,calc(100vw - 24px));border-radius:22px;background:linear-gradient(180deg,rgba(28,20,44,.96),rgba(14,10,22,.96));border:1px solid rgba(160,130,230,.22);box-shadow:0 30px 80px -20px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.03) inset;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
   opacity:0;transform:translateY(24px) scale(.96);pointer-events:none;transition:opacity .35s,transform .55s cubic-bezier(.3,1.5,.5,1);overflow:hidden}
-.rw.on{opacity:1;transform:none;pointer-events:auto}
-.rw small{display:block;color:var(--muted);font-size:12px}
-.rw h4{margin:2px 0 6px;font-size:17px;font-weight:600;font-family:var(--mono)}
-.rw p{margin:0;color:#d9d3e8;font-size:14px;line-height:1.55}
-.rw-x{position:absolute;right:10px;top:10px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;cursor:pointer;z-index:3;font-size:12px}
-.rw-x:hover{background:rgba(0,0,0,.6)}
-.rw-sport{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:18px 44px 18px 18px}
-.rw-sport .rw-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:linear-gradient(180deg,#ffa04a,#ff6a1a);box-shadow:0 10px 24px -8px rgba(255,106,26,.7);animation:rwSpin .8s cubic-bezier(.3,1.6,.5,1)}
-@keyframes rwSpin{from{transform:rotate(-120deg) scale(.4)}}
-.rw-city .rw-img{position:relative;height:190px;background:linear-gradient(180deg,var(--s1),var(--s2))}
-.rw-city .rw-img{overflow:hidden}.rw-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .7s ease,transform 6s ease-out;z-index:0}.rw-ph.in{opacity:1;transform:scale(1)}
-.rw-img svg{position:relative;z-index:0}.rw-img.ph svg{opacity:0;transition:opacity .7s}.rw-img.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,20,.15),rgba(10,8,20,.05) 50%,rgba(10,8,20,.55));z-index:1}
-.rw-em,.rw-tag{z-index:2}.rw-cr{position:absolute;left:12px;bottom:8px;font-size:10px;color:rgba(255,255,255,.75);z-index:2;opacity:0;transition:opacity .7s}.rw-img.ph .rw-cr{opacity:1}.rw-img.ph .rw-em{font-size:30px;bottom:24px}
-.rw-city svg{position:absolute;inset:0;width:100%;height:100%}
-.rw-wave{animation:rwWave 4s linear infinite}
-@keyframes rwWave{to{transform:translateX(-80px)}}
-.rw-em{position:absolute;left:18px;bottom:30px;font-size:46px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));animation:rwPop .7s cubic-bezier(.3,1.7,.5,1) .15s both}
-@keyframes rwPop{from{transform:translateY(20px) scale(.3);opacity:0}}
-.rw-tag{position:absolute;right:46px;top:12px;font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;background:rgba(10,8,20,.55);color:#cfeaff;backdrop-filter:blur(6px)}
-.rw-city .rw-body{padding:14px 18px 18px}
-.rw-city h4{font-size:22px}
-.rw-hist{left:50%;right:auto;bottom:auto;top:50%;width:min(560px,calc(100vw - 28px));padding:26px 28px 22px;transform:translate(-50%,-44%) scale(.94)}
-.rw-hist.on{transform:translate(-50%,-50%)}
-.rw-hd{display:flex;gap:14px;align-items:center;margin-bottom:16px}
-.rw-hd span{font-size:36px}
-.rw-hd h3{margin:2px 0 0;font-size:21px;font-weight:600}
-.rw-hist h4{font-size:15px;color:var(--o2);font-family:var(--sans);font-weight:600}
-.rw-hist p{font-size:15.5px;line-height:1.65}
-.rw-bar{height:4px;border-radius:4px;background:rgba(255,255,255,.08);margin:18px 0 14px;overflow:hidden}
-.rw-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--v),var(--o));transform-origin:left;animation:rwBar 30s linear forwards}
-@keyframes rwBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-.rw-conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.rw-conf i{position:absolute;top:-12px;left:var(--x);width:8px;height:12px;border-radius:2px;background:var(--c);animation:rwFall 1.8s cubic-bezier(.2,.7,.4,1) var(--d) both}
-@keyframes rwFall{to{transform:translateY(260px) rotate(540deg);opacity:0}}
 @media (max-width:760px){.rw:not(.rw-hist){right:12px;left:12px;width:auto;bottom:calc(96px + env(safe-area-inset-bottom))}}
 @media (prefers-reduced-motion:reduce){.rw-bar i{animation:none}}
 
@@ -874,7 +839,7 @@ dialog{background:rgba(14,15,18,.94)!important;border:1px solid rgba(255,255,255
 .nh-ag .r{display:grid;grid-template-columns:62px 28px 1fr;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;transition:background .2s;position:relative}
 .nh-ag .r[data-ev]{cursor:pointer}.nh-ag .r[data-ev]:hover{background:rgba(255,255,255,.05)}
 .nh-ag .t{font-family:var(--mono);font-size:14px;font-weight:600;display:flex;flex-direction:column;line-height:1.15}
-.nh-ag .t small{font-size:11px;font-weight:500;color:var(--muted)}
+.nh-ag .t small{font-size:12px;font-weight:500;color:var(--muted)}
 .nh-ag .nh-ic{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:14px;background:color-mix(in srgb,var(--ec) 18%,transparent);border:1px solid color-mix(in srgb,var(--ec) 35%,transparent)}
 .nh-ag .lb{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px}
 .nh-ag .r.past{opacity:.45}
@@ -904,7 +869,7 @@ dialog{background:rgba(14,15,18,.94)!important;border:1px solid rgba(255,255,255
 .pj-count{font-family:var(--mono);font-size:64px;font-weight:600;line-height:.95;letter-spacing:-.04em;background:linear-gradient(180deg,#fff,#ffb37a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .pj-lbl{color:var(--muted);font-size:13px;margin-top:4px}
 .pj-kpis{display:flex;gap:34px}.pj-kpis b{display:block;font-family:var(--mono);font-size:26px;font-weight:600}.pj-kpis span{color:var(--muted);font-size:12.5px}
-.pj-bar{margin:0 0 14px}.pj-bar .seg{display:inline-flex}.pj-bar .seg small{margin-left:6px;opacity:.6;font-size:11px}
+.pj-bar{margin:0 0 14px}.pj-bar .seg{display:inline-flex}.pj-bar .seg small{margin-left:6px;opacity:.6;font-size:12px}
 .pj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
 .pj-card{position:relative;padding:18px 20px 16px;cursor:pointer;overflow:hidden;transition:transform .25s cubic-bezier(.3,1.4,.5,1),border-color .2s}
 .pj-card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--pc);opacity:.9}
@@ -913,7 +878,7 @@ dialog{background:rgba(14,15,18,.94)!important;border:1px solid rgba(255,255,255
 .pj-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .pj-dot{width:10px;height:10px;border-radius:50%;background:var(--pc);box-shadow:0 0 12px var(--pc);flex:none}
 .pj-top h3{margin:0;font-family:var(--mono);font-size:18px;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pj-due{font-size:11.5px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--muted);white-space:nowrap}
+.pj-due{font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--muted);white-space:nowrap}
 .pj-due.soon{background:rgba(255,106,26,.15);color:#ffb37a}.pj-due.late{background:rgba(255,61,46,.16);color:#ff7b70}
 .pj-note{margin:8px 0 0;color:rgba(243,239,250,.62);font-size:13px;line-height:1.45}
 .pj-prog{display:flex;align-items:center;gap:10px;margin:14px 0 4px}
@@ -963,7 +928,7 @@ dialog{background:rgba(14,15,18,.94)!important;border:1px solid rgba(255,255,255
   .pj-hero{grid-template-columns:1fr;gap:14px;padding:18px}.pj-kpis span{font-size:12px}.pj-count{font-size:52px}.pj-kpis{gap:18px}.pj-kpis b{font-size:22px}
   .pj-grid{grid-template-columns:minmax(0,1fr)}
   .pj-detail{padding:16px}.pj-subs{padding:16px 14px}
-  .pj-today{font-size:0;padding:4px 6px}.pj-today::after{content:"→ Auj.";font-size:11.5px}
+  .pj-today{font-size:0;padding:4px 6px}.pj-today::after{content:"→ Auj.";font-size:12px}
 }
 .sw{padding:20px 22px 16px;margin-bottom:14px;--sg:#41d69a}
 .sw-head{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;justify-content:space-between}
@@ -994,11 +959,11 @@ dialog{background:rgba(14,15,18,.94)!important;border:1px solid rgba(255,255,255
 .sw-blk.add{background:transparent;border-style:dashed}
 .sw-blk.ok{background:color-mix(in srgb,var(--sc) 26%,transparent);border-color:var(--sc)}
 .sw-blk.drag{opacity:.4}
-.sw-ck{grid-row:1;grid-column:1;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--sc);background:transparent;color:#0b0b10;font-size:11px;font-weight:800;cursor:pointer;display:grid;place-items:center;transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .2s}
+.sw-ck{grid-row:1;grid-column:1;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--sc);background:transparent;color:#0b0b10;font-size:12px;font-weight:800;cursor:pointer;display:grid;place-items:center;transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .2s}
 .sw-ck:hover{transform:scale(1.1);background:color-mix(in srgb,var(--sc) 30%,transparent)}.sw-blk.ok .sw-ck{background:var(--sc)}
 .sw-ic{grid-row:1;grid-column:2;font-size:15px;line-height:20px}
 .sw-tx{grid-row:2;grid-column:1/-1;min-width:0;display:flex;flex-direction:column}
-.sw-tx b{font-size:13px;font-weight:600}.sw-tx small{color:var(--muted);font-size:11px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sw-tx b{font-size:13px;font-weight:600}.sw-tx small{color:var(--muted);font-size:12px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sw-blk.ok .sw-tx b{color:var(--sc)}
 .sw-x{position:absolute;top:4px;right:4px;border:0;background:none;color:var(--muted);font-size:15px;cursor:pointer;opacity:0;transition:opacity .2s;padding:2px 5px;border-radius:6px}
 .sw-blk:hover .sw-x{opacity:1}.sw-x:hover{color:#ff7b70}
@@ -1016,7 +981,7 @@ dialog{background:rgba(14,15,18,.94)!important;border:1px solid rgba(255,255,255
   .sw-pal{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px 12px;padding:0 14px;flex-wrap:wrap}
 }
 .ifs{display:flex;flex-direction:column;gap:4px;margin-top:6px}
-.if{display:block;max-width:100%;text-align:left;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--ink);font-size:11.5px;line-height:1.3;padding:4px 8px;border-radius:8px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:background .2s}
+.if{display:block;max-width:100%;text-align:left;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--ink);font-size:12px;line-height:1.3;padding:4px 8px;border-radius:8px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:background .2s}
 .if:hover{background:rgba(255,255,255,.12)}
 .mday .ifs{flex-direction:row;flex-wrap:wrap;margin:4px 0 8px}
 .md .mev.minf{background:rgba(255,255,255,.08);cursor:pointer}.md .mev.minf .mic,.md .mic.minf{background:rgba(255,255,255,.14);font-size:10px}
@@ -1029,6 +994,122 @@ dialog input::-webkit-date-and-time-value{text-align:left}
 @media (max-width:640px){#infoDlg .row{grid-template-columns:1fr!important}.md .mdh span{display:none}.md.mtop::before{left:-2px;right:-2px;top:-3.5px}.md.mleft::after{left:-3.5px;top:-3.5px;bottom:-2px}}
 @keyframes wdFlash{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}25%,60%{box-shadow:0 0 0 3px rgba(255,255,255,.8)}}
 .wd-flash{animation:wdFlash 1.6s ease both}
+/* ===== iPhone : parcours raccourcis ===== */
+.mx-only,.mx-fold,#mxTodo,#mxToday,.mx-nx,.mx-qa{display:none}
+.mx-agr{display:contents}
+#mxPick{max-width:420px;padding:20px}#mxPick h3{margin:0}
+@media (max-width:760px){
+ .chk,.pj-ck,.sw-ck{position:relative}.chk::after,.pj-ck::after{content:"";position:absolute;inset:-12px}
+ .mx-fold,#mxTodo{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:0 16px;margin:0 0 12px;color:var(--ink);font:500 15px var(--sans);text-align:left;cursor:pointer;border-radius:18px}
+ .mx-fold b{font-weight:600}.mx-fold span{flex:1;min-width:0;text-align:right;color:var(--muted);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .mx-fold i,#mxTodo i{font-style:normal;font-size:20px;color:var(--muted);transition:transform .25s}.mx-fold[aria-expanded=true] i,#mxTodo[aria-expanded=true] i{transform:rotate(90deg)}
+ #v-focus:not([hidden]){display:flex;flex-direction:column}#v-focus>*{flex:none}
+ #nhStrip,#dyGrid>.today{display:none}
+ .lf-top,.lf-band{display:contents!important}
+ #dyHero{order:0}#mxQuick{order:1}#nhThree{order:2}#mxfDemain{order:3}#dyGrid{order:4;display:none!important}#mxfLife{order:5;scroll-margin-top:12px}#lfScoreBox{order:6}#lfWaterBox{order:7}#lfCreaBox{order:8}#lfSesBox{order:9}#mxfMeteo{order:10}#wxCard{order:11}#mxfNotes{order:12}#v-focus .ntc{order:13}
+ #lfScoreBox,#lfWaterBox,#lfCreaBox,#lfSesBox,#wxCard,#v-focus .ntc{display:none!important;margin-bottom:12px}
+ .mxo-demain #dyGrid{display:block!important;margin:0 0 12px}.mxo-life #lfScoreBox,.mxo-life #lfSesBox{display:block!important}.mxo-meteo #wxCard,.mxo-notes #v-focus .ntc{display:block!important}
+ #mxQuick{display:block;padding:14px 6px 12px;margin:12px 0}.lq-h{display:none!important}
+ .mx-dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.mx-dh h2{margin:0!important}.mx-dh button{min-height:36px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);border-radius:99px;padding:0 13px;font:600 13px var(--sans)}
+ .mx-sec{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 8px}.mx-sec span{color:var(--muted);font-size:13px}
+ #mxTodo .sp{flex:1}#mxTodo b{white-space:nowrap}
+ #hero{display:none!important}.mxo-stats #hero{display:grid!important}
+ #composer{padding:7px!important;border-radius:20px}#composer:not(.mxopen) .opts,#composer:not(.mxopen) .who,#composer:not(.mxopen) .recrow,#composer:not(.mxopen) .plusic{display:none!important}
+ #composer.mxopen{padding:12px!important}#composer:not(.mxopen) .crow{padding-left:10px}#composer:not(.mxopen) .crow input{min-width:0;font-size:16px}
+ #composer:not(.mxopen) .go{width:44px;min-height:44px;padding:0;font-size:0}#composer:not(.mxopen) .go::after{content:"+";font-size:24px;line-height:1}
+ #composer .mic{width:44px;height:44px;flex:none}#composer .hint{display:none}
+ #filters{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-left:-4px;margin-right:-4px;padding:4px}#filters::-webkit-scrollbar{display:none}#filters>*{flex:none}
+ .lane.mx-empty{display:none!important}body:not(.mxo-later) .lane.mx-late{display:none!important}.mx-later{margin:0!important}
+ .lane .cact{display:none!important}.card,.tkr{touch-action:pan-y;-webkit-touch-callout:none}
+ #board .card.mx-sw,#nhThree .tkr.mx-sw{position:relative;z-index:2;background:#17181e!important;transition:none}
+ .mx-under{position:absolute;z-index:1;border-radius:14px;display:flex;align-items:center;padding:0 18px;font:700 15px var(--sans);opacity:.55;transition:opacity .15s}.mx-under.go{opacity:1}.mx-under.done{background:#41d69a;color:#07150f}.mx-under.tom{background:#3f74dc;justify-content:flex-end}.mx-under.week{background:#8b5cf6;justify-content:flex-end}
+ .pj-hero{display:flex!important;align-items:center;padding:10px 10px 10px 16px!important;gap:12px!important}.pj-hero>div:first-child{display:flex;align-items:baseline;gap:7px;flex:1;min-width:0}.pj-count{font-size:26px!important}.pj-lbl{margin:0;font-size:14px;color:var(--ink)}.pj-kpis{display:none!important}
+ .pj-card .pj-next,.pj-card>.pj-more{display:none}
+ .mx-nx{display:block;margin-top:12px;padding:10px 10px 10px 13px;border-radius:15px;background:color-mix(in srgb,var(--pc) 11%,transparent);border:1px solid color-mix(in srgb,var(--pc) 36%,transparent)}.mx-nx.none{color:var(--muted);font-size:13.5px}
+ .mx-nx small{color:var(--muted);font-size:12.5px}.mx-nx>div{display:flex;align-items:center;gap:12px;min-height:44px}.mx-nx b{flex:1;min-width:0;font-size:15.5px;font-weight:600}.mx-nx .pj-ck{width:24px;height:24px}.mx-nx .btn{min-height:40px;white-space:nowrap;flex:none}
+ .mx-qa{display:flex;align-items:center;gap:10px;margin-top:9px;min-height:44px;padding:0 13px;border:1px dashed rgba(255,255,255,.17);border-radius:14px;color:var(--muted)}.mx-qa input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:16px var(--sans)}
+ .mx-qa:focus-within{border-color:var(--pc)}.pj-bar .seg button{min-height:38px}
+ #mxToday{display:block;padding:14px 16px;margin-bottom:12px;border-color:rgba(65,214,154,.5)!important}#mxToday small{color:var(--muted);font-size:13px}#mxToday>div{display:flex;align-items:center;gap:12px;min-height:46px}#mxToday b{flex:1;min-width:0;font-size:19px;font-weight:600}#mxToday .em{font-size:26px}#mxToday p{margin:2px 0 0;color:var(--muted);font-size:14px}
+ .mx-ok{min-height:46px;padding:0 17px;border:0;border-radius:15px;background:#41d69a;color:#07150f;font:700 15px var(--sans)}
+ .mx-wh{display:flex;align-items:center;gap:10px;text-align:center}.mx-wh>div{flex:1}.mx-wh h2{margin:0;font-size:18px}.mx-wh small{color:var(--muted);font-size:13px}.mx-wh .ib{width:44px;height:44px}.mx-cw{display:block;margin:10px auto 0}.mx-tpl{width:100%;min-height:46px;margin-bottom:10px}
+ .mx-day{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid rgba(255,255,255,.06)}.mx-day:first-child{border:0}.mx-day .dl{width:36px;text-align:center;flex:none}.mx-day .dl small{display:block;color:var(--muted);font-size:12px}.mx-day .dl b{font-size:16px}.mx-day.today .dl *{color:var(--o)}
+ .mx-day .it{flex:1 1 0;width:0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:5px}.mx-day .dl{line-height:1.2}.mx-day .rp{color:var(--muted);font-size:14px;padding-left:4px}.mx-day .ad{width:40px;height:44px;flex:none;border:0;background:none;color:var(--muted);font-size:21px}
+ .mx-it{display:flex;align-items:center;min-height:44px;border-radius:13px;background:color-mix(in srgb,var(--sc) 13%,transparent);border:1px solid color-mix(in srgb,var(--sc) 34%,transparent);font-size:14.5px}.mx-it>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mx-it small{color:var(--muted);font-size:12.5px;padding:0 6px;white-space:nowrap}
+ .mx-it .ck{width:44px;height:44px;flex:none;border:0;background:none;position:relative;color:#07150f;font-weight:800;z-index:0}.mx-it .ck::before{content:"";position:absolute;inset:11px;border-radius:50%;border:2px solid var(--sc);z-index:-1}.mx-it.ok .ck::before{background:var(--sc)}.mx-it .dx{width:34px;height:44px;flex:none;border:0;background:none;color:var(--muted);font-size:18px}
+ .mx-it.miss{opacity:.6;border-style:dashed}
+ .mx-opt{margin-top:10px;color:var(--muted);font-size:14px}.mx-opt summary{min-height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;list-style:none}.mx-opt summary::-webkit-details-marker{display:none}.mx-opt div{display:grid;gap:8px}.mx-opt .btn{min-height:44px}
+ .ag-bar{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px!important;padding:12px!important;align-items:center}.ag-bar .sp{display:none}#agTitle{order:0;margin:0;min-width:0;font-size:19px}#agTitle small{display:inline-block}.ag-bar [data-act=newinfo]{order:1;width:44px;min-height:44px;padding:0;font-size:0}.ag-bar [data-act=newinfo]::after{content:"ℹ︎";font-size:17px}.ag-bar [data-act=newev]{order:2;width:46px;min-height:44px;padding:0;font-size:0}.ag-bar [data-act=newev]::after{content:"+";font-size:24px;line-height:1}
+ .mx-agr{order:3;grid-column:1/-1;display:flex;align-items:center;gap:8px}.ag-nav{flex:1;justify-content:flex-end;gap:5px!important}#agMode{flex:none}.ag-nav .ib{width:40px;height:40px}.ag-nav .btn{min-height:40px;padding:0 9px}#agMode button{min-height:34px;padding:0 10px}
+ #mxFilt{display:block;order:1;min-height:44px;padding:0 11px}#mxFilt b{color:var(--o)}body:not(.mxo-filt) #agFilters{display:none!important}#agFilters .af{min-height:38px}
+ .mx-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:12px}.mx-strip button{border:1px solid transparent;background:none;color:var(--ink);border-radius:15px;padding:8px 0 7px;min-height:66px;font-family:var(--sans)}.mx-strip small{display:block;color:var(--muted);font-size:12px}.mx-strip b{display:block;font-size:18px;font-weight:600;margin:2px 0 5px}.mx-strip i{display:flex;justify-content:center;gap:3px;height:6px}.mx-strip u{width:5px;height:5px;border-radius:50%}
+ .mx-strip .off{background:rgba(247,210,106,.13)}.mx-strip .today b{color:var(--o)}.mx-strip .on{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.5)}.mx-strip .on.today{background:linear-gradient(180deg,#ff9a4a,#ff6a1a);border-color:transparent}.mx-strip .on.today *{color:#fff}.mx-strip .on.today u{background:#fff!important}
+ .mx-free{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:10px;color:var(--muted);font-size:13.5px}.mx-free button{min-height:40px;border:1px dashed rgba(255,255,255,.2);background:none;color:var(--ink);border-radius:12px;padding:0 11px;font:500 13.5px var(--sans)}
+ .mday .cadd{width:36px!important;height:36px!important}.mday .offbtn{min-height:36px}
+ #mxPickG{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#mxPickG button{min-height:52px;border-radius:14px;border:1px solid color-mix(in srgb,var(--sc) 42%,transparent);background:color-mix(in srgb,var(--sc) 13%,transparent);color:var(--ink);display:flex;align-items:center;gap:9px;padding:0 12px;font:500 15px var(--sans);text-align:left}#mxPickG b{font-weight:600}
+ .mx-pa{display:grid;grid-template-columns:1.6fr 1fr;gap:8px}.mx-pa .btn{min-height:46px}
+}
+/* ===== Lisibilité ===== */
+:root{--muted:#aea7bd!important;--dim:#8f88a0!important}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018)),rgba(12,13,17,.92)!important}
+@media (min-width:1000px){.top{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015)),rgba(12,13,17,.90)!important}}
+/* ===== Pilule et verre ===== */
+.lq-h{display:flex;align-items:flex-end;gap:14px;margin-bottom:14px}.lq-h h2{margin:0;font-size:19px;flex:1}.lq-h>b{font-size:26px;line-height:1}.lq-w{display:flex;align-items:flex-end;gap:4px;height:26px}.lq-w i{width:8px;border-radius:3px;background:rgba(255,255,255,.2)}.lq-w .t{background:#ff8a3d}
+.lq-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.lwx{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}.lwx>b{font-size:14px;font-weight:600;margin-top:9px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lwx>small{color:var(--muted);font-size:12.5px;line-height:1.3}
+.lwx .caps{width:50px;height:98px;border-radius:25px;margin:0;background:linear-gradient(180deg,#4a3f63 0 50%,#2b2438 50% 100%)}.lwx .caps.on{background:linear-gradient(180deg,#ffa04a 0,#ff6a1a 50%,#f3effa 50%,#d9d2ea 100%)}.lwx .caps::before{left:9px;top:10px;width:8px;height:56%}.lwx .caps::after{left:0;right:0;top:calc(50% - 1px);bottom:auto;width:auto;height:2px}.lwx .caps .ck{width:30px;height:30px;margin:-15px 0 0 -15px;font-size:15px}
+.lq-glass{position:relative;border:0;background:none;padding:0;width:84px;height:98px;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.4,.5,1)}.lq-glass:hover{transform:scale(1.04)}.lq-glass:active{transform:scale(.94)}.lq-glass .glass-svg{width:78px!important;height:98px!important;filter:none}.lq-glass span{position:absolute;inset:0;display:grid;place-items:center;font:700 24px var(--mono);color:#fff;text-shadow:0 1px 8px rgba(0,20,50,.8)}
+.lq-un{position:absolute;right:4px;top:-4px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
+.lq-s{width:78px;height:78px;margin:10px 0;border-radius:50%;border:2px solid rgba(65,214,154,.55);background:rgba(65,214,154,.1);font-size:30px;cursor:pointer;color:#07150f;transition:transform .2s cubic-bezier(.3,1.4,.5,1)}.lq-s:active{transform:scale(.94)}.lq-s.on{background:#41d69a;font-weight:800}
+/* ===== Décompte et régularité ===== */
+#spHero,#spList{display:none!important}
+.sx-h{margin:-2px 0 10px;color:var(--muted);font-size:13.5px}
+.sx-r{display:grid;grid-template-columns:30px minmax(0,1fr) 40px 30px 40px;align-items:center;gap:8px;padding:8px 0;border-top:1px solid rgba(255,255,255,.07)}.sx-r .em{font-size:20px}.sx-r b{font-weight:600;font-size:15px}.sx-r .sdots{margin-top:5px;align-items:center;flex-wrap:wrap}.sx-r .sdots small{color:var(--muted);font-size:12.5px;margin-left:5px}.sx-r strong{text-align:center;font:600 21px var(--mono)}
+.sx-r button,.sg button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}.sx-r .p{background:color-mix(in srgb,var(--sc) 24%,transparent);border-color:var(--sc)}.sx-r button:disabled{opacity:.25;cursor:default}
+.sg{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13.5px;margin-left:auto}.sg b{color:var(--ink);font-size:18px;min-width:18px;text-align:center}.sg button{width:34px;height:34px}#spHist .sh{flex-wrap:wrap;gap:8px}
+.sg-c{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;height:210px;margin-top:26px}.sg-c button{position:relative;display:flex;flex-direction:column-reverse;gap:2px;height:100%;border:0;background:none;padding:0;cursor:pointer;border-radius:7px;opacity:.6}.sg-c .hit,.sg-c .sel{opacity:1}.sg-c .sel{background:rgba(255,255,255,.07)}.sg-c i{display:block;flex:none;border-radius:4px;min-height:3px}.sg-c b{order:9;flex:none;font:600 13px var(--mono);color:var(--ink);text-align:center;margin-bottom:3px}.sg-l{position:absolute;left:0;right:0;border-top:2px dashed #ff9a4a;z-index:1;pointer-events:none}
+.sg-x{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:6px;color:var(--muted);font-size:12px;text-align:center}
+.mx-ct{display:block;color:#41d69a!important}
+/* ===== Projets : sans barre d'avancement ===== */
+.pj-cnt{color:var(--muted);font-size:13.5px;margin-top:8px}
+/* ===== Recherche ===== */
+#ckDlg{width:min(640px,calc(100vw - 28px));padding:0;margin-top:12vh;overflow:hidden}#ckDlg input{width:100%;padding:19px 22px;border:0;border-bottom:1px solid rgba(255,255,255,.1);border-radius:0;background:none;color:var(--ink);font:500 19px var(--sans);outline:0}
+#ckL{max-height:min(56vh,480px);overflow:auto;padding:8px 10px 12px}#ckL p{margin:8px 12px 5px;color:var(--muted);font-size:13px}#ckL button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 12px;border:0;border-radius:12px;background:none;color:var(--ink);font:500 15px var(--sans);text-align:left;cursor:pointer}#ckL button>span{width:22px;text-align:center;color:var(--muted)}#ckL button b{flex:1;min-width:0;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ckL small{color:var(--muted);font-size:13px;white-space:nowrap}#ckL .on{background:rgba(255,122,42,.17)}#ckL button:hover{background:rgba(255,255,255,.06)}
+kbd{font:600 12px var(--sans);padding:3px 7px;border-radius:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:var(--muted);white-space:nowrap}
+#ckBtn{display:none}
+@media (max-width:760px){.sg-c{gap:3px;height:170px}.sg-x{gap:2px;font-size:10.5px}#lfWaterBox,#lfCreaBox{display:none!important}}
+@media (min-width:1000px){#ckBtn{display:flex;align-items:center;gap:9px;min-height:42px;margin:4px 0 8px;padding:0 10px 0 12px;border-radius:13px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--muted);font:500 14px var(--sans);cursor:pointer;text-align:left}#ckBtn span{flex:1}#ckBtn:hover{background:rgba(255,255,255,.08);color:var(--ink)}}
+@media (min-width:761px){
+ #mxFilt{display:block}body:not(.mxo-filt) #agFilters{display:none!important}.ag-bar #mxFilt{order:3}.ag-bar [data-act=newinfo]{order:4}.ag-bar [data-act=newev]{order:5}#agTitle,.ag-bar .sp{order:2}#mxFilt b{color:var(--o)}
+ /* Focus */
+ #v-focus:not([hidden]){display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);grid-template-rows:auto auto auto 1fr;gap:14px;align-items:start}.lf-top,.lf-band{display:contents!important}
+ #nhStrip,#lfScoreBox,#lfCreaBox,#lfSesBox,#lfWaterBox,#dyGrid{display:none!important}
+ #dyHero{grid-column:1/-1;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(320px,560px);column-gap:20px;align-items:end;padding:6px 2px 4px!important;margin:0!important;min-height:0!important}#dyHero .nh-date{grid-column:1}#dyHero .nh-hello{grid-column:1;margin:0!important;font-size:46px!important}#dyHero .nh-cap{grid-column:2;grid-row:1/3;margin:0!important;max-width:none;width:100%;align-self:end}
+ #nhThree{grid-column:1;grid-row:2/5;margin:0!important;padding:20px 22px!important}#mxQuick{display:block;grid-column:2;grid-row:2;padding:18px 20px}#wxCard{grid-column:2;grid-row:3;margin:0!important}#v-focus .ntc{grid-column:2;grid-row:4;margin:0!important;align-self:stretch;display:flex;flex-direction:column;min-height:170px}#v-focus .ntc textarea{flex:1}
+ .mx-dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.mx-dh h2{margin:0!important}.mx-sec{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 8px}.mx-sec span{color:var(--muted);font-size:13.5px}
+ .dx-tom{margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1)}.dx-tom h2{margin:0 0 8px!important}.dx-tom h2 small{font:500 14px var(--sans);color:var(--muted);margin-left:8px;letter-spacing:0}.nh-ag .r{min-height:42px}.nh-sum{font-size:15px}
+ .tkr{padding-top:9px!important;padding-bottom:9px!important}
+ /* TODO */
+ #v-todo:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start}#v-todo>*{grid-column:1/-1;margin:0!important}
+ #composer{grid-column:1!important;grid-row:1}#mxTodo{display:flex;grid-column:2!important;grid-row:1;align-items:center;gap:8px;min-height:62px;padding:0 16px;color:var(--ink);font:500 14.5px var(--sans);cursor:pointer;border-radius:20px}#mxTodo .sp{flex:1}#mxTodo b{white-space:nowrap}#mxTodo i{font-style:normal;font-size:19px;color:var(--muted);transition:transform .25s}#mxTodo[aria-expanded=true] i{transform:rotate(90deg)}
+ body:not(.mxo-stats) #hero{display:none!important}
+ #composer:not(.mxopen){padding:9px 10px}#composer:not(.mxopen) .opts,#composer:not(.mxopen) .who,#composer:not(.mxopen) .recrow{display:none!important}
+ .board{grid-template-columns:repeat(4,minmax(0,1fr))!important;overflow:visible!important;gap:12px}.lane{padding:14px;min-height:calc(100vh - 210px)}.lbar{display:none}#v-todo.dx-open .board{grid-column:1}#dxPanel{display:none}#v-todo.dx-open #dxPanel{display:block;grid-column:2;position:sticky;top:22px;padding:16px 18px;max-height:calc(100vh - 44px);overflow:auto}
+ .card{cursor:pointer}.card.sel{outline:2px solid var(--o);outline-offset:-1px}
+ .dp-h{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:14px}#dxPanel textarea,#dxPanel input,#dxPanel select{border:1px solid transparent;background:none;color:var(--ink);font:500 14.5px var(--sans);border-radius:10px;padding:7px 9px;outline:0;min-width:0}#dxPanel :is(textarea,input,select):hover{background:rgba(255,255,255,.05)}#dxPanel :is(textarea,input,select):focus{border-color:var(--o);background:rgba(255,255,255,.05)}
+ #dxPanel textarea{width:100%;resize:vertical}#dxPanel [name=title]{font-size:19px;font-weight:600;padding:6px 8px;margin:6px 0 8px -8px;width:calc(100% + 16px)}#dxPanel [name=note]{border-color:rgba(255,255,255,.1);margin:12px 0}#dxPanel label{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;min-height:44px;border-top:1px solid rgba(255,255,255,.07);color:var(--muted);font-size:14px}#dxPanel option{background:#1b1c22}
+ .dp-ok{width:100%;min-height:46px;border:0;border-radius:14px;background:#41d69a;color:#07150f;font:700 15px var(--sans);cursor:pointer}.dp-ok.done{opacity:.6}.dp-b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.dp-b .btn{min-height:42px;padding:0 6px;font-size:13.5px}.dp-x{width:100%;min-height:40px;border:0;background:none;color:#ff8d83;font:500 14px var(--sans);cursor:pointer}
+ /* Projets */
+ .dx-pj{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:14px;align-items:start}.dx-pl .pj-hero{display:flex!important;align-items:center;gap:12px;padding:12px 12px 12px 18px;margin-bottom:12px}.dx-pl .pj-hero>div:first-child{display:flex;align-items:baseline;gap:8px;flex:1}.dx-pl .pj-count{font-size:28px}.dx-pl .pj-lbl{margin:0;font-size:14.5px;color:var(--ink)}.dx-pl .pj-kpis{display:none}.dx-pl .pj-grid{grid-template-columns:minmax(0,1fr);gap:10px}.dx-pl .pj-next,.dx-pl .pj-note,.dx-pl .pj-more{display:none}.dx-pl .pj-card{padding:15px 16px 14px}.dx-pl .pj-card:hover{transform:none}.dx-pl .pj-card.sel{outline:2px solid var(--pc);outline-offset:-1px}.dx-pd [data-pj=back]{display:none}.dx-pd .pj-today,.dx-pd .pj-x{opacity:1}.pj-sub{min-height:44px}
+ /* Sport */
+ #mxToday{display:block;padding:16px 20px;border-color:rgba(65,214,154,.5)!important;margin-bottom:14px}#mxToday small,#mxToday p{color:var(--muted);font-size:14px;margin:0}#mxToday>div{display:flex;align-items:center;gap:14px;min-height:50px}#mxToday b{flex:1;font-size:21px;font-weight:600}#mxToday .em{font-size:30px}.mx-ok{min-height:46px;padding:0 22px;border:0;border-radius:15px;background:#41d69a;color:#07150f;font:700 15px var(--sans);cursor:pointer}.sw-blk.ev2{cursor:pointer}
+ /* Agenda */
+ #agGrid.dx-ag{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px;padding:14px}.dg-h,.dg-b{display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr))}.dg-h{gap:0;margin-bottom:8px}.dg-h .dh{background:none;border-color:transparent;padding:4px 5px;text-align:center}.dg-h .dt{display:flex;align-items:baseline;justify-content:center;gap:7px;margin-bottom:5px}.dg-h .dn{font-size:14px}.dg-h .dd{font-size:21px}.dg-h .offbtn{opacity:0;transition:opacity .2s}.dg-h .dh:hover .offbtn,.dg-h .dh:focus-within .offbtn,.dg-h .off .offbtn{opacity:1}
+ .dg-b{position:relative;background:repeating-linear-gradient(180deg,rgba(255,255,255,.08) 0 1px,transparent 1px var(--px))}.dg-t{position:relative}.dg-t span{position:absolute;left:0;color:var(--muted);font-size:12.5px;padding-top:2px}
+ .dg-c{position:relative;border-left:1px solid rgba(255,255,255,.08);cursor:copy;min-width:0}.dg-c.today{background:rgba(255,122,42,.06)}.dg-c.off{background:repeating-linear-gradient(135deg,rgba(247,210,106,.16) 0 8px,rgba(247,210,106,.07) 8px 16px)}.dg-w{position:absolute;left:3px;right:3px;border-radius:10px;background:rgba(138,151,179,.17);color:#b4bfd6;font-size:12.5px;padding:5px 8px;pointer-events:none}
+ .dg-e{position:absolute;z-index:2;overflow:hidden;border-radius:9px;padding:4px 7px;background:color-mix(in srgb,var(--c) 32%,#15161b);border-left:3px solid var(--c);cursor:grab;display:flex;gap:6px;color:#fff}.dg-e:hover{z-index:4;filter:brightness(1.15)}.dg-e:focus-visible{outline:2px solid #fff}.dg-e>span{min-width:0;display:block}.dg-e b{display:block;font-size:13px;font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis}.dg-e small{display:block;font-size:12px;color:rgba(255,255,255,.78);white-space:nowrap}.dg-e.sh{padding:1px 7px;align-items:center}.dg-e.sh b{white-space:nowrap}.dg-e.sh small{display:none}.dg-e.zone{background:color-mix(in srgb,var(--c) 18%,#15161b);border:1px dashed color-mix(in srgb,var(--c) 60%,transparent);border-left:3px solid var(--c)}.dg-e.task .chk{flex:none;width:16px;height:16px;margin-top:1px}.dg-e.drag,.dg-k.drag{opacity:.4}
+ .dg-n{position:absolute;left:0;right:0;border-top:2px solid #ff4b3e;z-index:3;pointer-events:none}.dg-n::before{content:"";position:absolute;left:-4px;top:-5px;width:8px;height:8px;border-radius:50%;background:#ff4b3e}.dg-g{position:absolute;left:3px;right:3px;z-index:5;border:2px dashed #ff9a4a;border-radius:9px;background:rgba(255,122,42,.2);font-size:12.5px;font-weight:600;padding:2px 7px;pointer-events:none}
+ .dg-tray{border-left:1px solid rgba(255,255,255,.09);padding-left:14px;display:flex;flex-direction:column;min-width:0}.dg-tray h3{margin:4px 0 2px;font-size:17px}.dg-tray p{margin:0 0 10px;color:var(--muted);font-size:13.5px}.dg-tray .l{overflow:auto;flex:1 1 0;min-height:200px;display:flex;flex-direction:column;gap:8px;padding:2px}.dg-k{border:1px solid rgba(255,255,255,.1);border-left:3px solid #8f88a0;border-radius:12px;background:rgba(255,255,255,.045);padding:9px 11px;cursor:grab}.dg-k:hover{background:rgba(255,255,255,.08)}.dg-k[data-cat=client]{border-left-color:var(--cli)}.dg-k[data-cat=interne]{border-left-color:var(--int)}.dg-k[data-cat=perso]{border-left-color:var(--per)}.dg-k b{display:block;font-size:14px;font-weight:600;line-height:1.3}.dg-k small{color:var(--muted);font-size:12.5px}.dg-k.late small{color:#ff8d83}
+}
+@media (min-width:761px) and (max-width:1199px){#v-focus:not([hidden]){grid-template-columns:minmax(0,1.2fr) minmax(280px,1fr)}#v-todo:not([hidden]){grid-template-columns:minmax(0,1fr) 290px}#v-todo.dx-open .board{grid-template-columns:repeat(2,minmax(0,1fr))!important}.lane{min-height:180px}#agGrid.dx-ag{grid-template-columns:minmax(0,1fr) 190px}.dx-pj{grid-template-columns:260px minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -1036,6 +1117,7 @@ dialog input::-webkit-date-and-time-value{text-align:left}
   <div class="top">
     <div class="logo"><i></i>Focus</div>
     <nav class="tabs" id="tabs"><button data-tab="focus"><span class="ti">◉</span><span>Focus</span></button><button data-tab="todo"><span class="ti">✓</span><span>TODO</span></button><button data-tab="projets"><span class="ti">◆</span><span>Projets</span></button><button data-tab="sport"><span class="ti">⚡</span><span>Sport</span></button><button data-tab="agenda"><span class="ti">▦</span><span>Agenda</span></button></nav>
+    <button id="ckBtn" type="button"><span>Rechercher</span><kbd></kbd></button>
     <div class="sp"></div>
     <div class="sync" id="sync" title="Synchronisation"><b></b><span>Local</span></div>
     <button class="ib" data-act="settings" title="Synchronisation & réglages">⚙<span class="lbl">Réglages</span></button>
@@ -1044,6 +1126,7 @@ dialog input::-webkit-date-and-time-value{text-align:left}
   <header class="pghead" id="pghead" hidden><h1 id="pgTitle"></h1><span id="pgSub"></span></header>
 
   <main class="view" id="v-todo" hidden>
+  <button class="glass" id="mxTodo" data-fold="stats" aria-label="Afficher les statistiques"></button>
   <section class="glass hero" id="hero"></section>
 
   <form class="glass composer" id="composer" autocomplete="off">
@@ -1073,6 +1156,7 @@ dialog input::-webkit-date-and-time-value{text-align:left}
 
   <div class="filters" id="filters"></div>
   <div class="board" id="board"></div>
+  <aside class="glass" id="dxPanel" aria-label="Détail de la tâche"></aside>
 
   <details class="glass done" id="doneBox"><summary>Terminées aujourd'hui <span class="n" id="doneN">0</span></summary><div class="dl" id="doneList"></div></details>
   </main>
@@ -1084,12 +1168,18 @@ dialog input::-webkit-date-and-time-value{text-align:left}
       <form class="nh-cap" id="nhCap" autocomplete="off"><div class="nh-line"><input id="nhQ" placeholder="Relancer Durand à 18h30, sport à 20h…" enterkeyhint="send" aria-label="Ajouter des tâches ou des séances"><button type="button" class="nh-mic" id="nhMic" title="Dicter" aria-label="Dicter">🎙</button><button class="nh-go" id="nhGo" title="Ajouter" aria-label="Ajouter" disabled>↑</button></div>
         <div class="nh-prev" id="nhPrev" aria-live="polite"></div></form>
     </section>
+    <section class="glass" id="mxQuick"></section>
     <div class="glass nh-strip" id="nhStrip"></div>
     <section class="glass nh-three" id="nhThree"></section>
     <div class="lf-top"><div class="dc" id="lfScoreBox"></div>
       <section class="glass ntc"><div class="card-h"><h3>Bloc-notes</h3><span class="meta">Synchronisé</span></div><textarea id="noteText" placeholder="Une idée, un nom, un chiffre à retenir…" spellcheck="true"></textarea><div class="ninfo" id="noteInfo"></div></section></div>
     <div class="lf-band"><div class="dc" id="lfCreaBox"></div><div class="dc" id="lfSesBox"></div><section class="glass wx" id="wxCard"></section><div class="dc" id="lfWaterBox"></div></div>
     <div class="dy-days" id="dyGrid"></div>
+    <button class="glass mx-fold" id="mxfDemain" data-fold="demain"></button>
+    <button class="glass mx-fold" id="mxfLife" data-fold="life"></button>
+    <button class="glass mx-fold" id="mxfMeteo" data-fold="meteo"></button>
+    <button class="glass mx-fold" id="mxfNotes" data-fold="notes"></button>
+
   </main>
 
 
@@ -1097,6 +1187,7 @@ dialog input::-webkit-date-and-time-value{text-align:left}
   <main class="view" id="v-projets" hidden><div id="pjRoot"></div></main>
 
   <main class="view" id="v-sport" hidden>
+    <section class="glass" id="mxToday"></section>
     <section class="glass sw" id="spWeek"></section>
     <section class="glass sp-hero" id="spHero"></section>
     <div class="sp-grid">
@@ -1108,8 +1199,10 @@ dialog input::-webkit-date-and-time-value{text-align:left}
 
   <main class="view" id="v-agenda" hidden>
     <div class="glass ag-bar">
+      <div class="mx-agr">
       <div class="seg lq" id="agMode"><button type="button" data-agmode="week">Semaine</button><button type="button" data-agmode="month">Mois</button></div>
       <div class="ag-nav"><button class="ib" data-agnav="-1" title="Précédent (←)">‹</button><button class="btn sm" data-agnav="0">Aujourd'hui</button><button class="ib" data-agnav="1" title="Suivant (→)">›</button></div>
+      </div><button class="btn" id="mxFilt" data-fold="filt">Filtres</button>
       <h2 id="agTitle"></h2>
       <div class="sp"></div>
       <button class="btn" data-act="newinfo" title="Ajouter une info sans créneau">ℹ︎ Info</button><button class="go" data-act="newev">+ Activité</button>
@@ -1160,6 +1253,8 @@ dialog input::-webkit-date-and-time-value{text-align:left}
   <div class="dacts"><button class="btn" value="export">Exporter (sauvegarde)</button><span class="sp"></span><button class="btn" value="cancel">Fermer</button><button class="go" value="save">Enregistrer</button></div>
 </form></dialog>
 
+<dialog id="mxPick"><h3 id="mxPickT"></h3><div id="mxPickG"></div><div class="mx-pa"><button type="button" class="btn" data-mxev>Séance avec horaire</button><button type="button" class="btn" data-mxclose>Annuler</button></div></dialog>
+<dialog id="ckDlg" aria-label="Rechercher"><input id="ckQ" placeholder="Chercher ou créer…" autocomplete="off" spellcheck="false" role="combobox" aria-controls="ckL" aria-expanded="true" aria-label="Chercher ou créer"><div id="ckL" role="listbox"></div></dialog>
 <dialog id="infoDlg"><form method="dialog" id="infoForm">
   <h3 id="infoTitle">Nouvelle info</h3>
   <p class="if-hint">Un repère dans ton agenda, sans créneau : anniversaire, grève, livraison, salon…</p>
@@ -1447,7 +1542,7 @@ function renderHero(){
     <div class="kpi ${late.length?'red':''}"><div class="v">${late.length}</div><div class="l">En retard</div></div>
     <div class="kpi"><div class="v">${fmtDur(load)||'0'}${unest?`<small>+${unest}?</small>`:''}</div><div class="l">Charge du jour</div></div>
     <div class="kpi"><div class="v">${o.length}</div><div class="l">Tâches ouvertes</div></div>
-    <div class="kpi link" data-tab="sport" title="Ouvrir Focus Sport"><div class="v">${(()=>{const w=wkStart(new Date()),a=ymd(w),b=ymd(addD(w,6));return evs().filter(e=>e.type==='sport'&&e.date>=a&&e.date<=b).length})()}</div><div class="l">Séances sport</div></div>
+    <div class="kpi link" data-tab="sport" title="Ouvrir Focus Sport"><div class="v">${(()=>{const w=wkStart(new Date()),a=ymd(w),b=ymd(addD(w,6));return evs().filter(e=>e.type==='sport'&&e.date>=a&&e.date<=b).length+exSum(a)})()}</div><div class="l">Séances sport</div></div>
   </div>
   <div class="strip" title="Tâches à échéance sur 14 jours">${cnt.map((c,i)=>`<div class="${i===0?'t':''}" style="height:${c?18+c/mx*82:10}%;${c?`background:linear-gradient(180deg,${i<2?'#ff6a1a':i<7?'#ff8a3a':'#8a5a3a'},rgba(255,106,26,.25))`:''}" title="${new Date(days[i]+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric'})} : ${c}"><span>${i===0?'auj':new Date(days[i]+'T12:00').toLocaleDateString('fr-FR',{weekday:'narrow'})}</span></div>`).join('')}</div></div>
   <div class="ring">${ringSVG(p)}<div class="c"><div><b>${Math.round(p*100)}%</b><small>Focus du jour</small></div></div></div>`;
@@ -1649,9 +1744,9 @@ function showTab(k){
   if(location.hash!=='#'+k)history.replaceState(null,'','#'+k);
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===k));liquid($('tabs'));
   document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+k);
-  if(k==='agenda')renderAgenda();if(k==='sport'){renderSport();renderSW()}if(k==='projets')renderProjects();if(k==='focus'){renderDay();wxLoad()}renderPg();
+  if(k==='agenda'){if(isMobile())AG.ref=ymd(new Date());renderAgenda()}if(k==='sport'){SWK.ref=null;renderSW()}if(k==='projets')renderProjects();if(k==='focus'){renderDay();wxLoad()}renderPg();
   requestAnimationFrame(refreshLiquids);
-  const td=k==='agenda'&&isMobile()&&document.querySelector('.mday.today');
+  const td=null;
   if(td)setTimeout(()=>window.scrollTo({top:td.getBoundingClientRect().top+window.scrollY-80,behavior:'smooth'}),250);else window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -1804,7 +1899,7 @@ document.addEventListener('click',e=>{
   const an=e.target.closest('[data-agnav]');if(an){agNav(+an.dataset.agnav);return}
   const af=e.target.closest('[data-af]');if(af){const k=af.dataset.af;if(k==='reset')AF.off=[];else AF.off=AF.off.includes(k)?AF.off.filter(x=>x!==k):[...AF.off,k];saveAG();vt(renderAgenda);return}
   const of=e.target.closest('[data-off]');if(of){toggleOff(of.dataset.off);return}
-  const md=e.target.closest('[data-day]');if(md){const d=md.dataset.day;AG.mode='week';AG.ref=d;saveAG();vt(renderAgenda);setTimeout(()=>{const el=document.querySelector(`#v-agenda [data-wd="${d}"]`);if(!el)return;
+  const md=e.target.closest('[data-day]');if(md){const d=md.dataset.day;AG.mode='week';AG.ref=d;saveAG();vt(renderAgenda);setTimeout(()=>{const el=document.querySelector(`#v-agenda [data-wd="${d}"]`);if(!el)return;if(isMobile()){window.scrollTo({top:0,behavior:'smooth'});return}
     const y=el.getBoundingClientRect().top+scrollY-(isMobile()?14:90);window.scrollTo({top:Math.max(0,y),behavior:'smooth'});el.classList.remove('wd-flash');void el.offsetWidth;el.classList.add('wd-flash')},380);return}
   const de=e.target.closest('[data-delev]');if(de){e.stopPropagation();const ev=DB.tasks.find(x=>x.id===de.dataset.delev);if(ev){touch(ev,{deleted:true});toast('Séance supprimée',()=>touch(ev,{deleted:false}))}return}
   const ee=e.target.closest('[data-ev],[data-editev]');if(ee){const ev=DB.tasks.find(x=>x.id===(ee.dataset.ev||ee.dataset.editev));if(ev)openEv(ev);return}
@@ -1813,7 +1908,7 @@ document.addEventListener('click',e=>{
   const as=e.target.closest('[data-addsport]');if(as){const today=ymd(new Date()),ws=wkStart(new Date(SW.ref+'T12:00'));const inWeek=today>=ymd(ws)&&today<=ymd(addD(ws,6));openEv(null,{type:'sport',sport:as.dataset.addsport,date:as.dataset.adate||(inWeek?today:ymd(ws)),zone:'soir'});return}
   const sn=e.target.closest('[data-spnav]');if(sn){const n=+sn.dataset.spnav;SW.ref=n===0?ymd(new Date()):ymd(addD(new Date(SW.ref+'T12:00'),7*n));vt(renderSport);return}
   const sw=e.target.closest('[data-spweek]');if(sw){SW.ref=sw.dataset.spweek;vt(renderSport);return}
-  if(e.target.closest('[data-act="newev"]')){openEv(null,{date:AG.mode==='week'?(()=>{const ws=wkStart(new Date(AG.ref+'T12:00')),t=ymd(new Date());return t>=ymd(ws)&&t<=ymd(addD(ws,6))?t:ymd(ws)})():ymd(new Date())});return}
+  if(e.target.closest('[data-act="newev"]')){openEv(null,{date:agAddDate()});return}
 });
 /* glisser-déposer des activités */
 let dragEv=null;
@@ -1826,10 +1921,10 @@ document.addEventListener('drop',e=>{const c=e.target.closest('.cell');if(!c||!d
   const patch={date:d,zone:z};if(ev.start&&ev.zone!==z){const dur=evDur(ev)||60,st=ZONES.find(x=>x.k===z).from;patch.start=st;patch.end=fromMin(toMin(st)+dur)}
   touch(ev,patch);toast(`Déplacée : ${new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'long'})} · ${ZONES.find(x=>x.k===z).l}`)});
 document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||document.querySelector('dialog[open]')||e.metaKey||e.ctrlKey||e.altKey)return;
-  if(/^[1-4]$/.test(e.key))showTab(TABS[+e.key-1]);
-  else if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&(TAB==='agenda'||TAB==='sport')){const n=e.key==='ArrowLeft'?-1:1;if(TAB==='agenda')agNav(n);else{SW.ref=ymd(addD(new Date(SW.ref+'T12:00'),7*n));vt(renderSport)}}});
+  if(/^[1-5]$/.test(e.key))showTab(TABS[+e.key-1]);
+  else if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&(TAB==='agenda'||TAB==='sport')){const n=e.key==='ArrowLeft'?-1:1;if(TAB==='agenda')agNav(n);else{SWK.ref=ymd(addD(new Date(swMon()+'T12:00'),7*n));vt(renderSW)}}});
 window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(k&&k!==TAB)showTab(k)});
-let rsT;window.addEventListener('resize',()=>{clearTimeout(rsT);rsT=setTimeout(()=>{if(TAB==='agenda')renderAgenda();refreshLiquids()},150)});
+let rsT;window.addEventListener('resize',()=>{clearTimeout(rsT);rsT=setTimeout(()=>{if(TAB==='agenda'&&!DG.drag)renderAgenda();refreshLiquids()},150)});
 
 /* ===== Lifestyle : données ===== */
 const LIFE_GOAL=2500,GLASS=250,LIFE_SEGS=10;
@@ -1847,7 +1942,7 @@ function lifeScore(d){const L=lifeOf(d)||{},w=Math.min(1,(L.water||0)/LIFE_GOAL)
 const scoreColor=s=>s>=80?'#41d69a':s>=50?'#ffa04a':'#ff6a1a';
 const scoreMood=s=>s>=90?['🔥','Excellent'] :s>=70?['💪','Très bien']:s>=50?['📈','En bonne voie']:s>0?['🌱','Ça démarre']:['☀️','À toi de jouer'];
 function miniRing(p,s=74,w=7,c='var(--o)'){const r=(s-w)/2,C=2*Math.PI*r;return `<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}"><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="${w}"/><circle class="p" cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.min(1,p))}" style="filter:drop-shadow(0 0 6px ${c})"/></svg>`}
-function addWater(d,ml){const L=lifeOf(d)||{water:0};(LW.hist[d]=LW.hist[d]||[]).push(L.water||0);const nw=Math.max(0,(L.water||0)+ml);lifeSet(d,{water:nw});if(ml>0&&typeof showCity==='function')setTimeout(()=>showCity(Math.floor(nw/GLASS)),350);
+function addWater(d,ml){const L=lifeOf(d)||{water:0};(LW.hist[d]=LW.hist[d]||[]).push(L.water||0);const nw=Math.max(0,(L.water||0)+ml);lifeSet(d,{water:nw});
   if((L.water||0)<LIFE_GOAL&&nw>=LIFE_GOAL)toast('Objectif eau atteint 💧 Bravo !');}
 function undoWater(d){const h=LW.hist[d];if(h&&h.length)lifeSet(d,{water:h.pop()});else{const L=lifeOf(d);if(L&&L.water)lifeSet(d,{water:Math.max(0,L.water-GLASS)})}}
 
@@ -1884,7 +1979,7 @@ function renderLife(){
      <div class="caps-l">${L.crea?`<b>Prise${L.creaAt?' à '+new Date(L.creaAt).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):''}</b>`:'<b>Touche la gélule</b>'}<span>${cst>1?`🔥 ${cst} jours d'affilée`:'1 dose par jour'}</span></div></section>`;
   $('lfSesBox').innerHTML=`<section class="glass lf-card lf-mini lf-sport"><div class="lf-mh">⚡ Séance <span class="pts">${sp?sp.v+'/25':'repos'}</span></div>
      ${ses.length?ses.map(e=>{const auto=e.ok===undefined,dn=sessDone(e);return `<div class="lf-s"><span class="em">${evIcon(e)}</span><div><div>${esc(evLabel(e))}</div><small>${e.start||ZONES.find(z=>z.k===e.zone).l}</small></div><div class="lf-yn"><button class="yes ${e.ok===true||(auto&&dn)?'on':''}" data-sesok="${esc(e.id)}" data-v="1" title="Faite">✓</button><button class="no ${e.ok===false?'on':''}" data-sesok="${esc(e.id)}" data-v="0" title="Ratée">✗</button></div></div>`}).join('')
-      :`<div class="lf-rest">Pas de séance prévue 😌<button class="btn sm" data-addsport="muscu" data-adate="${d}">+ Planifier</button></div>`}${(()=>{const w=wkStart(new Date()),a=ymd(w),b=ymd(addD(w,6)),all=evs().filter(e=>e.type==='sport'&&e.date>=a&&e.date<=b),dn=all.filter(sessDone).length;return `<div class="lf-swk"><div><b>${all.length}</b> séance${all.length>1?'s':''} cette semaine<small>${dn} faite${dn>1?'s':''}</small></div><div class="lf-swd">${[...Array(7)].map((_,i)=>{const x=ymd(addD(w,i)),l=all.filter(e=>e.date===x);return `<i class="${l.some(sessDone)?'on':l.length?'plan':''} ${x===d?'t':''}" title="${new Date(x+'T12:00').toLocaleDateString('fr-FR',{weekday:'long'})}"></i>`}).join('')}</div><button class="btn sm" data-tab="sport">Voir le suivi</button></div>`})()}</section>`;
+      :`<div class="lf-rest">Pas de séance prévue 😌<button class="btn sm" data-addsport="muscu" data-adate="${d}">+ Planifier</button></div>`}${(()=>{const w=wkStart(new Date()),a=ymd(w),b=ymd(addD(w,6)),all=evs().filter(e=>e.type==='sport'&&e.date>=a&&e.date<=b),dn=all.filter(sessDone).length;return `<div class="lf-swk"><div><b>${all.length+exSum(a)}</b> séance${all.length+exSum(a)>1?'s':''} cette semaine<small>${dn} faite${dn>1?'s':''}</small></div><div class="lf-swd">${[...Array(7)].map((_,i)=>{const x=ymd(addD(w,i)),l=all.filter(e=>e.date===x);return `<i class="${l.some(sessDone)?'on':l.length?'plan':''} ${x===d?'t':''}" title="${new Date(x+'T12:00').toLocaleDateString('fr-FR',{weekday:'long'})}"></i>`}).join('')}</div><button class="btn sm" data-tab="sport">Voir le suivi</button></div>`})()}</section>`;
   animGlass($('v-focus'));
 }
 
@@ -1925,7 +2020,7 @@ function renderDay(){
 /* ===== Interactions ===== */
 document.addEventListener('click',e=>{
   const w=e.target.closest('[data-water]');if(w){e.stopPropagation();const d=w.dataset.wday||LD.d;if(w.dataset.water==='undo')undoWater(d);else addWater(d,+w.dataset.water);return}
-  const lt=e.target.closest('[data-ltog]');if(lt){const k=lt.dataset.ltog,L=lifeOf(LD.d)||{};lifeSet(LD.d,{[k]:!L[k],...(k==='crea'?{creaAt:!L[k]?Date.now():null}:{})});if(k==='crea'&&!L[k])setTimeout(showSport,450);requestAnimationFrame(()=>{const c=document.querySelector('.caps');if(c){c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),600)}});return}
+  const lt=e.target.closest('[data-ltog]');if(lt){const k=lt.dataset.ltog,L=lifeOf(LD.d)||{};lifeSet(LD.d,{[k]:!L[k],...(k==='crea'?{creaAt:!L[k]?Date.now():null}:{})});requestAnimationFrame(()=>{const c=document.querySelector('#mxQuick .caps');if(c){c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),600)}});return}
   const so=e.target.closest('[data-sesok]');if(so){const ev=DB.tasks.find(x=>x.id===so.dataset.sesok);if(ev){const v=so.dataset.v==='1';touch(ev,{ok:ev.ok===v?undefined:v})}return}
   const ln=e.target.closest('[data-lnav]');if(ln){const n=+ln.dataset.lnav;const t=ymd(new Date());LD.d=n===0?t:ymd(addD(new Date(LD.d+'T12:00'),n));if(LD.d>t)LD.d=t;vt(renderLife);return}
   const ldy=e.target.closest('[data-lday]');if(ldy){LD.d=ldy.dataset.lday;vt(renderLife);return}
@@ -1982,345 +2077,9 @@ function saveNote(){const ta=$('noteText');let n=noteItem();
   n.text=ta.value;n.updated=Date.now();n.deleted=false;localStorage.setItem(KEY,JSON.stringify(DB));schedulePush();$('noteInfo').textContent='Enregistré à '+hmNow()}
 document.addEventListener('input',e=>{if(e.target.id==='noteText'){$('noteInfo').textContent='Enregistrement…';clearTimeout(noteT);noteT=setTimeout(saveNote,600)}});
 
-/* ===== Récompenses : anecdotes sport, villes du monde, histoire ===== */
-const SPORT_FACTS=[
- ["Marathon","La distance de 42,195 km a été fixée aux JO de Londres en 1908, pour que la course finisse devant la loge royale. Elle est devenue officielle en 1921."],
- ["Créatine","La créatine a été découverte en 1832 par le chimiste français Michel Eugène Chevreul. Son nom vient du grec kreas : la viande."],
- ["Usain Bolt","9,58 secondes : le record du monde du 100 m établi par Usain Bolt à Berlin en 2009. Une pointe à plus de 44 km/h."],
- ["Basket","Le basket a été inventé en 1891 par James Naismith, professeur d'éducation physique canadien installé aux États-Unis. Les premiers paniers étaient des paniers à pêches."],
- ["Tour de France","Le premier Tour de France, en 1903, comptait 6 étapes. Maurice Garin l'a remporté."],
- ["Mile","Le 6 mai 1954, Roger Bannister court le mile en 3 min 59 s 4 : le premier homme sous les 4 minutes, réputées impossibles."],
- ["Kipchoge","À Vienne en 2019, Eliud Kipchoge boucle un marathon en 1 h 59 min 40 s. Record non homologué, mais barrière des 2 heures tombée."],
- ["Coupe du monde","La première Coupe du monde de football a eu lieu en 1930 en Uruguay. Le pays hôte l'a gagnée."],
- ["Comăneci","À Montréal en 1976, Nadia Comăneci obtient le premier 10 parfait en gymnastique. Le tableau, prévu pour 3 chiffres, affichait 1.00."],
- ["Phelps","Michael Phelps détient 23 médailles d'or olympiques, un record absolu."],
- ["Wimbledon","Wimbledon, créé en 1877, est le plus ancien tournoi de tennis du monde."],
- ["Golf lunaire","En 1971, l'astronaute Alan Shepard a frappé deux balles de golf sur la Lune, lors de la mission Apollo 14."],
- ["Volley","Le volley-ball a été inventé en 1895 par William Morgan, sous le nom de « Mintonette »."],
- ["Anneaux","Les anneaux olympiques ont été dessinés par Pierre de Coubertin en 1913. Avec le fond blanc, leurs couleurs devaient se retrouver dans tous les drapeaux du monde."],
- ["Jesse Owens","Aux JO de Berlin en 1936, Jesse Owens remporte 4 médailles d'or : 100 m, 200 m, saut en longueur et relais 4 × 100 m."],
- ["Bob Beamon","À Mexico en 1968, Bob Beamon saute 8,90 m en longueur. Son record du monde a tenu 23 ans."],
- ["Isner–Mahut","Le plus long match de tennis : Isner contre Mahut, Wimbledon 2010, 11 h 05 de jeu sur 3 jours."],
- ["Pelé","Pelé est le seul joueur à avoir gagné 3 Coupes du monde : 1958, 1962 et 1970."],
- ["Breaking","Le breakdance a fait ses débuts olympiques aux JO de Paris 2024."],
- ["Femmes aux JO","Les femmes ont participé pour la première fois aux Jeux olympiques à Paris, en 1900."],
- ["Papillon","La nage papillon est née d'une variante de la brasse. Elle est devenue une nage à part entière aux JO de 1956."],
- ["Everest","Le 29 mai 1953, Edmund Hillary et Tenzing Norgay atteignent le sommet de l'Everest, à 8 849 m."],
- ["Indurain","Miguel Indurain, 5 fois vainqueur du Tour de France, aurait eu un pouls au repos autour de 28 battements par minute."],
- ["Radcliffe","Paula Radcliffe a couru le marathon de Londres 2003 en 2 h 15 min 25 s. Son record du monde a tenu 16 ans."],
- ["Muscles","Le corps humain compte environ 600 muscles. Le plus puissant pour sa taille : le masséter, qui sert à mâcher."],
- ["Récupération","Pendant le sommeil profond, le corps libère l'essentiel de son hormone de croissance, clé de la réparation musculaire."],
- ["Foot à 11","Un footballeur de haut niveau parcourt en moyenne 10 à 12 km par match."],
- ["JO antiques","Les premiers Jeux olympiques antiques connus datent de 776 av. J.-C., à Olympie. Une seule épreuve : une course d'environ 192 m."],
- ["CIO","Pierre de Coubertin fonde le Comité international olympique en 1894, lors d'un congrès à la Sorbonne, à Paris."],
- ["Flamme olympique","Le relais de la flamme olympique, d'Olympie jusqu'au stade, a été organisé pour la première fois pour les JO de Berlin 1936."],
- ["Médailles d'or","Les dernières médailles en or massif ont été remises aux JO de Stockholm 1912. Aujourd'hui, elles sont en argent recouvert d'au moins 6 g d'or."],
- ["France 98","Le 12 juillet 1998, la France bat le Brésil 3-0 et remporte sa première Coupe du monde, avec un doublé de Zinédine Zidane."],
- ["Triplé en finale","En 2022, Kylian Mbappé marque un triplé en finale de Coupe du monde, une première depuis Geoff Hurst en 1966."],
- ["Nadal","Rafael Nadal a remporté Roland-Garros 14 fois, un record pour un même tournoi du Grand Chelem."],
- ["Fosbury","Aux JO de Mexico 1968, Dick Fosbury gagne le saut en hauteur en passant la barre sur le dos. Sa technique est devenue la norme."],
- ["Sotomayor","Le record du monde du saut en hauteur, 2,45 m, est détenu par le Cubain Javier Sotomayor depuis 1993."],
- ["Duplantis","Le Suédois Armand Duplantis a porté le record du monde du saut à la perche au-delà de 6,20 m, en le battant centimètre par centimètre."],
- ["Ironman","Le premier Ironman a eu lieu à Hawaï en 1978 : 3,8 km de natation, 180 km de vélo, puis un marathon."],
- ["UTMB","L'Ultra-Trail du Mont-Blanc fait le tour du massif sur environ 170 km et 10 000 m de dénivelé, entre France, Italie et Suisse."],
- ["Vendée Globe","Le Vendée Globe est un tour du monde à la voile en solitaire, sans escale et sans assistance. Il a lieu tous les 4 ans."],
- ["Slalom","Le premier slalom moderne a été tracé en 1922 à Mürren, en Suisse, par le Britannique Arnold Lunn."],
- ["Chamonix 1924","Les premiers Jeux olympiques d'hiver ont eu lieu à Chamonix en 1924."],
- ["Foot féminin","La première Coupe du monde féminine de football a eu lieu en 1991 en Chine. Les États-Unis l'ont remportée."],
- ["Serena Williams","Serena Williams a remporté 23 titres du Grand Chelem en simple, un record de l'ère Open."],
- ["Djokovic","Novak Djokovic a passé plus de 400 semaines à la place de numéro 1 mondial, un record dans le tennis masculin."],
- ["Cassius Clay","Avant de devenir Muhammad Ali, Cassius Clay est champion olympique à Rome en 1960, puis champion du monde des lourds en 1964."],
- ["Michael Jordan","Au lycée, Michael Jordan n'a pas été retenu dans l'équipe première. Il remportera ensuite 6 titres NBA avec les Chicago Bulls."],
- ["100 points","Le 2 mars 1962, Wilt Chamberlain marque 100 points dans un seul match NBA. Personne n'a fait mieux depuis."],
- ["Rugby","Selon la légende, le rugby serait né en 1823 quand l'élève William Webb Ellis prit le ballon à la main pendant un match de football."],
- ["Haka","Le haka « Ka Mate » des All Blacks a été composé vers 1820 par le chef maori Te Rauparaha."],
- ["Eddy Merckx","Eddy Merckx a remporté plus de 500 courses professionnelles, dont 5 Tours de France. Son surnom : le Cannibale."],
- ["Maillot jaune","Le maillot jaune est apparu en 1919. Il est jaune comme les pages du journal L'Auto, qui organisait le Tour."],
- ["Alpe d'Huez","La montée de l'Alpe d'Huez compte 21 virages, chacun portant le nom de vainqueurs d'étape."],
- ["Iseran","Le col de l'Iseran, à 2 770 m, est le plus haut col routier franchi par le Tour de France."],
- ["50 m nage libre","Sur un 50 m nage libre, les meilleurs nageurs respirent très peu, parfois pas du tout, pour ne pas perdre de vitesse."],
- ["Queensberry","La boxe anglaise moderne suit les règles du marquis de Queensberry, publiées en 1867, qui rendent les gants obligatoires."],
- ["Judo","Le judo a été créé en 1882 par Jigoro Kano. Son nom signifie « la voie de la souplesse »."],
- ["Tokyo 2020","Le karaté, le surf, le skateboard et l'escalade ont fait leur entrée aux JO de Tokyo 2020."],
- ["Pétanque","La pétanque est née en 1907 à La Ciotat : un joueur souffrant de rhumatismes ne pouvait plus prendre d'élan. On a joué « pieds tanqués »."],
- ["15-30-40","L'origine du comptage 15, 30, 40 au tennis reste débattue. Une hypothèse le relie aux quarts d'heure d'une horloge."],
- ["Trou en un","Pour un golfeur amateur, la probabilité de réussir un trou en un sur un par 3 est estimée à environ 1 sur 12 500."],
- ["Boston","Le marathon de Boston, couru depuis 1897, est le plus ancien marathon annuel du monde."],
- ["Kathrine Switzer","En 1967, Kathrine Switzer devient la première femme à courir le marathon de Boston avec un dossard officiel, malgré un organisateur qui tente de l'arrêter."],
- ["Abebe Bikila","Aux JO de Rome 1960, l'Éthiopien Abebe Bikila remporte le marathon pieds nus."],
- ["Zátopek","Aux JO d'Helsinki 1952, Emil Zátopek gagne le 5 000 m, le 10 000 m et le marathon, qu'il courait pour la première fois de sa vie."],
- ["Carl Lewis","Carl Lewis a remporté 9 médailles d'or olympiques, dont le saut en longueur à 4 Jeux consécutifs, de 1984 à 1996."],
- ["Pérec","Marie-José Pérec a gagné le 400 m olympique en 1992 et 1996, et réussi le doublé 200 m et 400 m à Atlanta."],
- ["Teddy Riner","Teddy Riner a remporté 3 titres olympiques individuels en judo, en 2012, 2016 et 2024, et 11 titres de champion du monde."],
- ["Léon Marchand","Aux JO de Paris 2024, Léon Marchand remporte 4 médailles d'or individuelles en natation."],
- ["Simone Biles","Plusieurs éléments de gymnastique portent le nom de Simone Biles : elle a été la première à les réussir en compétition."],
- ["Hydratation","Perdre en sueur environ 2 % de son poids suffit à faire baisser nettement les performances d'endurance."],
- ["Caféine","La caféine fait partie des rares compléments dont l'effet sur la performance d'endurance est bien démontré par la science."],
- ["Fibres","Les marathoniens ont surtout des fibres musculaires lentes, résistantes à la fatigue. Les sprinteurs ont plus de fibres rapides et explosives."],
- ["Colisée","Le Colisée de Rome pouvait accueillir environ 50 000 spectateurs pour ses combats et spectacles."],
- ["Maracanazo","En finale du Mondial 1950, l'Uruguay bat le Brésil devant près de 200 000 spectateurs au Maracanã. Le pays en parle encore."],
- ["Plus grand stade","Le stade Narendra Modi, en Inde, dédié au cricket, peut accueillir environ 130 000 spectateurs."],
- ["Palet gelé","Avant un match de hockey sur glace, les palets sont congelés : ils rebondissent moins et glissent mieux."],
- ["Super Bowl","Le Super Bowl réunit chaque année plus de 100 millions de téléspectateurs aux États-Unis."],
- ["Formule 1","Un pilote de Formule 1 peut perdre 2 à 3 kg d'eau pendant un Grand Prix à cause de la chaleur et de l'effort."],
- ["Le Mans","Les 24 Heures du Mans existent depuis 1923. Les voitures de tête y parcourent plus de 5 000 km en une journée."],
- ["Nishiya","À Tokyo 2020, la Japonaise Momiji Nishiya devient championne olympique de skateboard à 13 ans."],
- ["Oscar Swahn","En 1920, le Suédois Oscar Swahn remporte une médaille olympique de tir à 72 ans."],
- ["Cerveau","La course à pied stimule la production de BDNF, une protéine qui aide le cerveau à créer de nouvelles connexions."],
- ["Foulées","Un marathonien fait environ 40 000 foulées pour couvrir les 42 km."],
- ["Faux départ","En athlétisme, un départ est considéré comme faux si l'athlète réagit moins de 0,1 seconde après le coup de pistolet."],
- ["La Manche","En 1875, Matthew Webb réussit la première traversée de la Manche à la nage, en près de 22 heures."],
- ["Pilates","Joseph Pilates a développé sa méthode pendant la Première Guerre mondiale, notamment auprès de soldats blessés."],
- ["Panier à 3,05 m","Le panier de basket est à 3,05 m du sol : la hauteur du balcon où Naismith avait accroché le premier."],
- ["Telstar","Le ballon de la Coupe du monde 1970, le Telstar, a popularisé le motif noir et blanc, pensé pour la télévision de l'époque."],
- ["Mr. Olympia","Arnold Schwarzenegger a remporté 7 fois le titre de Mr. Olympia, la plus prestigieuse compétition de culturisme."],
- ["Dormir plus","À Stanford, des basketteurs qui dormaient 10 h par nuit ont amélioré leur réussite aux lancers francs d'environ 9 %."],
- ["James Connolly","Le premier champion olympique de l'histoire moderne est l'Américain James Connolly, vainqueur du triple saut en 1896."],
- ["Tennis de table","Une balle de tennis de table pèse 2,7 g, mais les meilleurs joueurs la font tourner à plus de 100 tours par seconde."],
- ["Ski de fond","Les fondeurs ont parmi les plus fortes capacités d'endurance du sport : leur VO2 max dépasse souvent 80 ml/kg/min."],
- ["Escrime","L'escrime est l'un des rares sports présents à tous les Jeux olympiques modernes depuis 1896."],
- ["Aviron","En aviron, une course olympique se dispute sur 2 000 m. Chaque coup de rame fait travailler la plupart des grands groupes musculaires."],
- ["Badminton","Au badminton, un volant frappé par un smash peut dépasser 400 km/h, le projectile le plus rapide des sports de raquette."],
- ["Handball","La France est l'une des nations les plus titrées en handball masculin, avec plusieurs titres mondiaux et olympiques."],
- ["Planche","Le gainage active les muscles profonds du tronc, qui stabilisent la colonne pendant la course, les sauts et les charges lourdes."],
- ["Récup active","Après un effort intense, une récupération active légère aide à éliminer plus vite la fatigue qu'un repos complet."],
-];
-const CITIES=[
- {n:"Venise",c:"Italie",e:"🛶",f:"Bâtie sur 118 petites îles, Venise compte plus de 400 ponts. Ici, on se déplace en vaporetto, le bus sur l'eau."},
- {n:"Amsterdam",c:"Pays-Bas",e:"🚲",f:"La ceinture de canaux d'Amsterdam, creusée au XVIIe siècle, est inscrite au patrimoine de l'Unesco depuis 2010."},
- {n:"Rome",c:"Italie",e:"⛲",f:"Chaque jour, environ 3 000 € de pièces sont jetées dans la fontaine de Trevi. Elles sont reversées à une association caritative."},
- {n:"Paris",c:"France",e:"🗼",f:"Les fontaines Wallace, offertes à Paris en 1872 par Richard Wallace, donnent toujours de l'eau potable gratuite."},
- {n:"Istanbul",c:"Turquie",e:"🕌",f:"La citerne Basilique, construite au VIe siècle, stockait l'eau de la ville sous 336 colonnes de marbre."},
- {n:"Tokyo",c:"Japon",e:"🗾",f:"Tokyo reçoit environ 1 500 mm de pluie par an, plus du double de Londres."},
- {n:"Londres",c:"Royaume-Uni",e:"🎡",f:"Déclarée « biologiquement morte » en 1957, la Tamise abrite aujourd'hui des phoques et des hippocampes."},
- {n:"New York",c:"États-Unis",e:"🗽",f:"L'eau du robinet de New York vient des montagnes Catskill, à plus de 150 km, acheminée par des aqueducs."},
- {n:"Rio de Janeiro",c:"Brésil",e:"⛰️",f:"« Rivière de janvier » : les navigateurs portugais arrivés en janvier 1502 ont pris la baie pour l'embouchure d'un fleuve."},
- {n:"Le Caire",c:"Égypte",e:"🐪",f:"Le Nil, qui traverse Le Caire, est l'un des plus longs fleuves du monde : environ 6 650 km."},
- {n:"Bangkok",c:"Thaïlande",e:"🛕",f:"Sillonnée de canaux, les khlongs, Bangkok était surnommée la « Venise de l'Orient »."},
- {n:"Sydney",c:"Australie",e:"🌉",f:"Ouvert en 1932, le Harbour Bridge de Sydney est surnommé « le cintre » à cause de sa forme."},
- {n:"Reykjavik",c:"Islande",e:"♨️",f:"Reykjavik signifie « baie des fumées », à cause des vapeurs géothermiques. La quasi-totalité des maisons est chauffée par cette énergie."},
- {n:"Lisbonne",c:"Portugal",e:"🚋",f:"L'aqueduc des Eaux Libres de Lisbonne a résisté au grand tremblement de terre de 1755."},
- {n:"Marrakech",c:"Maroc",e:"🌴",f:"Pendant des siècles, les jardins de Marrakech ont été irrigués par les khettaras, des canaux souterrains venus de l'Atlas."},
- {n:"Kyoto",c:"Japon",e:"⛩️",f:"Le temple Kiyomizu-dera signifie « temple de l'eau pure ». On y boit l'eau de la cascade d'Otowa."},
- {n:"Mexico",c:"Mexique",e:"🌵",f:"Mexico est construite sur l'ancien lac Texcoco, où se dressait Tenochtitlan. Le sol s'y enfonce encore chaque année."},
- {n:"Budapest",c:"Hongrie",e:"🛁",f:"Budapest compte plus de 100 sources thermales. Les bains Széchenyi sont parmi les plus grands d'Europe."},
- {n:"Saint-Pétersbourg",c:"Russie",e:"🏛️",f:"Avec ses canaux et plus de 300 ponts, Saint-Pétersbourg est surnommée la « Venise du Nord »."},
- {n:"Le Cap",c:"Afrique du Sud",e:"🏔️",f:"En 2018, Le Cap a frôlé le « jour zéro », sans eau au robinet. Les habitants ont divisé leur consommation par deux pour l'éviter."},
- {n:"Hong Kong",c:"Chine",e:"⛴️",f:"Le Star Ferry traverse la baie de Victoria depuis 1888. La traversée dure moins de 10 minutes."},
- {n:"Lyon",c:"France",e:"🦁",f:"Lyon est née à la confluence du Rhône et de la Saône, deux cours d'eau aux couleurs souvent différentes."},
- {n:"Québec",w:"Québec (ville)",c:"Canada",e:"🏰",f:"Perché sur le Saint-Laurent, le Vieux-Québec est la seule ville fortifiée au nord du Mexique."},
- {n:"Séville",c:"Espagne",e:"💃",f:"Au XVIe siècle, le commerce avec les Amériques passait par le port fluvial de Séville, sur le Guadalquivir."},
- {n:"Barcelone",c:"Espagne",e:"⛪",f:"La Sagrada Família, commencée en 1882 et confiée à Gaudí dès 1883, est toujours en construction."},
- {n:"Madrid",c:"Espagne",e:"🖼️",f:"Le musée du Prado, ouvert en 1819, conserve Les Ménines de Velázquez."},
- {n:"Berlin",c:"Allemagne",e:"🐻",f:"La porte de Brandebourg, achevée en 1791, s'est retrouvée isolée près du mur jusqu'en 1989."},
- {n:"Vienne",w:"Vienne (Autriche)",c:"Autriche",e:"🎻",f:"Depuis 1873, l'eau du robinet de Vienne arrive des Alpes par un aqueduc, uniquement grâce à la pente."},
- {n:"Prague",c:"Tchéquie",e:"🕰️",f:"L'horloge astronomique de Prague, installée en 1410, est l'une des plus anciennes encore en fonctionnement."},
- {n:"Copenhague",c:"Danemark",e:"🧜‍♀️",f:"La Petite Sirène, inspirée du conte d'Andersen, veille sur le port depuis 1913. Elle ne mesure que 1,25 m."},
- {n:"Stockholm",c:"Suède",e:"⛵",f:"Stockholm est bâtie sur 14 îles reliées par 57 ponts. On peut se baigner en plein centre-ville."},
- {n:"Oslo",c:"Norvège",e:"🎭",f:"On peut marcher sur le toit en pente de l'Opéra d'Oslo, qui plonge vers les eaux du fjord."},
- {n:"Helsinki",c:"Finlande",e:"🧖",f:"La Finlande compterait environ 3 millions de saunas pour 5,5 millions d'habitants."},
- {n:"Édimbourg",c:"Écosse",e:"🏰",f:"Le château d'Édimbourg est perché sur un ancien volcan éteint, le Castle Rock."},
- {n:"Dublin",c:"Irlande",e:"🍀",f:"Le Ha'penny Bridge, ouvert sur la Liffey en 1816, était payant : il fallait un demi-penny pour le traverser."},
- {n:"Bruxelles",c:"Belgique",e:"🧇",f:"Le Manneken-Pis possède plus de 1 000 costumes, changés plusieurs fois par mois."},
- {n:"Genève",c:"Suisse",e:"⛲",f:"Le Jet d'eau de Genève projette environ 500 litres d'eau par seconde jusqu'à 140 m de haut."},
- {n:"Zurich",c:"Suisse",e:"🚰",f:"Zurich compte plus de 1 200 fontaines, et l'eau de presque toutes est potable."},
- {n:"Florence",c:"Italie",e:"🌉",f:"Le Ponte Vecchio est le seul pont de Florence épargné par les troupes allemandes en 1944."},
- {n:"Naples",c:"Italie",e:"🌋",f:"Naples vit au pied du Vésuve, le volcan qui a enseveli Pompéi en l'an 79."},
- {n:"Athènes",c:"Grèce",e:"🏛️",f:"Le Parthénon, construit à partir de 447 av. J.-C., domine Athènes depuis près de 2 500 ans."},
- {n:"Dubrovnik",c:"Croatie",e:"🧱",f:"Les remparts de Dubrovnik forment une boucle d'environ 2 km autour de la vieille ville, au-dessus de l'Adriatique."},
- {n:"Porto",c:"Portugal",e:"🍷",f:"Le vin de Porto descendait le Douro sur des barques, les rabelos, jusqu'aux caves de Vila Nova de Gaia."},
- {n:"Marseille",c:"France",e:"⚓",f:"Fondée vers 600 av. J.-C. par des marins grecs de Phocée, Marseille est la plus ancienne ville de France."},
- {n:"Nice",c:"France",e:"🏖️",f:"La promenade des Anglais doit son nom à la communauté anglaise qui finança un premier chemin en bord de mer au XIXe siècle."},
- {n:"Bordeaux",c:"France",e:"🪞",f:"Le Miroir d'eau de Bordeaux, environ 3 450 m², reflète la place de la Bourse et crée aussi un brouillard artificiel."},
- {n:"Strasbourg",c:"France",e:"🇪🇺",f:"Strasbourg est le siège officiel du Parlement européen, qui y tient ses sessions plénières."},
- {n:"Annecy",c:"France",e:"🏞️",f:"Le lac d'Annecy est souvent cité parmi les plus purs d'Europe, grâce à un assainissement engagé dès les années 1960."},
- {n:"Moscou",c:"Russie",e:"🚇",f:"Certaines stations du métro de Moscou, ouvert en 1935, ressemblent à des palais, avec lustres et mosaïques."},
- {n:"Dubaï",c:"Émirats arabes unis",e:"🏙️",f:"Avec 828 m, le Burj Khalifa est la plus haute tour du monde depuis 2010. Dubaï boit surtout de l'eau de mer dessalée."},
- {n:"Bombay",c:"Inde",e:"🚢",f:"La Porte de l'Inde, achevée en 1924, fait face à la mer d'Arabie."},
- {n:"Agra",c:"Inde",e:"🕌",f:"Le Taj Mahal, construit au XVIIe siècle par l'empereur Shah Jahan pour son épouse, change de teinte selon l'heure."},
- {n:"Jaipur",c:"Inde",e:"🩷",f:"Jaipur est la « ville rose » : elle a été peinte de cette couleur pour accueillir le prince de Galles en 1876."},
- {n:"Varanasi",c:"Inde",e:"🪔",f:"Sur les ghats de Varanasi, des marches descendent jusqu'au Gange, où les pèlerins viennent se baigner à l'aube."},
- {n:"Katmandou",c:"Népal",e:"🏔️",f:"Katmandou est la porte d'entrée vers l'Everest, situé à environ 160 km à vol d'oiseau."},
- {n:"Pékin",c:"Chine",e:"🏯",f:"La Cité interdite compte environ 980 bâtiments. Elle a été la résidence des empereurs chinois pendant près de 500 ans."},
- {n:"Shanghai",c:"Chine",e:"🌃",f:"Avec 632 m, la Shanghai Tower est la plus haute tour de Chine."},
- {n:"Séoul",c:"Corée du Sud",e:"🏞️",f:"En 2005, Séoul a remplacé une voie rapide par la rivière Cheonggyecheon, restaurée sur près de 11 km."},
- {n:"Singapour",w:"Marina Bay Sands",c:"Singapour",e:"🦁",f:"Singapour recycle ses eaux usées en eau ultra-pure, la NEWater, qui couvre une grande partie de ses besoins."},
- {n:"Hanoï",c:"Viêt Nam",e:"🐢",f:"Selon la légende, une tortue géante du lac Hoan Kiem, en plein Hanoï, aurait repris une épée magique au XVe siècle."},
- {n:"Kuala Lumpur",c:"Malaisie",e:"🏢",f:"Les tours Petronas, 452 m, ont été les plus hautes du monde de 1998 à 2004."},
- {n:"Osaka",c:"Japon",e:"🍜",f:"Osaka est surnommée la « cuisine du Japon ». Son art de vivre : le kuidaore, manger jusqu'à s'en ruiner."},
- {n:"Melbourne",c:"Australie",e:"🚊",f:"Melbourne possède le plus grand réseau de tramways du monde, environ 250 km de lignes."},
- {n:"Auckland",c:"Nouvelle-Zélande",e:"⛵",f:"Auckland est bâtie sur un champ volcanique qui compte une cinquantaine de volcans."},
- {n:"Wellington",c:"Nouvelle-Zélande",e:"🌬️",f:"Wellington est la capitale la plus australe d'un État souverain, et l'une des plus venteuses."},
- {n:"Honolulu",c:"États-Unis",e:"🏄",f:"Le surf moderne doit beaucoup à Duke Kahanamoku, nageur olympique né à Honolulu, qui le fit connaître dans le monde."},
- {n:"San Francisco",c:"États-Unis",e:"🌁",f:"Le Golden Gate Bridge, ouvert en 1937, est peint en « orange international », choisi pour rester visible dans le brouillard."},
- {n:"Los Angeles",c:"États-Unis",e:"🎬",f:"Le panneau Hollywood, installé en 1923, affichait à l'origine « Hollywoodland » : c'était une publicité immobilière."},
- {n:"Chicago",c:"États-Unis",e:"🍀",f:"En 1900, Chicago a inversé le cours de sa rivière pour protéger l'eau du lac Michigan. À la Saint-Patrick, on la teint en vert."},
- {n:"La Nouvelle-Orléans",c:"États-Unis",e:"🎷",f:"Une partie de La Nouvelle-Orléans se trouve sous le niveau de la mer, protégée par des digues."},
- {n:"Las Vegas",c:"États-Unis",e:"🎰",f:"En plein désert, Las Vegas tire l'essentiel de son eau du lac Mead, créé par le barrage Hoover."},
- {n:"Washington",w:"Washington (district de Columbia)",c:"États-Unis",e:"🏛️",f:"Une loi de 1910 limite la hauteur des immeubles de Washington : la capitale n'a pas de gratte-ciel."},
- {n:"Boston",c:"États-Unis",e:"🚇",f:"Boston a ouvert le premier métro des États-Unis en 1897."},
- {n:"Montréal",c:"Canada",e:"❄️",f:"Le réseau souterrain de Montréal relie environ 32 km de couloirs, bien pratiques pendant les hivers rigoureux."},
- {n:"Vancouver",c:"Canada",e:"🌲",f:"Le parc Stanley, à Vancouver, est plus grand que Central Park à New York."},
- {n:"Toronto",c:"Canada",e:"🗼",f:"Haute de 553 m, la Tour CN a été la plus haute structure autoportante du monde de 1975 à 2007."},
- {n:"La Havane",c:"Cuba",e:"🚗",f:"Le Malecón, la promenade en bord de mer de La Havane, s'étend sur environ 8 km."},
- {n:"Carthagène",w:"Carthagène des Indes",c:"Colombie",e:"🏴‍☠️",f:"Les remparts de Carthagène des Indes, construits pour repousser les pirates, entourent encore la vieille ville."},
- {n:"Buenos Aires",c:"Argentine",e:"💃",f:"L'avenue 9 de Julio, à Buenos Aires, est l'une des plus larges du monde, avec jusqu'à 7 voies dans chaque sens."},
- {n:"Lima",c:"Pérou",e:"🌫️",f:"Fondée en 1535 par Francisco Pizarro, Lima est l'une des capitales les plus sèches du monde : il n'y pleut presque jamais."},
- {n:"Cuzco",c:"Pérou",e:"🦙",f:"Cuzco était la capitale de l'Empire inca. Certains murs incas ont résisté à des séismes qui ont abattu des églises coloniales."},
- {n:"Santiago",w:"Santiago (Chili)",c:"Chili",e:"🏔️",f:"Par temps clair, les sommets enneigés de la cordillère des Andes dominent Santiago."},
- {n:"Valparaíso",c:"Chili",e:"🚡",f:"Valparaíso grimpe sur des collines desservies par de vieux funiculaires, les ascensores, dont certains datent du XIXe siècle."},
- {n:"Salvador",w:"Salvador (Bahia)",c:"Brésil",e:"🥁",f:"Salvador de Bahia a été la première capitale du Brésil, de 1549 à 1763."},
- {n:"Ushuaïa",c:"Argentine",e:"🐧",f:"Ushuaïa se présente comme la ville la plus australe du monde, au bord du canal Beagle."},
- {n:"Nairobi",c:"Kenya",e:"🦒",f:"Le parc national de Nairobi est aux portes de la capitale : girafes et gratte-ciel dans le même paysage."},
- {n:"Stone Town",c:"Tanzanie",e:"🚪",f:"Stone Town, sur l'île de Zanzibar, est célèbre pour ses lourdes portes de bois sculptées."},
- {n:"Dakar",c:"Sénégal",e:"🌅",f:"La presqu'île du Cap-Vert, où se trouve Dakar, est le point le plus à l'ouest de l'Afrique continentale."},
- {n:"Fès",c:"Maroc",e:"🏺",f:"La médina de Fès el-Bali est souvent citée comme la plus grande zone urbaine sans voitures du monde."},
- {n:"Tunis",c:"Tunisie",e:"🕌",f:"La médina de Tunis, riche de centaines de monuments, est inscrite au patrimoine de l'Unesco depuis 1979."},
- {n:"Alexandrie",c:"Égypte",e:"🗼",f:"Le phare d'Alexandrie, l'une des Sept Merveilles du monde antique, a guidé les marins pendant des siècles."},
- {n:"Grenade",w:"Grenade (Espagne)",c:"Espagne",e:"🌿",f:"À l'Alhambra de Grenade, un canal médiéval, l'Acequia Real, alimente depuis des siècles les fontaines et les jardins."},
- {n:"Cordoue",c:"Espagne",e:"🕌",f:"La mosquée-cathédrale de Cordoue compte plus de 850 colonnes surmontées d'arcs rouges et blancs."},
- {n:"Salzbourg",c:"Autriche",e:"🎼",f:"Mozart est né à Salzbourg en 1756. Sa maison natale est aujourd'hui un musée."},
- {n:"Bruges",c:"Belgique",e:"🦢",f:"Avec ses canaux et ses ponts de pierre, Bruges est elle aussi surnommée la « Venise du Nord »."},
- {n:"Cracovie",c:"Pologne",e:"🧂",f:"Près de Cracovie, la mine de sel de Wieliczka abrite une chapelle entièrement sculptée dans le sel."},
- {n:"Tallinn",c:"Estonie",e:"🏰",f:"La vieille ville de Tallinn est l'une des cités médiévales les mieux conservées d'Europe du Nord."},
- {n:"Lucerne",c:"Suisse",e:"🌉",f:"Le pont de la Chapelle de Lucerne, construit au XIVe siècle, est l'un des plus anciens ponts couverts en bois d'Europe."},
- {n:"Bergen",w:"Bergen (Norvège)",c:"Norvège",e:"☔",f:"Bergen est l'une des villes les plus pluvieuses d'Europe : il y pleut plus de 200 jours par an."},
- {n:"Valence",w:"Valence (Espagne)",c:"Espagne",e:"🍊",f:"Après la crue de 1957, Valence a détourné le fleuve Turia. Son ancien lit est devenu un jardin d'environ 9 km."},
-];
-const HISTORY=[
- ["1843 · Ada Lovelace","En annotant les plans de la machine analytique de Charles Babbage, Ada Lovelace écrit ce qui est considéré comme le premier algorithme destiné à une machine. Elle imagine même que ces machines pourraient un jour composer de la musique. Plus d'un siècle avant le premier ordinateur, elle avait compris l'essentiel : une machine peut manipuler bien plus que des nombres."],
- ["Vers 1455 · Gutenberg","À Mayence, Johannes Gutenberg imprime sa célèbre Bible grâce aux caractères mobiles en métal. Un livre qui demandait des mois de copie à la main peut désormais être produit en série. En quelques décennies, des millions d'ouvrages circulent en Europe : l'imprimerie accélère la diffusion des idées et des sciences."],
- ["20 juillet 1969 · Apollo 11","Neil Armstrong et Buzz Aldrin se posent sur la Lune pendant que Michael Collins reste en orbite. L'ordinateur de bord disposait d'environ 4 Ko de mémoire vive, bien moins qu'une calculatrice moderne. Armstrong pose le pied sur le sol lunaire quelques heures plus tard, devant environ 600 millions de téléspectateurs."],
- ["9 novembre 1989 · Le mur de Berlin","Lors d'une conférence de presse, le porte-parole est-allemand Günter Schabowski annonce par erreur que les nouvelles règles de passage s'appliquent « immédiatement ». Le soir même, des milliers de Berlinois se pressent aux postes-frontières. Débordés, les gardes ouvrent les barrières : le mur tombe, sans qu'aucun ordre officiel ne l'ait décidé."],
- ["1903 et 1911 · Marie Curie","Marie Curie reçoit le prix Nobel de physique en 1903, puis celui de chimie en 1911. Elle est la première femme lauréate du Nobel, et reste la seule personne récompensée dans deux sciences différentes. Ses carnets de laboratoire sont encore si radioactifs qu'on les consulte avec des précautions."],
- ["Vers 2560 av. J.-C. · Khéops","La grande pyramide de Khéops, haute d'environ 146 m à l'origine, est restée la plus haute construction humaine pendant près de 3 800 ans. Elle compte environ 2,3 millions de blocs de pierre. C'est la seule des Sept Merveilles du monde antique encore debout."],
- ["1887-1889 · La tour Eiffel","Construite en un peu plus de 2 ans pour l'Exposition universelle, la tour Eiffel devait être démontée après 20 ans. Elle a été sauvée par la science : Gustave Eiffel y a installé des expériences, puis une antenne de radiotélégraphie, devenue indispensable à l'armée."],
- ["1519-1522 · Le premier tour du monde","L'expédition de Magellan part d'Espagne avec 5 navires et environ 240 hommes. Magellan meurt aux Philippines. Trois ans plus tard, un seul navire, la Victoria, rentre avec 18 survivants menés par Juan Sebastián Elcano. Ils prouvent qu'on peut faire le tour de la Terre par la mer."],
- ["1928 · La pénicilline","De retour de vacances, Alexander Fleming remarque qu'une moisissure a tué les bactéries d'une de ses boîtes de culture, oubliée sur sa paillasse. Ce hasard donne la pénicilline, le premier antibiotique. Produite en masse pendant la Seconde Guerre mondiale, elle sauvera des millions de vies."],
- ["1822 · Champollion","Découverte en Égypte en 1799, la pierre de Rosette porte un même texte en trois écritures. En la comparant, Jean-François Champollion comprend que les hiéroglyphes notent à la fois des sons et des idées. Le 14 septembre 1822, il court annoncer à son frère : « Je tiens l'affaire ! »"],
- ["21 novembre 1783 · La montgolfière","À Paris, Pilâtre de Rozier et le marquis d'Arlandes réalisent le premier vol humain en ballon à air chaud, conçu par les frères Montgolfier. Ils survolent Paris pendant environ 25 minutes. Quelques semaines plus tôt, les premiers passagers avaient été un mouton, un canard et un coq."],
- ["17 décembre 1903 · Les frères Wright","À Kitty Hawk, Orville Wright réalise le premier vol motorisé et contrôlé : 12 secondes et 37 mètres. Le même jour, son frère Wilbur tient 59 secondes et parcourt 260 mètres. Soixante-six ans plus tard, l'homme marchera sur la Lune."],
- ["1940 · Lascaux","En septembre 1940, quatre adolescents suivent leur chien, Robot, et découvrent en Dordogne une grotte ornée de centaines de peintures vieilles d'environ 17 000 ans. Fermée au public en 1963 pour la protéger, elle se visite aujourd'hui grâce à des répliques."],
- ["1914-1916 · Shackleton","Le navire Endurance d'Ernest Shackleton est pris dans les glaces de l'Antarctique, puis broyé. Après des mois de dérive, Shackleton traverse plus de 1 300 km d'océan en canot pour chercher du secours. Les 28 membres de l'équipage survivent. L'épave a été retrouvée en 2022."],
- ["218 av. J.-C. · Hannibal","Le général carthaginois Hannibal franchit les Alpes avec des dizaines de milliers d'hommes et environ 37 éléphants de guerre pour attaquer Rome par surprise. La traversée, en automne, coûte cher en vies, mais elle reste l'une des manœuvres les plus audacieuses de l'Antiquité."],
- ["1610 · Galilée","Avec une lunette qu'il a lui-même perfectionnée, Galilée découvre quatre lunes autour de Jupiter. Preuve que tout ne tourne pas autour de la Terre, cette observation soutient le modèle de Copernic et lui vaudra de sérieux ennuis avec l'Inquisition."],
- ["26 août 1789 · Les droits de l'homme","L'Assemblée nationale adopte la Déclaration des droits de l'homme et du citoyen. Son premier article proclame que les hommes naissent et demeurent libres et égaux en droits. Ce texte inspire encore aujourd'hui les constitutions de nombreux pays."],
- ["1869 · Le canal de Suez","Après 10 ans de travaux menés par Ferdinand de Lesseps, le canal de Suez relie la Méditerranée à la mer Rouge. Un bateau allant d'Europe en Inde n'a plus à contourner l'Afrique : il économise plusieurs milliers de kilomètres de trajet."],
- ["Mai 1927 · Lindbergh","Charles Lindbergh relie New York à Paris en solitaire et sans escale à bord du Spirit of St. Louis. Le vol dure environ 33 heures et demie. À son arrivée au Bourget, une foule d'environ 100 000 personnes l'attend."],
- ["1889 · Nellie Bly","Inspirée par Jules Verne, la journaliste américaine Nellie Bly fait le tour du monde en 72 jours, battant les 80 jours de Phileas Fogg. Elle voyage seule, avec un petit sac, et rencontre même Jules Verne en chemin, à Amiens."],
- ["1885 · Louis Pasteur","Louis Pasteur administre son vaccin contre la rage au jeune Joseph Meister, mordu par un chien enragé. L'enfant survit. Le succès est tel qu'une souscription internationale finance la création de l'Institut Pasteur, inauguré en 1888."],
- ["6 juin 1944 · Le Débarquement","Plus de 150 000 soldats alliés débarquent sur les plages de Normandie, soutenus par environ 7 000 navires. Préparé dans le plus grand secret, le Jour J reste la plus grande opération amphibie de l'histoire et ouvre la libération de l'Europe de l'Ouest."],
- ["1969 · Le premier message sur Internet","Le 29 octobre 1969, un ordinateur de l'université de Californie tente d'envoyer le mot « LOGIN » à un autre, à Stanford, via le réseau ARPANET. Le système plante après deux lettres : le premier message de l'histoire d'Internet est donc « LO »."],
- ["1953 · L'ADN","Grâce notamment aux images aux rayons X de Rosalind Franklin, James Watson et Francis Crick proposent la structure en double hélice de l'ADN. Cette découverte explique comment l'information génétique se copie, et ouvre la voie à toute la génétique moderne."],
- ["1492 · Christophe Colomb","Parti chercher une route vers l'Asie par l'ouest, Christophe Colomb atteint les Bahamas le 12 octobre 1492. Il pensait avoir rejoint les Indes, d'où le nom d'« Indiens » donné aux peuples rencontrés. Le continent portera finalement le nom d'Amerigo Vespucci."],
- ["IIIe siècle av. J.-C. · Archimède","Selon la légende, Archimède trouve dans son bain comment vérifier si une couronne est en or pur : un objet plongé dans l'eau déplace un volume égal au sien. Il serait sorti dans la rue en criant « Eurêka ! », « J'ai trouvé ! ». Son principe sert encore à expliquer pourquoi les bateaux flottent."],
- ["1163-2024 · Notre-Dame de Paris","La construction de Notre-Dame commence en 1163 et dure près de deux siècles. Le 15 avril 2019, un incendie détruit sa flèche et une grande partie de sa toiture. Après cinq ans d'un chantier hors norme mené par des centaines d'artisans, la cathédrale rouvre ses portes en décembre 2024."],
- ["1911 · Machu Picchu","Construite par les Incas vers 1450, la cité de Machu Picchu, perchée à environ 2 400 m dans les Andes, échappe aux conquistadors espagnols. En 1911, l'explorateur Hiram Bingham la fait connaître au monde, guidé par des paysans de la vallée qui en connaissaient l'existence."],
- ["15 avril 1912 · Le Titanic","Présenté comme quasi insubmersible, le Titanic heurte un iceberg lors de son voyage inaugural et sombre en moins de trois heures. Environ 1 500 personnes périssent, faute de canots de sauvetage en nombre suffisant. Le drame impose de nouvelles règles de sécurité en mer. L'épave est retrouvée en 1985."],
- ["12 avril 1961 · Gagarine","À bord de Vostok 1, le Soviétique Youri Gagarine devient le premier humain dans l'espace. Son vol autour de la Terre dure 108 minutes. Avant le départ, il lance « Poyekhali ! », « C'est parti ! ». Il atterrit en parachute, après s'être éjecté de sa capsule, comme prévu."],
- ["29 mai 1453 · Constantinople","Après un siège de près de deux mois, le sultan ottoman Mehmed II prend Constantinople. Ses canons géants percent les murailles réputées imprenables. La chute de la ville marque la fin de l'Empire byzantin, héritier de Rome. Constantinople devient la capitale ottomane, la future Istanbul."],
- ["1429 · Jeanne d'Arc","À 17 ans, Jeanne d'Arc convainc le futur Charles VII de lui confier une armée. Elle fait lever le siège d'Orléans en quelques jours, puis conduit le roi à Reims pour son sacre. Capturée, jugée et brûlée à Rouen en 1431, elle sera réhabilitée vingt-cinq ans plus tard."],
- ["25 décembre 800 · Charlemagne","Le jour de Noël, à Rome, le pape Léon III couronne Charlemagne empereur. Pour la première fois depuis la chute de Rome, un souverain d'Occident porte ce titre. Charlemagne règne sur une grande partie de l'Europe et encourage les écoles et la copie des textes anciens."],
- ["La Grande Muraille","Contrairement à une idée répandue, la Grande Muraille de Chine n'est pas visible à l'œil nu depuis la Lune. Elle est pourtant immense : en comptant tous ses tronçons construits au fil des dynasties, sa longueur totale dépasse 20 000 km, selon un relevé chinois publié en 2012."],
- ["1974 · L'armée de terre cuite","En creusant un puits près de Xi'an, des paysans chinois tombent sur des fragments de statues. Ils viennent de découvrir l'armée de terre cuite du premier empereur de Chine : environ 8 000 soldats grandeur nature, tous différents, enterrés il y a plus de 2 200 ans pour garder son tombeau."],
- ["79 · Pompéi","Le Vésuve entre en éruption et ensevelit Pompéi sous plusieurs mètres de cendres. Le jeune Pline, témoin de la catastrophe, en laisse un récit précieux. Redécouverte au XVIIIe siècle, la ville figée dans le temps livre des maisons, des fresques et même du pain carbonisé."],
- ["1215 · La Magna Carta","En Angleterre, les barons révoltés imposent au roi Jean sans Terre la Magna Carta. Ce texte affirme que le roi lui-même doit respecter la loi et qu'aucun homme libre ne peut être emprisonné sans jugement. Il inspirera, des siècles plus tard, de nombreuses constitutions."],
- ["14 juillet 1789 · La Bastille","Les Parisiens prennent d'assaut la Bastille, forteresse symbole de l'arbitraire royal. Ironie de l'histoire, elle ne compte ce jour-là que sept prisonniers. Mais sa chute marque le début de la Révolution française. La forteresse est démolie dans les mois suivants, et ses pierres vendues en souvenirs."],
- ["1812 · La retraite de Russie","Napoléon entre dans Moscou avec la Grande Armée, mais trouve une ville désertée puis incendiée. Faute de reddition russe, il doit battre en retraite en plein hiver. Le froid, la faim et le passage de la Bérézina déciment ses troupes : moins d'un soldat sur dix en revient."],
- ["18 juin 1815 · Waterloo","Près de Bruxelles, Napoléon affronte les armées de Wellington et du Prussien Blücher. L'arrivée des Prussiens en fin de journée scelle sa défaite. Quatre jours plus tard, il abdique pour la seconde fois. Exilé sur l'île de Sainte-Hélène, il y meurt en 1821."],
- ["1848 · L'abolition de l'esclavage","Le 27 avril 1848, sous l'impulsion de Victor Schœlcher, la France abolit définitivement l'esclavage dans ses colonies. Environ 250 000 personnes sont libérées. Une première abolition, votée en 1794, avait été annulée par Napoléon en 1802."],
- ["1859 · Darwin","Plus de vingt ans après son voyage autour du monde à bord du Beagle, Charles Darwin publie De l'origine des espèces. Il y explique comment les espèces évoluent par sélection naturelle. Les observations faites aux îles Galápagos, notamment sur les pinsons, ont nourri sa réflexion."],
- ["1869 · Mendeleïev","Le chimiste russe Dmitri Mendeleïev classe les éléments chimiques connus dans un tableau selon leurs propriétés. Génie de son idée : il laisse des cases vides et prédit les caractéristiques d'éléments encore inconnus. Le gallium et le germanium, découverts peu après, lui donnent raison."],
- ["1876 · Le téléphone","Alexander Graham Bell dépose le brevet du téléphone. Selon son récit, la première phrase transmise est un appel à son assistant dans la pièce voisine : « Monsieur Watson, venez ici, j'ai besoin de vous. » En quelques décennies, le téléphone équipe des millions de foyers."],
- ["28 décembre 1895 · Le cinéma","Au Salon indien du Grand Café, à Paris, les frères Lumière organisent la première projection publique payante de leur cinématographe. Une trentaine de spectateurs découvrent une dizaine de courts films, dont la sortie des ouvriers de leur usine. Le cinéma est né."],
- ["1905 · Einstein","Employé au bureau des brevets de Berne, Albert Einstein, 26 ans, publie en une seule année plusieurs articles qui bouleversent la physique, dont la relativité restreinte et la célèbre équation E = mc². On appelle 1905 son « année miraculeuse »."],
- ["11 novembre 1918 · L'Armistice","À 5 h du matin, dans un wagon installé en forêt de Compiègne, l'armistice est signé. Il entre en vigueur à 11 h. Partout, les cloches sonnent. La Première Guerre mondiale a fait environ 18 millions de morts, militaires et civils."],
- ["24 octobre 1929 · Le Jeudi noir","À Wall Street, la Bourse s'effondre : c'est le début du krach de 1929. La panique se propage, les banques font faillite et le chômage explose. La Grande Dépression qui suit touche le monde entier pendant une décennie."],
- ["1944 · Le vote des femmes","Le 21 avril 1944, une ordonnance accorde aux Françaises le droit de vote et d'éligibilité. Elles votent pour la première fois aux municipales du 29 avril 1945. La France est l'un des derniers grands pays d'Europe occidentale à franchir le pas."],
- ["28 août 1963 · « I have a dream »","Devant environ 250 000 personnes réunies à Washington, Martin Luther King prononce son discours le plus célèbre. Une partie, dont la répétition de « I have a dream », aurait été improvisée. L'année suivante, le Civil Rights Act interdit la ségrégation aux États-Unis."],
- ["1er décembre 1955 · Rosa Parks","À Montgomery, en Alabama, Rosa Parks refuse de céder sa place à un passager blanc dans un bus. Son arrestation déclenche un boycott des bus de la ville qui dure plus d'un an. La Cour suprême finit par déclarer la ségrégation dans les bus contraire à la Constitution."],
- ["11 février 1990 · Nelson Mandela","Après 27 années d'emprisonnement, Nelson Mandela sort de prison sous les yeux du monde entier. Il négocie la fin de l'apartheid, reçoit le prix Nobel de la paix en 1993, puis devient en 1994 le premier président noir d'Afrique du Sud, élu au suffrage universel."],
- ["1989-1991 · Le Web","Au CERN, près de Genève, l'informaticien Tim Berners-Lee propose un système pour partager des documents reliés par des liens. Il crée le premier navigateur et le premier site web, mis en ligne en 1991. En 1993, le CERN rend la technologie libre de droits, ce qui permet son essor mondial."],
- ["1976-2003 · Concorde","Fruit d'une coopération franco-britannique, le Concorde relie Paris ou Londres à New York en environ 3 h 30, à deux fois la vitesse du son. À l'arrivée, avec le décalage horaire, il atterrit avant son heure de départ. Il cesse de voler en 2003."],
- ["1994 · Le tunnel sous la Manche","Après des siècles de projets, le tunnel sous la Manche relie la France et l'Angleterre. Long d'environ 50 km, dont près de 38 sous la mer, il est le plus long tunnel sous-marin du monde. Les équipes française et britannique se sont rejointes en 1990, avec un écart de quelques centimètres."],
- ["1er janvier 2002 · L'euro","Les pièces et billets en euros entrent en circulation dans douze pays européens. En quelques semaines, des milliards de pièces et de billets remplacent le franc, le mark ou la lire. Les billets représentent des styles d'architecture imaginaires, pour ne favoriser aucun pays."],
- ["4 octobre 1957 · Spoutnik","L'Union soviétique met en orbite Spoutnik 1, le premier satellite artificiel. Une sphère de 58 cm qui émet un simple « bip » capté par les radioamateurs du monde entier. Le choc est immense aux États-Unis : la course à l'espace est lancée."],
- ["1977 · Les sondes Voyager","Lancées en 1977, les sondes Voyager survolent Jupiter, Saturne, Uranus et Neptune. En 2012, Voyager 1 devient le premier objet humain à atteindre l'espace interstellaire. Elle transporte un disque doré avec des sons et des images de la Terre, au cas où quelqu'un le trouverait."],
- ["1990 · Hubble","Le télescope spatial Hubble est lancé en 1990, mais ses premières images sont floues : son miroir principal a un défaut de forme. En 1993, des astronautes lui posent des « lunettes » correctrices en orbite. Hubble devient alors l'un des instruments scientifiques les plus productifs de l'histoire."],
- ["19 avril 2021 · Ingenuity","Sur Mars, le petit hélicoptère Ingenuity, arrivé avec le rover Perseverance, s'élève à 3 m du sol pendant une quarantaine de secondes. C'est le premier vol motorisé et contrôlé sur une autre planète. Il emporte un petit morceau de tissu du Flyer des frères Wright."],
- ["1796-1980 · La variole","Le médecin anglais Edward Jenner remarque que les fermières ayant attrapé la vaccine, une maladie de la vache, sont protégées de la variole. Il met au point la première vaccination, mot qui vient d'ailleurs de vacca, la vache. En 1980, la variole est officiellement éradiquée."],
- ["1886 · La statue de la Liberté","Offerte par la France aux États-Unis, la statue de la Liberté est sculptée par Auguste Bartholdi. Sa structure interne est conçue par Gustave Eiffel. Elle voyage en pièces détachées jusqu'à New York. Sa couleur verte vient de l'oxydation du cuivre."],
- ["1682 · Versailles","Louis XIV installe la cour et le gouvernement à Versailles. La galerie des Glaces, achevée en 1684, compte 357 miroirs, un luxe inouï à l'époque. Des milliers de courtisans vivent au rythme de l'étiquette royale, du lever au coucher du roi."],
- ["1911 · Le vol de la Joconde","Le 21 août 1911, la Joconde disparaît du Louvre. Le voleur, Vincenzo Peruggia, un vitrier italien qui avait travaillé au musée, l'a cachée sous sa blouse. Le tableau est retrouvé à Florence deux ans plus tard. Le vol a contribué à faire de la Joconde le tableau le plus célèbre du monde."],
- ["1508-1512 · La chapelle Sixtine","Michel-Ange, qui se voyait surtout sculpteur, peint le plafond de la chapelle Sixtine en quatre ans, debout sur des échafaudages. Parmi ses scènes, la Création d'Adam, avec ces deux doigts qui se frôlent, est devenue l'une des images les plus reproduites au monde."],
- ["1616 · Shakespeare","William Shakespeare a écrit une quarantaine de pièces et inventé ou popularisé des centaines de mots anglais. Il meurt en 1616, la même année que Cervantès, l'auteur de Don Quichotte. Leur date de décès commune, le 23 avril, est devenue la Journée mondiale du livre."],
- ["1824 · La 9e symphonie","Lors de la création de sa 9e symphonie à Vienne, Ludwig van Beethoven est presque complètement sourd. À la fin, il ne se rend pas compte des applaudissements : une chanteuse le fait se retourner pour voir la salle en ovation. Son final, l'Hymne à la joie, est aujourd'hui l'hymne européen."],
- ["VIIe siècle · Le zéro","En Inde, le mathématicien Brahmagupta fixe des règles de calcul avec le zéro, traité comme un nombre à part entière. Transmis par les savants arabes, le zéro et les chiffres « arabes » arrivent en Europe au Moyen Âge et remplacent peu à peu les chiffres romains."],
- ["Vers 1750 av. J.-C. · Hammurabi","À Babylone, le roi Hammurabi fait graver sur une stèle de basalte l'un des plus anciens recueils de lois connus : près de 300 articles sur le commerce, la famille ou la justice. La stèle, haute de plus de 2 m, est aujourd'hui exposée au musée du Louvre."],
- ["331 av. J.-C. · Alexandre le Grand","Alexandre le Grand fonde Alexandrie, en Égypte, l'une des dizaines de villes qui porteront son nom. À 30 ans, il règne sur un empire allant de la Grèce jusqu'à l'Inde. Il meurt à Babylone en 323 av. J.-C., à seulement 32 ans."],
- ["15 mars 44 av. J.-C. · César","Aux ides de mars, Jules César est poignardé au Sénat par un groupe de sénateurs, parmi lesquels Brutus, qu'il considérait presque comme un fils. Sa mort ne sauve pas la République : son fils adoptif, Octave, deviendra Auguste, le premier empereur romain."],
- ["Cléopâtre","Cléopâtre a vécu plus près de nous, dans le temps, que de la construction de la grande pyramide de Khéops. La pyramide date d'environ 2560 av. J.-C. ; Cléopâtre est morte en 30 av. J.-C. Elle est aussi la première de sa dynastie grecque à avoir parlé égyptien."],
- ["Vers l'an 1000 · Les Vikings","Près de cinq siècles avant Christophe Colomb, le Viking Leif Erikson atteint l'Amérique du Nord. Les vestiges d'un camp viking ont été retrouvés à L'Anse aux Meadows, à Terre-Neuve, au Canada. Le site est inscrit au patrimoine mondial de l'Unesco."],
- ["Vers 1298 · Marco Polo","Prisonnier à Gênes, le marchand vénitien Marco Polo dicte à son compagnon de cellule le récit de ses voyages en Asie et de ses années à la cour de Kubilaï Khan. Le Devisement du monde fait rêver l'Europe pendant des siècles. Christophe Colomb en possédait un exemplaire annoté."],
- ["1347-1352 · La Peste noire","Arrivée par les routes commerciales, la Peste noire ravage l'Europe en quelques années. Elle tue entre un tiers et la moitié de la population du continent. Pour s'en protéger, Venise impose aux navires un isolement de quarante jours : c'est l'origine du mot « quarantaine »."],
- ["1543 · Copernic","Nicolas Copernic publie son grand ouvrage, qui place le Soleil, et non la Terre, au centre du système. Selon la tradition, il en reçoit un exemplaire imprimé le jour de sa mort. Sa théorie, d'abord discrète, ouvrira la voie à Kepler, Galilée et Newton."],
- ["1687 · Newton","Isaac Newton publie ses Principia, où il expose les lois du mouvement et la gravitation universelle. Selon une anecdote qu'il racontait lui-même, une pomme tombée d'un arbre l'aurait mis sur la piste. La même force explique la chute de la pomme et l'orbite de la Lune."],
- ["1752 · Benjamin Franklin","Selon son récit, Benjamin Franklin fait voler un cerf-volant sous l'orage pour montrer que la foudre est de nature électrique. De ses travaux naît le paratonnerre, qui protège aujourd'hui encore les bâtiments du monde entier."],
- ["1769 · James Watt","L'Écossais James Watt fait breveter un perfectionnement décisif de la machine à vapeur, bien plus efficace. Sa machine fait tourner usines, mines et bientôt locomotives : c'est le moteur de la révolution industrielle. L'unité de puissance, le watt, porte son nom."],
- ["1895 · Les rayons X","En étudiant des tubes électriques, le physicien allemand Wilhelm Röntgen découvre un rayonnement invisible capable de traverser la chair. La première radiographie célèbre montre la main de sa femme, avec son alliance. Il reçoit le premier prix Nobel de physique, en 1901."],
- ["14 décembre 1911 · Le pôle Sud","Le Norvégien Roald Amundsen atteint le pôle Sud avec ses compagnons et ses chiens de traîneau. Son rival britannique, Robert Scott, y arrive cinq semaines plus tard et découvre le drapeau norvégien. Scott et ses hommes meurent sur le chemin du retour."],
- ["1922 · Toutânkhamon","Après des années de fouilles, l'archéologue Howard Carter découvre dans la Vallée des Rois la tombe presque intacte du jeune pharaon Toutânkhamon. Éclairant l'intérieur à la bougie, il aurait dit voir « des choses merveilleuses ». Le célèbre masque d'or pèse environ 10 kg."],
- ["Avril 1970 · Apollo 13","En route vers la Lune, un réservoir d'oxygène explose à bord d'Apollo 13. L'équipage annonce : « Houston, nous avons eu un problème. » Les astronautes se réfugient dans le module lunaire et, grâce à l'ingéniosité des équipes au sol, reviennent sains et saufs sur Terre."],
- ["25 décembre 1991 · La fin de l'URSS","Mikhaïl Gorbatchev annonce sa démission à la télévision. Le soir même, le drapeau soviétique est descendu du Kremlin. L'URSS disparaît, laissant place à quinze États indépendants. La guerre froide s'achève."],
- ["3 décembre 1992 · Le premier SMS","Un ingénieur britannique envoie depuis un ordinateur le premier SMS de l'histoire à un téléphone mobile : « Merry Christmas ». Le destinataire ne peut pas répondre, les téléphones ne sachant pas encore écrire de messages. Quelques années plus tard, des milliards de SMS circulent chaque jour."],
- ["2001 · Wikipédia","Wikipédia est lancée en janvier 2001 avec une idée qui paraît folle : une encyclopédie que tout le monde peut écrire et corriger. Elle compte aujourd'hui des millions d'articles dans plus de 300 langues, rédigés par des bénévoles."],
- ["9 janvier 2007 · L'iPhone","Lors d'une conférence à San Francisco, Steve Jobs présente l'iPhone comme trois appareils en un : un baladeur, un téléphone et un accès à Internet. Avec son grand écran tactile, il transforme le téléphone en ordinateur de poche et lance l'ère des smartphones."],
- ["12 novembre 2014 · Philae","Après un voyage de dix ans à bord de la sonde Rosetta, le petit robot Philae se pose sur une comète, à plus de 500 millions de km de la Terre. C'est une première. Il rebondit plusieurs fois avant de s'immobiliser, mais transmet de précieuses données."],
- ["2015 · Les ondes gravitationnelles","Le 14 septembre 2015, les détecteurs LIGO captent pour la première fois des ondes gravitationnelles, des vibrations de l'espace-temps prédites par Einstein un siècle plus tôt. Elles proviennent de la fusion de deux trous noirs survenue il y a plus d'un milliard d'années."],
- ["10 avril 2019 · Un trou noir en image","Des chercheurs dévoilent la première image d'un trou noir, au cœur de la galaxie M87. Pour l'obtenir, ils ont relié des radiotélescopes du monde entier, formant un télescope virtuel de la taille de la Terre. L'image montre un anneau lumineux autour d'une ombre noire."],
- ["25 décembre 2021 · James Webb","Le télescope spatial James Webb décolle de Kourou, en Guyane. Son miroir de 6,5 m, replié pour le lancement, se déploie dans l'espace. Installé à 1,5 million de km de la Terre, il observe des galaxies formées peu après le Big Bang."],
- ["1883 · Le pont de Brooklyn","Quand l'ingénieur Washington Roebling tombe malade, c'est sa femme, Emily, qui supervise le chantier du pont de Brooklyn en transmettant ses instructions. À l'inauguration en 1883, elle est la première à traverser le pont. Il était alors le plus long pont suspendu du monde."],
- ["1943 · Le Petit Prince","Exilé à New York pendant la guerre, Antoine de Saint-Exupéry écrit et illustre Le Petit Prince, publié en 1943. Un an plus tard, il disparaît en mer lors d'une mission de reconnaissance aérienne. Son conte est aujourd'hui l'un des livres les plus traduits au monde."],
- ["1519 · Chambord","François Ier lance la construction du château de Chambord, le plus grand des châteaux de la Loire. Son célèbre escalier à double révolution permet à deux personnes de monter et descendre sans jamais se croiser. Son dessin est parfois attribué à Léonard de Vinci."],
- ["1666-1681 · Le canal du Midi","Pierre-Paul Riquet consacre sa fortune à creuser le canal du Midi, qui relie Toulouse à la Méditerranée sur 240 km. Pour l'alimenter en eau, il imagine un système de rigoles depuis la Montagne Noire. Il meurt quelques mois avant l'inauguration. Le canal est inscrit à l'Unesco."],
- ["Ier siècle · Le pont du Gard","Construit par les Romains, le pont du Gard fait partie d'un aqueduc d'environ 50 km qui alimentait Nîmes en eau. Sur toute sa longueur, la pente moyenne n'est que de quelques centimètres par kilomètre. Haut d'environ 49 m, c'est le plus haut pont-aqueduc romain connu."],
- ["Vers 125 · Le Panthéon de Rome","Le Panthéon de Rome possède une coupole en béton non armé de plus de 43 m de diamètre, ouverte en son centre par un oculus. Près de 1 900 ans après sa construction, elle reste la plus grande coupole en béton non armé du monde."],
- ["1791 · Olympe de Gouges","Deux ans après la Déclaration des droits de l'homme, Olympe de Gouges rédige la Déclaration des droits de la femme et de la citoyenne. Elle y réclame l'égalité entre les sexes. Opposée à la Terreur, elle est guillotinée en 1793. Elle est aujourd'hui une figure du combat pour l'égalité."],
- ["1829 · Louis Braille","Aveugle depuis l'enfance, Louis Braille invente, adolescent, un système d'écriture en points en relief, lisible du bout des doigts. Il le publie en 1829. Le braille est aujourd'hui utilisé dans le monde entier, en de nombreuses langues."],
- ["1628 · Le Vasa","Le navire de guerre suédois Vasa, fierté de la flotte royale, coule dans le port de Stockholm après avoir parcouru environ 1 300 mètres lors de son voyage inaugural. Trop lourd en hauteur, il chavire au premier coup de vent. Renfloué en 1961, il est aujourd'hui exposé dans un musée."],
-];
-const RW=ld('focus.rw',{s:0,c:0,h:0});
-const saveRW=()=>localStorage.setItem('focus.rw',JSON.stringify(RW));
-function pick(list,key){const i=RW[key]%list.length;RW[key]++;saveRW();return list[i]}
-const SKIES=[['#4fb8ff','#2a3f8f'],['#ff9a5a','#6b2f7a'],['#7be0c3','#1f5a6e'],['#ffd166','#c2452d'],['#a78bfa','#2b1f5c'],['#ff7eb6','#3a2a7a'],['#5ad1ff','#0f4d6b'],['#ffb36b','#7a3b2e']];
-CITIES.forEach((c,i)=>{if(!c.sky)c.sky=SKIES[i%SKIES.length]});
-const IMGC=ld('focus.imgcache',{});
-function cityPhoto(c){const k=c.w||c.n;if(k in IMGC)return Promise.resolve(IMGC[k]);
-  return fetch('https://fr.wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=thumbnail&pithumbsize=900&redirects=1&format=json&origin=*&titles='+encodeURIComponent(k))
-    .then(r=>r.json()).then(j=>{const p=Object.values((j.query||{}).pages||{})[0]||{};let u=p.thumbnail&&p.thumbnail.source||'';if(/\.svg/i.test(u))u='';
-      IMGC[k]=u;try{localStorage.setItem('focus.imgcache',JSON.stringify(IMGC))}catch(e){}return u}).catch(()=>'')}
-function preloadCity(){const c=CITIES[RW.c%CITIES.length];cityPhoto(c).then(u=>{if(u){const i=new Image();i.src=u}})}
-let rwT=null;
-function rwClose(){const el=$('reward');if(!el)return;el.classList.remove('on');clearTimeout(rwT)}
-function rwShow(html,cls,ms){let el=$('reward');if(!el){el=document.createElement('div');el.id='reward';document.body.appendChild(el)}
-  el.className='rw '+cls;el.innerHTML=html+`<button class="rw-x" data-rwclose title="Fermer">✕</button>`;void el.offsetWidth;el.classList.add('on');clearTimeout(rwT);if(ms)rwT=setTimeout(rwClose,ms)}
-function skyline(seed){let x=0,h='';const r=n=>{seed=(seed*9301+49297)%233280;return seed/233280*n};while(x<320){const w=14+r(26),ht=30+r(70);h+=`<rect x="${x.toFixed(0)}" y="${(150-ht).toFixed(0)}" width="${w.toFixed(0)}" height="${ht.toFixed(0)}" rx="2"/>`;if(r(1)>.6)h+=`<rect x="${(x+w/2-2).toFixed(0)}" y="${(150-ht-14).toFixed(0)}" width="4" height="14"/>`;x+=w+r(4)}return h}
-function showSport(){const [t,f]=pick(SPORT_FACTS,'s');
-  rwShow(`<div class="rw-ic">💊</div><div><small>Créatine validée · le saviez-vous ?</small><h4>${esc(t)}</h4><p>${esc(f)}</p></div>`,'rw-sport',9000)}
-function showCity(glasses){const c=pick(CITIES,'c'),seed=CITIES.indexOf(c)*97+13;
-  rwShow(`<div class="rw-img" style="--s1:${c.sky[0]};--s2:${c.sky[1]}"><svg viewBox="0 0 320 170" preserveAspectRatio="none"><circle cx="250" cy="48" r="20" fill="rgba(255,255,255,.55)"/><g fill="rgba(15,10,30,.55)">${skyline(seed)}</g><g fill="rgba(15,10,30,.85)">${skyline(seed+7)}</g><path class="rw-wave" d="M0 150 Q20 142 40 150 T80 150 T120 150 T160 150 T200 150 T240 150 T280 150 T320 150 T360 150 T400 150 V170 H0Z" fill="rgba(120,200,255,.55)"/></svg><span class="rw-em">${c.e}</span><span class="rw-tag">💧 Verre ${glasses}/${LIFE_GOAL/GLASS}</span><span class="rw-cr">Photo : Wikipédia</span></div>
-    <div class="rw-body"><small>${esc(c.c)}</small><h4>${esc(c.n)}</h4><p>${esc(c.f)}</p></div>`,'rw-city',10000);
-  cityPhoto(c).then(u=>{if(!u)return;const box=document.querySelector('#reward.rw-city .rw-img');if(!box)return;const im=new Image();im.className='rw-ph';im.alt=c.n;
-    im.onload=()=>{box.prepend(im);box.classList.add('ph');requestAnimationFrame(()=>im.classList.add('in'))};im.src=u});setTimeout(preloadCity,1500)}
-function showHistory(){const [t,f]=pick(HISTORY,'h');
-  rwShow(`<div class="rw-conf">${[...Array(18)].map((_,i)=>`<i style="--x:${(i*53)%100}%;--d:${(i%6)*.08}s;--c:${['#ff6a1a','#a78bfa','#41d69a','#ffd166','#4fb8ff'][i%5]}"></i>`).join('')}</div>
-    <div class="rw-hd"><span>🎉</span><div><small>Toutes tes tâches du jour sont faites</small><h3>Une page d'histoire pour la pause</h3></div></div>
-    <h4>${esc(t)}</h4><p>${esc(f)}</p><div class="rw-bar"><i></i></div><button class="go sm" data-rwclose>Merci, à demain</button>`,'rw-hist',32000)}
 function checkDayDone(){const today=ymd(new Date());if(localStorage.getItem('focus.daydone')===today)return;
-  const left=open().filter(t=>t.due<=today).length,doneToday=alive().filter(t=>t.done&&ymd(t.done)===today).length;
-  if(!left&&doneToday>0){localStorage.setItem('focus.daydone',today);setTimeout(showHistory,700)}}
-document.addEventListener('click',e=>{if(e.target.closest('[data-rwclose]'))rwClose()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')rwClose()});
+  const left=open().filter(t=>t.due<=today).length;if(!left){localStorage.setItem('focus.daydone',today);setTimeout(()=>toast('Toutes tes tâches du jour sont faites 🎉'),1500)}}
+try{localStorage.removeItem('focus.rw');localStorage.removeItem('focus.imgcache')}catch(e){}
 
 /* ===== Ciel nocturne (canvas) ===== */
 const SKY={c:null,x:null,wins:[],lights:[],W:0,H:0,t:null};
@@ -2442,7 +2201,6 @@ function renderProjects(){const root=$('pjRoot');if(!root)return;
       <textarea class="pj-desc" id="pjDesc" rows="2" placeholder="Objectif, contexte, liens utiles…">${esc(p.note||'')}</textarea>
       <div class="pj-meta"><label class="pj-dl">Échéance <input type="date" id="pjDue" value="${p.due||''}"></label>${pjDue(p)}<span class="sp"></span>
         <div class="pj-colors">${PJC.map(c=>`<button type="button" data-pjcolor="${c}" class="${(p.color||PJC[0])===c?'on':''}" style="--c:${c}" aria-label="Couleur"></button>`).join('')}</div></div>
-      <div class="pj-prog big"><div class="pj-track"><i style="width:${Math.round(pc*100)}%"></i></div><b>${Math.round(pc*100)}%</b><span>${d}/${n} sous-tâche${n>1?'s':''}</span></div>
     </section>
     <section class="glass pj-subs" style="--pc:${p.color||PJC[0]}">
       <h2>Sous-tâches <span>${open.length} à faire</span></h2>
@@ -2462,7 +2220,7 @@ function renderProjects(){const root=$('pjRoot');if(!root)return;
         return `<article class="glass pj-card" data-pjopen="${esc(x.id)}" style="--pc:${x.color||PJC[0]}" tabindex="0">
           <div class="pj-top"><span class="pj-dot"></span><h3>${esc(x.title||'Projet sans nom')}</h3>${pjDue(x)}</div>
           ${x.note?`<p class="pj-note">${esc(x.note.slice(0,140))}${x.note.length>140?'…':''}</p>`:''}
-          <div class="pj-prog"><div class="pj-track"><i style="width:${Math.round(pc*100)}%"></i></div><b>${d}/${n}</b></div>
+          ${n?`<div class="pj-cnt">${d} étape${d>1?'s':''} sur ${n}</div>`:''}
           ${nx.length?`<div class="pj-next">${nx.map(y=>`<div class="pj-ni"><button class="pj-ck" data-pjsub="${esc(y.id)}" aria-label="Valider"></button><span>${esc(y.title)}</span></div>`).join('')}${s.filter(y=>!y.ok).length>3?`<div class="pj-more">+ ${s.filter(y=>!y.ok).length-3} autres</div>`:''}</div>`:`<div class="pj-more">${n?'Toutes les sous-tâches sont faites':'Aucune sous-tâche pour l\'instant'}</div>`}
         </article>`}).join('')}</div>`
       :`<section class="glass pj-emptyc"><div class="pj-ei">◆</div><h3>${PJ.filter==='actif'?'Aucun projet en cours':PJ.filter==='pause'?'Aucun projet en pause':'Aucun projet terminé'}</h3><p>${PJ.filter==='actif'?'Note ici tes chantiers au long cours, puis découpe-les en sous-tâches à valider.':'Ils apparaîtront ici.'}</p>${PJ.filter==='actif'?'<button class="go" data-pj="new">+ Créer un projet</button>':''}</section>`}`}
@@ -2510,11 +2268,12 @@ const swMon=()=>ymd(wkStart(new Date((SWK.ref||ymd(new Date()))+'T12:00')));
 const swBlocks=d=>DB.tasks.filter(t=>t.kind==='sblk'&&!t.deleted&&t.date===d).sort((a,b)=>(SBL[a.b]&&SBL[a.b].add?1:0)-(SBL[b.b]&&SBL[b.b].add?1:0)||(a.created||0)-(b.created||0));
 function swTpl(){const p=DB.tasks.find(t=>t.id==='pref-sweek'&&!t.deleted);return p&&p.value||SW_DEF}
 function swAdd(key,date){DB.tasks.push({id:'sb-'+uid(),kind:'sblk',b:key,date,ok:null,evId:null,created:Date.now(),updated:Date.now(),deleted:false})}
-function swEvFor(b){const B=SBL[b.b];return {id:'ev-'+uid(),kind:'event',type:'sport',sport:B.s,title:B.l,date:b.date,zone:'soir',start:null,end:null,swb:b.id,created:Date.now(),updated:Date.now(),deleted:false}}
-function swToggle(id){const b=byId(id);if(!b)return;if(!b.ok){const e=swEvFor(b);DB.tasks.push(e);b.ok=Date.now();b.evId=e.id;b.updated=Date.now();persist();toast(`${SBL[b.b].l} validé · ajouté à l'agenda`)}
-  else{const e=b.evId&&byId(b.evId);if(e){e.deleted=true;e.updated=Date.now()}b.ok=null;b.evId=null;b.updated=Date.now();persist()}}
+function swEvFor(b){const B=SBL[b.b];return {id:'ev-'+uid(),kind:'event',type:'sport',sport:B.s,title:B.l,date:b.date,zone:'soir',start:null,end:null,ok:true,swb:b.id,created:Date.now(),updated:Date.now(),deleted:false}}
+function swMatch(b,used){const s=SBL[b.b]&&SBL[b.b].s,tk=used||new Set(DB.tasks.filter(t=>t.kind==='sblk'&&!t.deleted&&t.evId).map(t=>t.evId));return evs().find(e=>e.type==='sport'&&e.date===b.date&&e.sport===s&&!tk.has(e.id))||null}
+function swToggle(id){const b=byId(id);if(!b)return;if(!b.ok){const m=swMatch(b),e=m||swEvFor(b);if(m){m.ok=true;m.updated=Date.now()}else DB.tasks.push(e);b.ok=Date.now();b.evId=e.id;b.evx=!!m;b.updated=Date.now();persist();toast(m?`${SBL[b.b].l} validé`:`${SBL[b.b].l} validé · ajouté à l'agenda`)}
+  else{const e=b.evId&&byId(b.evId);if(e){if(b.evx)e.ok=e.date<ymd(new Date())?false:undefined;else e.deleted=true;e.updated=Date.now()}b.ok=null;b.evId=null;b.evx=false;b.updated=Date.now();persist()}}
 function swMove(id,date){const b=byId(id);if(!b||b.date===date)return;b.date=date;b.updated=Date.now();const e=b.evId&&byId(b.evId);if(e){e.date=date;e.updated=Date.now()}persist()}
-function swDel(id){const b=byId(id);if(!b)return;const e=b.evId&&byId(b.evId);b.deleted=true;b.updated=Date.now();if(e){e.deleted=true;e.updated=Date.now()}persist();
+function swDel(id){const b=byId(id);if(!b)return;const e=!b.evx&&b.evId&&byId(b.evId);b.deleted=true;b.updated=Date.now();if(e){e.deleted=true;e.updated=Date.now()}persist();
   toast('Bloc retiré',()=>{b.deleted=false;b.updated=Date.now();if(e){e.deleted=false;e.updated=Date.now()}persist()})}
 function renderSW(){const root=$('spWeek');if(!root)return;const mon=swMon(),today=ymd(new Date()),days=[...Array(7)].map((_,i)=>ymd(addD(new Date(mon+'T12:00'),i)));
   const all=days.flatMap(swBlocks),ok=all.filter(b=>b.ok).length,pc=all.length?ok/all.length:0,isCur=mon===ymd(wkStart(new Date()));
@@ -2561,7 +2320,240 @@ $('infoDlg').addEventListener('close',()=>{const f=$('infoForm'),v=$('infoDlg').
   if(v!=='save')return;const t=f.title.value.trim(),d=f.date.value;if(!t||!d)return;let e=f.end.value||null;if(e&&e<=d)e=null;
   if(x)touch(x,{title:t,date:d,end:e});else{DB.tasks.push({id:'inf-'+uid(),kind:'info',title:t,date:d,end:e,created:Date.now(),updated:Date.now(),deleted:false});vt(()=>persist());toast('Info ajoutée')}});
 document.addEventListener('click',e=>{const i=e.target.closest('[data-info]');if(i){e.preventDefault();e.stopPropagation();openInfo(byId(i.dataset.info));return}
-  if(e.target.closest('[data-act="newinfo"]')){e.stopPropagation();openInfo(null,AG.mode==='week'?(()=>{const ws=wkStart(new Date(AG.ref+'T12:00')),t=ymd(new Date());return t>=ymd(ws)&&t<=ymd(addD(ws,6))?t:ymd(ws)})():ymd(new Date()))}},true);
+  if(e.target.closest('[data-act="newinfo"]')){e.stopPropagation();openInfo(null,agAddDate())}},true);
+
+/* ===== iPhone : parcours raccourcis (≤ 760px) ===== */
+const MX={open:new Set(ld('focus.mxopen',[])),day:null};
+const mxSave=()=>{try{localStorage.setItem('focus.mxopen',JSON.stringify([...MX.open]))}catch(e){}};
+const mxApply=()=>{['demain','life','meteo','notes','stats','later','filt'].forEach(k=>document.body.classList.toggle('mxo-'+k,MX.open.has(k)));
+  document.querySelectorAll('[data-fold]').forEach(b=>b.setAttribute('aria-expanded',MX.open.has(b.dataset.fold)))};
+const mxH=t=>t.replace(/^0/,'').replace(/:00$/,'h').replace(':','h');
+const mxPl=(n,s)=>`${n} ${s}${n>1?'s':''}`;
+/* garde la saisie en cours quand une synchro redessine l'écran */
+function mxKeep(root,fn){const m={};let f=null;if(root)root.querySelectorAll('input[data-qadd],input[data-mxsub]').forEach(i=>{const k=i.dataset.qadd?'qadd:'+i.dataset.qadd:'mxsub:'+i.dataset.mxsub;if(i.value)m[k]=i.value;if(i===document.activeElement)f=k});
+  fn();const q=k=>{const i=k.indexOf(':');return root.querySelector(`input[data-${k.slice(0,i)}="${k.slice(i+1)}"]`)};
+  Object.keys(m).forEach(k=>{const i=q(k);if(i)i.value=m[k]});if(f){const i=q(f);if(i)i.focus({preventScroll:true})}}
+
+/* --- Focus --- */
+function mxQuick(){const el=$('mxQuick');if(!el)return;const d=ymd(new Date()),L=lifeOf(d)||{},g=Math.min(10,Math.floor((L.water||0)/GLASS)),it=spItems(d),nx=it.find(x=>!x.done),lt=it[it.length-1],S=lifeScore(d).score,col=scoreColor(S);
+  el.innerHTML=`<div class="lq-h"><h2>Lifestyle</h2><div class="lq-w" aria-hidden="true">${[...Array(7)].map((_,i)=>{const x=ymd(addD(new Date(),i-6)),v=lifeScore(x).score;return `<i class="${x===d?'t':''}" style="height:${Math.max(8,v)}%" title="${new Date(x+'T12:00').toLocaleDateString('fr-FR',{weekday:'long'})} : ${v}"></i>`}).join('')}</div><b style="color:${col}">${S}</b></div>
+   <div class="lq-g"><div class="lwx"><button class="caps ${L.crea?'on':''}" data-ltog="crea" aria-pressed="${!!L.crea}" aria-label="Créatine"><span class="ck">✓</span></button><b>Créatine</b><small>${L.crea?'Prise':'Touche la pilule'}</small></div>
+   <div class="lwx"><button class="lq-glass" data-qwater="1" aria-label="Ajouter un verre d'eau, ${g} sur 10">${glassSVG(g/10,'q')}<span>${g}</span></button><b>Eau</b><small>${g>=10?'Objectif atteint':`${g} verre${g>1?'s':''} sur 10`}</small>${g?'<button class="lq-un" data-water="undo" data-wday="'+d+'" aria-label="Retirer un verre">−</button>':''}</div>
+   <div class="lwx">${it.length?`<button class="lq-s ${nx?'':'on'}" data-mxck="${esc((nx||lt).key)}" aria-pressed="${!nx}" aria-label="${nx?'Valider':'Annuler'} ${esc((nx||lt).l)}">${nx?(nx.i):'✓'}</button><b>${esc((nx||lt).l)}</b><small>${nx?'Touche pour valider':'Séance faite'}</small>`:`<button class="lq-s" data-tab="sport" aria-label="Planifier une séance">😌</button><b>Repos</b><small>Planifier</small>`}</div></div>`;animGlass(el)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-qwater]');if(!b)return;e.stopPropagation();const d=ymd(new Date()),L=lifeOf(d)||{};if((L.water||0)>=LIFE_GOAL){toast('Tes 10 verres sont déjà bus 💧');return}addWater(d,GLASS)},true);
+/* journée d'un jour donné : agenda seul */
+function dxAg(d){const t=document.createElement('template');t.innerHTML=nhDay(d,[],d===ymd(new Date())?hmNow():'00:00');const a=t.content.querySelector('.nh-ag');return a?a.outerHTML:offDays().has(d)?'<div class="dy-empty">Congés 🏖</div>':''}
+const _rNH=renderNH;renderNH=function(){mxKeep($('nhThree'),()=>{_rNH();const box=$('nhThree');if(!box)return;
+  const today=ymd(new Date()),ts=dayTasks(today),load=ts.reduce((a,t)=>a+(t.dur||0),0),sc=lifeScore(today).score,M=isMobile();
+  const lk=box.querySelector('.nh-sum .lk');if(lk)lk.remove();
+  const h=box.querySelector('h2');if(h)h.outerHTML=`<div class="mx-dh"><h2>Ta journée</h2>${M?`<button data-fold="life" data-goto="1" style="color:${scoreColor(sc)}">Score ${sc}</button>`:`<button class="btn sm" data-addev="1" data-date="${today}" data-zone="${zoneOf(hmNow())}">+ Activité</button>`}</div>`;
+  const more=box.querySelector('.more');if(more)more.remove();
+  const sec=(d,l,T,ld)=>`<div class="mx-sec"><b>${l}</b><span>${T.length?mxPl(T.length,'tâche')+(ld?', '+fmtDur(ld):''):''}</span></div><div class="tk">${T.map(taskRow).join('')}${!T.length&&d===today?'<div class="dy-empty">Aucune tâche pour aujourd\'hui 🎉</div>':''}
+    <label class="qadd"><span style="color:var(--o)">＋</span><input data-qadd="${d}" placeholder="Ajouter une tâche…" enterkeyhint="done"></label></div>`;
+  let x=sec(today,'À faire',ts,load);
+  if(!M){const tm=ymd(addD(new Date(),1)),tt=dayTasks(tm);x+=`<div class="dx-tom"><h2>Demain <small>${new Date(tm+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</small></h2>${infosOn(tm).length?`<div class="nh-inf">${infosOn(tm).map(i=>`<span class="if" data-info="${esc(i.id)}">ℹ︎ ${esc(i.title)}</span>`).join('')}</div>`:''}${dxAg(tm)||'<div class="dy-empty">Rien à l\'agenda</div>'}${sec(tm,'À faire',tt,tt.reduce((a,t)=>a+(t.dur||0),0))}</div>`}
+  box.insertAdjacentHTML('beforeend',x)});
+  mxQuick();mxFolds()};
+function mxFolds(){if(!$('mxfDemain'))return;const tom=ymd(addD(new Date(),1)),OFF=offDays(),ne=evs().filter(e=>e.date===tom&&shown(e)).length,nt=dayTasks(tom).length,wk=ZONES.some(z=>cellData(tom,z,OFF).work),S=lifeScore(ymd(new Date()));
+  const set=(id,l,v)=>{$(id).innerHTML=`<b>${l}</b><span>${v}</span><i>›</i>`};
+  set('mxfDemain','Demain',[OFF.has(tom)?'Congés':wk?'Travail':'',ne?mxPl(ne,'activité'):'',nt?mxPl(nt,'tâche'):''].filter(Boolean).join(', ')||'Rien de prévu');
+  set('mxfLife','Lifestyle',`${S.score} sur 100`);
+  set('mxfMeteo','Météo',WX&&WX.j?`${wmo(WX.j.current.weather_code)[0]} ${Math.round(WX.j.current.temperature_2m)}° ${esc(WX.loc.name)}`:'Choisir ma ville');
+  const n=DB.tasks.find(t=>t.id==='note-main'&&!t.deleted),nv=n&&(n.text||n.value||n.note||'')||($('noteText')&&$('noteText').value)||'';set('mxfNotes','Bloc-notes',esc(nv.trim().split('\n')[0].slice(0,28))||'Vide');mxApply()}
+
+const _rWx=renderWx;renderWx=function(){_rWx();mxFolds()};
+
+/* --- TODO --- */
+const _rB=renderBoard;renderBoard=function(){if(isMobile())_rB();else dxBoard();const h=$('mxTodo');if(!h)return;const o=open(),nw=o.filter(t=>daysTo(t.due)<=0),lt=nw.filter(t=>daysTo(t.due)<0).length,ld=nw.reduce((a,t)=>a+(t.dur||0),0),n=new Date();
+  h.innerHTML=`<b>${n.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'}).replace(/^./,c=>c.toUpperCase())}</b><span class="sp"></span><span class="tag">${nw.length} à faire</span>${lt?`<span class="tag r">${lt} en retard</span>`:''}${ld?`<span class="tag">${fmtDur(ld)}</span>`:''}<i>›</i>`;
+  if(!isMobile()){mxApply();dxPanel();return}
+  const lanes=[...$('board').querySelectorAll('.lane')];let later=0;lanes.forEach(l=>{const c=l.querySelectorAll('.card').length,k=l.dataset.lane;l.classList.toggle('mx-empty',!c&&k!=='now');if(k!=='now'&&k!=='d1'){l.classList.add('mx-late');later+=c}});
+  const d1=lanes.find(l=>l.dataset.lane==='d1');if(d1&&later)d1.insertAdjacentHTML('afterend',`<button class="glass mx-fold mx-later" data-fold="later"><b>Plus tard</b><span>${mxPl(later,'tâche')}</span><i>›</i></button>`);mxApply()};
+$('composer').q.addEventListener('focus',()=>{{$('composer').classList.add('mxopen');requestAnimationFrame(()=>['hz','du','cat'].forEach(i=>liquid($(i))))}});
+document.addEventListener('pointerdown',e=>{const c=$('composer');if(c.classList.contains('mxopen')&&!c.contains(e.target)&&!c.q.value.trim())setTimeout(()=>c.classList.remove('mxopen'),120)});
+$('composer').addEventListener('submit',()=>setTimeout(()=>{if(!$('composer').q.value.trim()){$('composer').classList.remove('mxopen');$('composer').q.blur()}},60));
+/* glisser une tâche : droite = faite, gauche = demain, plus loin = +1 semaine */
+let SWP=null,swpEnd=0;
+document.addEventListener('touchstart',e=>{if(!isMobile()||e.touches.length>1)return;const c=e.target.closest('#board .card,#nhThree .tkr');if(!c||e.target.closest('input'))return;const t=e.touches[0];if(t.clientX<22)return;
+  SWP={c,id:c.dataset.id||c.querySelector('[data-id]').dataset.id,x:t.clientX,y:t.clientY,dx:0,on:false}},{passive:true});
+document.addEventListener('touchmove',e=>{if(!SWP)return;const t=e.touches[0],dx=t.clientX-SWP.x,dy=t.clientY-SWP.y;
+  if(!SWP.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){SWP=null;return}if(Math.abs(dx)<12)return;SWP.on=true;const u=document.createElement('div');u.className='mx-under';const c=SWP.c;c.parentElement.style.position='relative';u.style.cssText=`left:${c.offsetLeft}px;top:${c.offsetTop}px;width:${c.offsetWidth}px;height:${c.offsetHeight}px`;c.before(u);SWP.u=u;c.classList.add('mx-sw')}
+  if(e.cancelable)e.preventDefault();SWP.dx=dx;SWP.c.style.transform=`translateX(${dx}px)`;const far=dx<-190,go=dx>84||dx<-84;SWP.u.className='mx-under '+(dx>0?'done':far?'week':'tom')+(go?' go':'');SWP.u.textContent=dx>0?'✓ Fait':far?'+ 1 semaine':'Demain'},{passive:false});
+const swpStop=cancel=>{if(!SWP)return;const s=SWP;SWP=null;if(!s.on)return;swpEnd=Date.now();const t=byId(s.id),{dx}=s,go=!cancel&&t&&Math.abs(dx)>84;s.c.style.transition='transform .22s ease';s.c.style.transform=go?`translateX(${dx>0?110:-110}%)`:'';
+  setTimeout(()=>{s.u.remove();s.c.classList.remove('mx-sw');s.c.style.transition=s.c.style.transform='';if(!go)return;if(dx>0){completeTask(t);return}
+    const old={due:t.due,time:t.time||null},n=dx<-190?7:1;touch(t,{due:ymd(addD(daysTo(t.due)<0||n===1&&daysTo(t.due)===0?new Date():new Date(t.due+'T12:00'),n))});toast(n===1?'Repoussée d\'un jour':'Repoussée d\'une semaine',()=>touch(t,old))},go?200:230)};
+document.addEventListener('touchend',()=>swpStop(false));document.addEventListener('touchcancel',()=>swpStop(true));
+document.addEventListener('click',e=>{if(Date.now()-swpEnd<350&&e.target.closest('.card,.tkr')){e.preventDefault();e.stopPropagation();return}
+  if(isMobile()){const c=e.target.closest('#board .card');if(c&&!e.target.closest('button,a,input')){openEdit(byId(c.dataset.id));e.stopPropagation()}}},true);
+
+/* --- Projets --- */
+const _rP=renderProjects;renderProjects=function(){const r=$('pjRoot');if(!r)return;mxKeep(r,()=>{_rP();if(!isMobile())return;r.querySelectorAll('.pj-card').forEach(c=>{const id=c.dataset.pjopen,s=subsOf(id),op=s.filter(x=>!x.ok),n=op[0];
+    c.insertAdjacentHTML('beforeend',`${n?`<div class="mx-nx"><small>Prochaine étape${op.length>1?`, puis ${op.length-1} autre${op.length>2?'s':''}`:''}</small><div><button class="pj-ck" data-pjsub="${esc(n.id)}" aria-label="Valider"></button><b>${esc(n.title)}</b>${pjLinked(n)?'<span class="pj-intodo" data-tab="todo">Dans TODO</span>':`<button class="btn sm" data-pjtoday="${esc(n.id)}">→ Aujourd'hui</button>`}</div></div>`:`<div class="mx-nx none">${s.length?'Toutes les étapes sont faites 🎉':'Ajoute une première étape pour démarrer.'}</div>`}
+     <label class="mx-qa"><span>＋</span><input data-mxsub="${esc(id)}" placeholder="Ajouter une sous-tâche" enterkeyhint="done"></label>`)})})};
+document.addEventListener('keydown',e=>{const i=e.target.closest&&e.target.closest('input[data-mxsub]');if(!i||e.key!=='Enter')return;e.preventDefault();const v=i.value.trim(),pid=i.dataset.mxsub;if(!v)return;i.value='';
+  const o=subsOf(pid).reduce((m,x)=>Math.max(m,x.order||0),0)+1;DB.tasks.push({id:'sb-'+uid(),kind:'sub',pid,title:v,ok:null,order:o,created:Date.now(),updated:Date.now(),deleted:false});persist();toast('Sous-tâche ajoutée')});
+
+/* --- Sport : blocs et séances de l'agenda réunis --- */
+function spItems(d){const B=swBlocks(d),E=evs().filter(e=>e.type==='sport'&&e.date===d),used=new Set(B.map(b=>b.evId).filter(Boolean)),L=[];
+  B.forEach(b=>{const D=SBL[b.b]||{l:b.b,i:'⚡',s:'autres'};let e=b.evId&&byId(b.evId);if(e&&e.deleted)e=null;if(!e&&!b.ok){e=swMatch(b,used);if(e)used.add(e.id)}
+    L.push({key:'b:'+b.id,b,e,s:D.s,l:e&&!e.swb&&e.title||D.l,i:D.i,c:swc(D),add:D.add,done:!!b.ok||!!(e&&sessDone(e)),t:e&&e.start})});
+  E.filter(e=>!used.has(e.id)).forEach(e=>L.push({key:'e:'+e.id,e,s:SPT[e.sport]?e.sport:'autres',l:evLabel(e),i:evIcon(e),c:SWC[e.sport]||'#41d69a',done:sessDone(e),t:e.start}));
+  return L.sort((a,b)=>(a.add?1:0)-(b.add?1:0)||(a.t||'99').localeCompare(b.t||'99'))}
+function spToggle(key){const id=key.slice(2),x=byId(id);if(!x)return;if(key[0]==='e'){touch(x,{ok:!sessDone(x)});return}
+  const it=spItems(x.date).find(i=>i.key===key);if(it&&it.done&&!x.ok&&it.e){touch(it.e,{ok:false});return}swToggle(id)}
+const _rSW=renderSW;renderSW=function(){if(!isMobile()){dxSport();return}const root=$('spWeek');if(!root)return;const mon=swMon(),today=ymd(new Date()),days=[...Array(7)].map((_,i)=>ymd(addD(new Date(mon+'T12:00'),i))),cur=mon===ymd(wkStart(new Date()));
+  SW.ref=mon;const W=days.map(spItems),all=W.flat(),dn=all.filter(x=>x.done).length,ex=exSum(mon),f=d=>new Date(d+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+  spToday();
+  root.innerHTML=`<div class="mx-wh"><button class="ib" data-swnav="-1" aria-label="Semaine précédente">‹</button><div><h2>Semaine ${isoWeek(new Date(mon+'T12:00'))}</h2><small>${f(days[0])} – ${f(days[6])}</small><small class="mx-ct">${swCount(dn,all.length,ex)}</small></div><button class="ib" data-swnav="1" aria-label="Semaine suivante">›</button></div>
+   ${cur?'':'<button class="btn sm mx-cw" data-swnav="0">Revenir à cette semaine</button>'}
+   <div class="sw-prog"><i style="width:${all.length?Math.round(dn/all.length*100):0}%"></i></div>
+   ${all.length?'':'<button class="go mx-tpl" data-sw="tpl">Remplir avec ma semaine type</button>'}
+   <div class="mx-days">${days.map((d,i)=>`<div class="mx-day ${d===today?'today':''}"><div class="dl"><small>${['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'][i]}</small><b>${new Date(d+'T12:00').getDate()}</b></div><div class="it">${W[i].map(x=>`<div class="mx-it ${x.done?'ok':d<today?'miss':''}" style="--sc:${x.c}" ${x.e?`data-editev="${esc(x.e.id)}"`:''}><button class="ck" data-mxck="${esc(x.key)}" aria-label="${x.done?'Annuler':'Valider'} ${esc(x.l)}">${x.done?'✓':''}</button><span>${x.i} ${esc(x.l)}</span>${!x.done&&d>=today&&x.t?`<small>${mxH(x.t)}</small>`:''}${x.b?`<button class="dx" data-swdel="${esc(x.b.id)}" aria-label="Retirer ${esc(x.l)}">×</button>`:''}</div>`).join('')||'<span class="rp">Repos</span>'}</div><button class="ad" data-mxadd="${d}" aria-label="Ajouter le ${f(d)}">+</button></div>`).join('')}</div>
+   ${all.length?`<details class="mx-opt"><summary>Options de la semaine</summary><div><button class="btn sm" data-sw="tpl">Compléter avec ma semaine type</button><button class="btn sm" data-sw="save">Enregistrer comme semaine type</button><button class="btn sm" data-sw="clear">Vider la semaine</button></div></details>`:''}`;
+  renderSport()};
+function spToday(){const today=ymd(new Date()),T=spItems(today),n=T.find(x=>!x.done);let nx=null;for(let i=1;i<8&&!nx;i++){const d=ymd(addD(new Date(),i)),x=spItems(d).find(y=>!y.done);if(x)nx=[x,i===1?'demain':new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'long'})]}
+  $('mxToday').innerHTML=n?`<small>Aujourd'hui${n.t?' à '+mxH(n.t):''}</small><div><span class="em">${n.i}</span><b>${esc(n.l)}</b><button class="mx-ok" data-mxck="${esc(n.key)}">✓ Valider</button></div>`
+    :`<small>Aujourd'hui</small><div><span class="em">${T.length?'🎉':'😌'}</span><b>${T.length?'Séance faite, bravo':'Jour de repos'}</b></div>${nx?`<p>Prochaine : ${esc(nx[0].l)}, ${nx[1]}</p>`:''}`}
+const swCount=(dn,n,ex)=>[n?`${dn} sur ${n} validée${dn>1?'s':''}`:'',ex?`${ex} sans jour`:''].filter(Boolean).join(' · ')||'Aucune séance prévue';
+/* séances comptées sans jour : une fiche par semaine et par sport */
+const exId=(w,s)=>'sx-'+w+'-'+s,exOf=(w,s)=>{const t=byId(exId(w,s));return t&&!t.deleted&&t.n||0};
+function exSum(w){return Object.keys(SPT).reduce((a,s)=>a+exOf(w,s),0)}
+function exAdd(w,s,k){let t=byId(exId(w,s));if(!t){t={id:exId(w,s),kind:'sx',date:w,sport:s,n:0,created:Date.now(),deleted:false};DB.tasks.push(t)}t.n=Math.max(0,(t.n||0)+k);t.deleted=false;t.updated=Date.now();persist()}
+const goalOf=()=>{const p=byId('pref-sgoal');return p&&!p.deleted&&p.value||4};
+function goalSet(v){v=Math.max(1,Math.min(14,v));const p=byId('pref-sgoal');if(p)touch(p,{value:v,deleted:false});else{DB.tasks.push({id:'pref-sgoal',kind:'pref',value:v,created:Date.now(),updated:Date.now(),deleted:false});persist()}}
+const _rSp=renderSport;renderSport=function(){_rSp();if(!$('spTypes'))return;const w=ymd(wkStart(new Date(SW.ref+'T12:00'))),days=[...Array(7)].map((_,i)=>ymd(addD(new Date(w+'T12:00'),i))),today=ymd(new Date()),W=days.map(spItems),all=W.flat();
+  $('spTypes').innerHTML=`<div class="sh"><h3>Décompte de la semaine</h3></div><p class="sx-h">＋ ajoute une séance faite, sans la placer sur un jour.</p>`+Object.entries(SPT).map(([k,t])=>{const x=exOf(w,k),n=all.filter(i=>i.s===k&&i.done).length+x;
+    return `<div class="sx-r" style="--sc:${SWC[k]||'#c4f7df'}"><span class="em">${t.i}</span><div><b>${t.l}</b><div class="sdots">${days.map((d,i)=>{const l=W[i].filter(y=>y.s===k);return `<span class="${l.some(y=>y.done)?'on':l.length?'plan':''} ${d===today?'t':''}"></span>`}).join('')}${x?`<small>+ ${x} sans jour</small>`:''}</div></div><button data-sx="${k}" data-k="-1" ${x?'':'disabled'} aria-label="Retirer une séance ${t.l}">−</button><strong>${n}</strong><button class="p" data-sx="${k}" data-k="1" aria-label="Ajouter une séance ${t.l} sans jour">+</button></div>`}).join('');
+  const G=goalOf(),L=[...Array(12)].map((_,i)=>{const m=ymd(addD(wkStart(new Date()),-7*(11-i))),c={};Object.keys(SPT).forEach(s=>c[s]=exOf(m,s));for(let j=0;j<7;j++)spItems(ymd(addD(new Date(m+'T12:00'),j))).forEach(x=>{if(x.done)c[x.s]=(c[x.s]||0)+1});return {m,c,n:Object.values(c).reduce((a,b)=>a+b,0)}}),mx=Math.max(G+1,...L.map(x=>x.n)),hit=L.filter(x=>x.n>=G).length;
+  $('spHist').innerHTML=`<div class="sh"><h3>Régularité</h3><div class="sg"><span>Objectif</span><button data-sg="-1" aria-label="Baisser l'objectif">−</button><b>${G}</b><button data-sg="1" aria-label="Monter l'objectif">+</button><span>par semaine</span></div></div><p class="sx-h">Objectif atteint ${hit} semaine${hit>1?'s':''} sur 12.</p>
+   <div class="sg-c"><div class="sg-l" style="bottom:${G/mx*100}%"></div>${L.map(x=>`<button data-spweek="${x.m}" class="${x.m===w?'sel':''} ${x.n>=G?'hit':''}" aria-label="Semaine ${isoWeek(new Date(x.m+'T12:00'))} : ${x.n} séance${x.n>1?'s':''}"><b>${x.n||''}</b>${Object.keys(SPT).map(s=>x.c[s]?`<i style="height:${x.c[s]/mx*100}%;background:${SWC[s]||'#c4f7df'}"></i>`:'').join('')}</button>`).join('')}</div>
+   <div class="sg-x">${L.map(x=>`<span>S${isoWeek(new Date(x.m+'T12:00'))}</span>`).join('')}</div>`};
+function mxPick(d){MX.day=d;$('mxPickT').textContent=new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase());
+  $('mxPickG').innerHTML=Object.entries(SBL).map(([k,B])=>`<button type="button" data-mxput="${k}" style="--sc:${swc(B)}"><span>${B.i}</span><b>${B.l}</b></button>`).join('');$('mxPick').showModal()}
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let x;
+  if(x=q('[data-mxck]')){e.stopPropagation();e.preventDefault();spToggle(x.dataset.mxck);return}
+  if(x=q('[data-fold]')){e.stopPropagation();const k=x.dataset.fold;if(x.dataset.goto){MX.open.add(k);mxSave();mxApply();$('mxfLife').scrollIntoView({behavior:'smooth',block:'start'});return}MX.open.has(k)?MX.open.delete(k):MX.open.add(k);mxSave();mxApply();if(k==='meteo'&&MX.open.has(k))wxLoad();return}
+  if(x=q('[data-mxadd]')){e.stopPropagation();mxPick(x.dataset.mxadd);return}
+  if(x=q('[data-mxput]')){swAdd(x.dataset.mxput,MX.day);$('mxPick').close();persist();toast(SBL[x.dataset.mxput].l+' ajouté');return}
+  if(q('[data-mxev]')){$('mxPick').close();openEv(null,{date:MX.day,type:'sport',zone:'soir'});return}
+  if(q('[data-mxclose]')){$('mxPick').close();return}
+  if(x=q('[data-sx]')){e.stopPropagation();exAdd(ymd(wkStart(new Date(SW.ref+'T12:00'))),x.dataset.sx,+x.dataset.k);return}
+  if(x=q('[data-sg]')){e.stopPropagation();goalSet(goalOf()+ +x.dataset.sg);return}
+  if(x=q('[data-spweek]')){SWK.ref=x.dataset.spweek;e.stopPropagation();vt(renderSW);scrollTo({top:0,behavior:'smooth'});return}
+  if(x=q('[data-mxday]')){AG.ref=x.dataset.mxday;vt(renderAgenda)}},true);
+
+/* --- Agenda --- */
+const agAddDate=()=>{if(AG.mode!=='week')return ymd(new Date());if(isMobile())return AG.ref;const ws=wkStart(new Date(AG.ref+'T12:00')),t=ymd(new Date());return t>=ymd(ws)&&t<=ymd(addD(ws,6))?t:ymd(ws)};
+const _rA=renderAgenda;renderAgenda=function(){_rA();if(!$('agGrid'))return;if(!isMobile()){dxAgenda();return}const fb=$('mxFilt');if(fb)fb.innerHTML='Filtres'+(AF.off.length?` <b>${AF.off.length}</b>`:'');$('v-agenda').classList.toggle('mx-week',AG.mode==='week');if(AG.mode!=='week'){const a=wkStart(new Date(AG.ref+'T12:00')),b=addD(a,34),m=x=>x.toLocaleDateString('fr-FR',{month:'short'});$('agTitle').innerHTML=(a.getMonth()===b.getMonth()?m(a):m(a)+' – '+m(b)).replace(/^./,c=>c.toUpperCase())+`<small>${b.getFullYear()}</small>`;return}
+  const ref=new Date(AG.ref+'T12:00'),today=ymd(new Date()),OFF=offDays(),ws=wkStart(ref),days=[...Array(7)].map((_,i)=>ymd(addD(ws,i)));
+  $('agTitle').innerHTML=ref.toLocaleDateString('fr-FR',{month:'long'}).replace(/^./,c=>c.toUpperCase())+`<small>Semaine ${isoWeek(ws)}</small>`;
+  const strip=`<div class="mx-strip">${days.map((d,i)=>{const l=evs().filter(e=>e.date===d&&shown(e)),w=ZONES.some(z=>cellData(d,z,OFF).work),c=[...(w?['#8a97b3']:[]),...l.map(evColor)].slice(0,4);return `<button data-mxday="${d}" class="${d===AG.ref?'on':''} ${d===today?'today':''} ${OFF.has(d)?'off':''}" aria-label="${new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric'})}" aria-pressed="${d===AG.ref}"><small>${'LMMJVSD'[i]}</small><b>${new Date(d+'T12:00').getDate()}</b><i>${infosOn(d).length?'<u style="background:#fff"></u>':''}${c.map(x=>`<u style="background:${x}"></u>`).join('')}</i></button>`}).join('')}</div>`;
+  const day=d=>{const dt=new Date(d+'T12:00'),C=ZONES.map(z=>[z,cellData(d,z,OFF)]),full=C.filter(([,c])=>c.items.length||c.work),free=C.filter(([,c])=>!c.items.length&&!c.work);
+    return `<div class="mday ${d===today?'today':''} ${OFF.has(d)?'off':''}" data-wd="${d}"><div class="mdhd"><span class="dd">${dt.getDate()}</span><span class="dn">${dt.toLocaleDateString('fr-FR',{weekday:'long'})}${d===today?' · aujourd\'hui':''}</span>${offBtn(d,OFF)}</div>${infoChips(d)}${full.map(([z])=>`<div class="mz2"><div class="zl"><b>${z.l}</b><small>${z.s}</small></div>${cellHTML(d,z,OFF,today)}</div>`).join('')}
+     ${(l=>l.length?`<div class="tk mx-tt">${l.map(taskRow).join('')}</div>`:'')(open().filter(t=>t.due===d&&t.time))}
+     ${free.length?`<div class="mx-free"><span>${full.length?'Libre':'Journée libre'}</span>${free.map(([z])=>`<button data-addev="1" data-date="${d}" data-zone="${z.k}">+ ${z.l}</button>`).join('')}</div>`:''}</div>`};
+  $('agGrid').innerHTML=strip+`<div class="mlist">${day(AG.ref)}${day(ymd(addD(ref,1)))}</div>`};
+matchMedia('(max-width:760px)').addEventListener('change',()=>render());
+
+/* ===== Ordinateur : écrans élargis (> 760px) ===== */
+/* garde le champ actif et sa saisie quand l'écran se redessine */
+function dxKeep(root,fn){const a=document.activeElement;let k=null;if(a&&root.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))k={q:a.id?'#'+a.id:a.name?`[name="${a.name}"]`:a.dataset.pjedit?`[data-pjedit="${a.dataset.pjedit}"]`:null,v:a.value,s:a.selectionStart,e:a.selectionEnd};
+  fn();if(k&&k.q){const n=root.querySelector(k.q);if(n){n.value=k.v;n.focus({preventScroll:true});try{n.setSelectionRange(k.s,k.e)}catch(_){}}}}
+
+/* --- TODO --- */
+const DXL=[{k:'now',n:'Maintenant',g:['now']},{k:'d1',n:'Demain',g:['d1']},{k:'w1',n:'Cette semaine',g:['d2','w1']},{k:'w2',n:'Plus tard',g:['w2','m1']}];
+const DX={sel:null};
+function dxBoard(){const o=open().filter(t=>(F.cat==='all'||t.cat===F.cat)&&(!F.client||t.client===F.client)).sort(sortT);
+  $('board').innerHTML=DXL.map(l=>{const ts=o.filter(t=>l.g.includes(laneOf(t))),load=ts.reduce((a,t)=>a+(t.dur||0),0);
+    return `<section class="glass lane ${l.k==='now'?'now':''}" data-lane="${l.k}"><div class="lh"><h2>${l.n}</h2><span class="n">${ts.length}</span><span class="load">${load?fmtDur(load):''}</span></div>${ts.map(card).join('')||`<div class="empty">${l.k==='now'?'Rien d\'urgent. Profites-en ✦':'Rien de prévu'}</div>`}</section>`}).join('')}
+function dxPanel(){const el=$('dxPanel');if(!el)return;const t=DX.sel&&byId(DX.sel);if(!t||t.deleted||t.done||isMobile()){DX.sel=null;el.innerHTML='';$('v-todo').classList.remove('dx-open');return}
+  $('v-todo').classList.add('dx-open');const c=document.querySelector(`#board .card[data-id="${t.id}"]`);if(c)c.classList.add('sel');
+  dxKeep(el,()=>{el.innerHTML=`<div class="dp-h"><span>${dueLabel(t)[0]}</span><button class="ib" data-dx="close" aria-label="Fermer le détail">×</button></div>
+   <textarea name="title" rows="2" aria-label="Intitulé">${esc(t.title)}</textarea>
+   <label>Échéance<input type="date" name="due" value="${t.due}"></label><label>Heure<input type="time" name="time" value="${t.time||''}"></label>
+   <label>Durée<select name="dur"><option value="">Non estimée</option>${DU.concat(t.dur&&!DU.some(d=>d[0]===t.dur)?[[t.dur,fmtDur(t.dur)]]:[]).map(([m,l])=>`<option value="${m}" ${t.dur===m?'selected':''}>${l}</option>`).join('')}</select></label>
+   <label>Catégorie<select name="cat"><option value="">Aucune</option>${CATS.map(([k,l])=>`<option value="${k}" ${t.cat===k?'selected':''}>${l}</option>`).join('')}</select></label>
+   <label>Client<input name="client" list="dlClient" value="${esc(t.client||'')}" placeholder="Société"></label><label>Contact<input name="to" list="dlTo" value="${esc(t.to||'')}" placeholder="Nom"></label>
+   <textarea name="note" rows="3" placeholder="Notes" aria-label="Notes">${esc(t.note||'')}</textarea>
+   <button class="dp-ok" data-act="done" data-id="${t.id}">✓ Terminer</button>
+   <div class="dp-b"><button class="btn" data-act="snooze" data-id="${t.id}" data-n="1">+ 1 jour</button><button class="btn" data-act="snooze" data-id="${t.id}" data-n="7">+ 1 semaine</button><button class="btn" data-dx="star">${t.star?'★ Importante':'☆ Importante'}</button><button class="btn" data-act="edit" data-id="${t.id}">${t.rec?'🔁 '+esc(recShort(t.rec)):'🔁 Répéter'}</button></div>
+   <button class="dp-x" data-dx="del">Supprimer la tâche</button>`})}
+$('dxPanel').addEventListener('change',e=>{const t=DX.sel&&byId(DX.sel),n=e.target.name,v=e.target.value;if(!t||!n)return;
+  if(n==='title'){if(v.trim())touch(t,{title:v.trim()})}else if(n==='due'){if(v)touch(t,{due:v})}else if(n==='dur')touch(t,{dur:+v||null});else touch(t,{[n]:n==='note'?v:v.trim()||(n==='time'||n==='cat'?null:'')})});
+document.addEventListener('click',e=>{if(isMobile())return;const q=s=>e.target.closest(s);let x;
+  if(x=q('[data-dx]')){e.stopPropagation();const t=DX.sel&&byId(DX.sel),k=x.dataset.dx;if(k==='close'){DX.sel=null;vt(renderBoard)}else if(t&&k==='star')touch(t,{star:!t.star});else if(t&&k==='del'){touch(t,{deleted:true});toast('Supprimée',()=>touch(t,{deleted:false}))}return}
+  if((x=q('#board .card'))&&!q('button,a,input')){DX.sel=DX.sel===x.dataset.id?null:x.dataset.id;vt(renderBoard)}},true);
+/* déposer dans une colonne regroupée : ne rien changer si la tâche y est déjà */
+document.addEventListener('drop',e=>{if(isMobile()||!dragId)return;const l=e.target.closest('#board .lane');if(!l)return;const t=byId(dragId),g=DXL.find(x=>x.k===l.dataset.lane);if(t&&g&&g.g.includes(laneOf(t))){e.preventDefault();e.stopPropagation();dragId=null;document.querySelectorAll('.lane.drop').forEach(x=>x.classList.remove('drop'))}},true);
+
+/* --- Projets : liste et détail côte à côte --- */
+const _rP2=renderProjects;renderProjects=function(){const r=$('pjRoot');if(!r)return;if(isMobile()){_rP2();return}
+  dxKeep(r,()=>{let sel=PJ.id&&projs().find(p=>p.id===PJ.id&&pjStat(p)===PJ.filter);if(!sel)sel=projs().filter(p=>pjStat(p)===PJ.filter).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')||(b.updated||0)-(a.updated||0))[0];
+    PJ.id=null;_rP2();const L=r.innerHTML;if(!sel)return;PJ.id=sel.id;_rP2();const D=r.innerHTML;r.innerHTML=`<div class="dx-pj"><div class="dx-pl">${L}</div><div class="dx-pd">${D}</div></div>`;const c=r.querySelector(`.pj-card[data-pjopen="${sel.id}"]`);if(c)c.classList.add('sel')})};
+document.addEventListener('click',e=>{if(isMobile())return;const c=e.target.closest('.pj-card[data-pjopen]');if(!c||c.dataset.pjopen===PJ.id)return;const p=PJ.id&&byId(PJ.id);if(p&&!p.title&&!p.note&&!subsOf(p.id).length){p.deleted=true;p.updated=Date.now();persist()}},true);
+
+/* --- Sport : une seule semaine --- */
+function dxSport(){_rSW();const root=$('spWeek');if(!root)return;const mon=swMon();SW.ref=mon;const days=[...Array(7)].map((_,i)=>ymd(addD(new Date(mon+'T12:00'),i))),W=days.map(spItems),all=W.flat(),dn=all.filter(x=>x.done).length,ex=exSum(mon),f=d=>new Date(d+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+  root.querySelector('.sw-ttl').innerHTML=`<h2>Semaine ${isoWeek(new Date(mon+'T12:00'))}</h2><div class="sw-sub">${f(days[0])} – ${f(days[6])} · <b>${swCount(dn,all.length,ex)}</b></div>`;
+  root.querySelector('.sw-prog i').style.width=(all.length?dn/all.length*100:0)+'%';
+  days.forEach((d,i)=>{const box=root.querySelector(`[data-swday="${d}"] .sw-drop`);W[i].forEach(x=>{if(x.b){const el=box.querySelector(`[data-swid="${x.b.id}"]`);if(!el)return;if(x.done&&!x.b.ok){el.classList.add('ok');el.querySelector('.sw-ck').textContent='✓'}const c=el.querySelector('.sw-ck');c.removeAttribute('data-swck');c.dataset.mxck=x.key;if(x.t)el.querySelector('small').textContent=mxH(x.t)+(x.l!==SBL[x.b.b].l?' · '+x.l:'')}
+    else{const ph=box.querySelector('.sw-ph');if(ph)ph.remove();box.insertAdjacentHTML('beforeend',`<div class="sw-blk ev2 ${x.done?'ok':''}" style="--sc:${x.c}" data-editev="${esc(x.e.id)}"><button class="sw-ck" data-mxck="${esc(x.key)}" aria-label="${x.done?'Annuler':'Valider'}">${x.done?'✓':''}</button><span class="sw-ic">${x.i}</span><span class="sw-tx"><b>${esc(x.l)}</b><small>${x.t?mxH(x.t):'Agenda'}</small></span></div>`)}})});
+  spToday();renderSport()}
+
+/* --- Agenda : grille horaire + tâches à caser --- */
+const DG={h0:7,h1:22,px:44,drag:null};const ZT={matin:[420,540],matinee:[540,720],midi:[720,840],aprem:[840,1020],soir:[1080,1200]};
+function dxAgenda(){const g=$('agGrid'),fb=$('mxFilt');if(fb)fb.innerHTML='Filtres'+(AF.off.length?` <b>${AF.off.length}</b>`:'');mxApply();if(AG.mode!=='week'){g.classList.remove('dx-ag');return}g.classList.add('dx-ag');
+  const ws=wkStart(new Date(AG.ref+'T12:00')),days=[...Array(7)].map((_,i)=>ymd(addD(ws,i))),today=ymd(new Date()),OFF=offDays();
+  const span=o=>o.t?(s=>[s,s+Math.max(20,o.t.dur||30)])(toMin(o.t.time)):o.e.start?(s=>[s,Math.max(s+20,o.e.end?toMin(o.e.end):s+60)])(toMin(o.e.start)):ZT[o.e.zone]||ZT.soir;
+  const D=days.map(d=>[...evs().filter(e=>e.date===d&&shown(e)).map(e=>({e})),...open().filter(t=>t.due===d&&t.time).map(t=>({t}))].map(o=>({...o,r:span(o)})).sort((a,b)=>a.r[0]-b.r[0]||b.r[1]-a.r[1]));
+  const A=D.flat().map(o=>o.r);DG.h0=Math.min(7,...A.map(r=>Math.floor(r[0]/60)));DG.h1=Math.min(24,Math.max(21,...A.map(r=>Math.ceil(r[1]/60))));DG.px=Math.max(38,Math.min(56,Math.floor((innerHeight-250)/(DG.h1-DG.h0))));
+  const y=m=>(m/60-DG.h0)*DG.px,H=(DG.h1-DG.h0)*DG.px,hm=toMin(hmNow());
+  D.forEach(l=>{let grp=[],end=-1;const flush=()=>{const n=Math.max(1,...grp.map(o=>o.c+1));grp.forEach(o=>o.n=n);grp=[]};l.forEach(o=>{if(o.r[0]>=end){flush();end=-1}const used=grp.filter(x=>x.r[1]>o.r[0]).map(x=>x.c);let c=0;while(used.includes(c))c++;o.c=c;grp.push(o);end=Math.max(end,o.r[1])});flush()});
+  const blk=o=>{const st=`top:${y(o.r[0])}px;height:${Math.max(18,(o.r[1]-o.r[0])/60*DG.px-2)}px;left:calc(${o.c/o.n*100}% + 3px);width:calc(${100/o.n}% - 6px)`,sh=(o.r[1]-o.r[0])/60*DG.px<34;
+    return o.t?`<div class="dg-e task ${sh?'sh':''}" draggable="true" data-dgt="${o.t.id}" style="${st};--c:#ff8a3d" title="${esc(o.t.title)}"><button class="chk" data-act="done" data-id="${o.t.id}" title="Terminer"></button><span><b>${esc(o.t.title)}</b><small>${mxH(o.t.time)}</small></span></div>`
+      :`<div class="dg-e ${o.e.start?'':'zone'} ${sh?'sh':''}" draggable="true" tabindex="0" data-ev="${esc(o.e.id)}" data-dge="${esc(o.e.id)}" style="${st};--c:${evColor(o.e)}" title="${esc(evLabel(o.e))}"><span><b>${evIcon(o.e)} ${esc(evLabel(o.e))}</b><small>${o.e.start?mxH(o.e.start)+(o.e.end?' – '+mxH(o.e.end):''):ZONES.find(z=>z.k===o.e.zone).l}</small></span></div>`};
+  const lim=ymd(addD(new Date(),7)),tray=open().filter(t=>t.due<=lim&&(!t.time||t.due<today)).sort(sortT);
+  const sc=g.querySelector('.dg-tray .l'),st=sc?sc.scrollTop:0;
+  g.innerHTML=`<div class="dg"><div class="dg-h"><span></span>${days.map(d=>{const dt=new Date(d+'T12:00');return `<div class="dh ${d===today?'today':''} ${OFF.has(d)?'off':''}" data-wd="${d}"><div class="dt"><span class="dn">${dt.toLocaleDateString('fr-FR',{weekday:'short'})}</span><span class="dd">${dt.getDate()}</span></div>${offBtn(d,OFF)}${infoChips(d)}</div>`}).join('')}</div>
+   <div class="dg-b" style="height:${H}px;--px:${DG.px}px"><div class="dg-t">${[...Array(DG.h1-DG.h0)].map((_,i)=>`<span style="top:${i*DG.px}px">${DG.h0+i}h</span>`).join('')}</div>
+   ${days.map((d,i)=>`<div class="dg-c ${d===today?'today':''} ${OFF.has(d)?'off':''}" data-dgd="${d}">${ZONES.filter(z=>cellData(d,z,OFF).work).map(z=>`<div class="dg-w" style="top:${y(ZT[z.k][0])}px;height:${(ZT[z.k][1]-ZT[z.k][0])/60*DG.px-2}px">Travail</div>`).join('')}${D[i].map(blk).join('')}${d===today&&hm>=DG.h0*60&&hm<=DG.h1*60?`<div class="dg-n" style="top:${y(hm)}px"></div>`:''}</div>`).join('')}</div></div>
+   <aside class="dg-tray" data-dgtray="1"><h3>À caser</h3><p>Glisse une tâche sur un créneau.</p><div class="l">${tray.map(t=>`<div class="dg-k ${t.due<today?'late':''}" draggable="true" data-dgt="${t.id}" ${t.cat?`data-cat="${t.cat}"`:''}><b>${esc(t.title)}</b><small>${dueLabel(t)[0]}${t.dur?', '+fmtDur(t.dur):''}</small></div>`).join('')||'<p>Tout est casé 🎉</p>'}</div></aside>`;
+  const n=g.querySelector('.dg-tray .l');if(n)n.scrollTop=st}
+const dgAt=(c,Y)=>{const m=DG.h0*60+(Y-c.getBoundingClientRect().top)/DG.px*60;return Math.max(DG.h0*60,Math.min(DG.h1*60-15,Math.round(m/15)*15))};
+document.addEventListener('click',e=>{const c=e.target.closest('.dg-c');if(!c||e.target.closest('.dg-e'))return;const m=Math.floor((DG.h0*60+(e.clientY-c.getBoundingClientRect().top)/DG.px*60)/30)*30;openEv(null,{date:c.dataset.dgd,mode:'time',zone:zoneOf(fromMin(m))});const f=$('evForm');f.start.value=fromMin(m);f.end.value=fromMin(m+60)});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-dgt]');if(t&&!e.target.closest('button'))openEdit(byId(t.dataset.dgt))});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('.dg-e[data-ev]'))openEv(byId(e.target.dataset.ev))});
+document.addEventListener('dragstart',e=>{const x=e.target.closest&&e.target.closest('[data-dgt],[data-dge]');if(!x)return;const t=x.dataset.dgt&&byId(x.dataset.dgt),v=x.dataset.dge&&byId(x.dataset.dge),r=x.getBoundingClientRect(),g=!!x.closest('.dg-c');
+  DG.drag={t,v,off:g?e.clientY-r.top:0,len:t?t.dur||30:v.start?evDur(v)||60:60};x.classList.add('drag');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','dg')});
+document.addEventListener('dragover',e=>{if(!DG.drag)return;const c=e.target.closest('.dg-c'),tr=e.target.closest('.dg-tray');document.querySelectorAll('.dg-g').forEach(x=>x.parentElement!==c&&x.remove());if(tr&&DG.drag.t){e.preventDefault();return}if(!c)return;e.preventDefault();
+  let h=c.querySelector('.dg-g');if(!h){h=document.createElement('div');h.className='dg-g';c.append(h)}const m=dgAt(c,e.clientY-DG.drag.off);h.style.top=(m/60-DG.h0)*DG.px+'px';h.style.height=DG.drag.len/60*DG.px+'px';h.textContent=mxH(fromMin(m))});
+document.addEventListener('dragend',()=>{DG.drag=null;document.querySelectorAll('.dg-g').forEach(x=>x.remove());document.querySelectorAll('.dg-e.drag,.dg-k.drag').forEach(x=>x.classList.remove('drag'))});
+document.addEventListener('drop',e=>{const d=DG.drag;if(!d)return;const c=e.target.closest('.dg-c'),tr=e.target.closest('.dg-tray');if(!c&&!tr)return;e.preventDefault();DG.drag=null;document.querySelectorAll('.dg-g').forEach(x=>x.remove());
+  if(tr){if(d.t&&d.t.time){const o=d.t.time;touch(d.t,{time:null});toast('Tâche retirée de la grille',()=>touch(d.t,{time:o}))}return}
+  const s=fromMin(dgAt(c,e.clientY-d.off)),day=c.dataset.dgd;
+  if(d.t){const o={due:d.t.due,time:d.t.time||null};touch(d.t,{due:day,time:s});toast(`Casée à ${mxH(s)}`,()=>touch(d.t,o))}
+  else{const o={date:d.v.date,start:d.v.start||null,end:d.v.end||null,zone:d.v.zone};touch(d.v,{date:day,start:s,end:fromMin(toMin(s)+d.len),zone:zoneOf(s)});toast(`Déplacée à ${mxH(s)}`,()=>touch(d.v,o))}});
+
+/* --- Recherche ⌘K --- */
+const CK={i:0,r:[]};
+function ckOpen(){if(document.querySelector('dialog[open]'))return;$('ckQ').value='';CK.i=0;ckDraw();$('ckDlg').showModal();$('ckQ').focus()}
+function ckFind(q){const w=norm(q).split(/\s+/).filter(Boolean),hit=(...s)=>{const n=norm(s.filter(Boolean).join(' '));return w.every(x=>n.includes(x))},today=ymd(new Date()),fd=d=>new Date(d+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',...(d.slice(0,4)!==today.slice(0,4)?{year:'numeric'}:{})}),R=[];
+  const go=(k,fn)=>()=>{showTab(k);setTimeout(fn,60)};
+  alive().filter(t=>hit(t.title,t.client,t.to,t.note)).sort((a,b)=>(a.done?1:0)-(b.done?1:0)||a.due.localeCompare(b.due)).slice(0,6).forEach(t=>R.push({i:'✓',l:t.title,m:t.done?'Terminée':'Tâche, '+dueLabel(t)[0].toLowerCase(),f:t.done?()=>openEdit(t):go('todo',()=>{if(isMobile())openEdit(t);else{F.cat='all';F.client='';DX.sel=t.id;renderFilters();renderBoard()}})}));
+  evs().filter(e=>hit(evLabel(e))).sort((a,b)=>(a.date<today?1:0)-(b.date<today?1:0)||(a.date<today?b.date.localeCompare(a.date):a.date.localeCompare(b.date))).slice(0,5).forEach(e=>R.push({i:evIcon(e),l:evLabel(e),m:'Agenda, '+fd(e.date),f:go('agenda',()=>{AG.mode='week';AG.ref=e.date;renderAgenda();openEv(e)})}));
+  projs().filter(p=>hit(p.title,p.note)).slice(0,4).forEach(p=>R.push({i:'◆',l:p.title||'Projet sans nom',m:'Projet',f:go('projets',()=>{PJ.filter=pjStat(p);PJ.id=p.id;renderProjects()})}));
+  DB.tasks.filter(t=>t.kind==='sub'&&!t.deleted&&hit(t.title)).slice(0,4).forEach(t=>{const p=byId(t.pid);if(p&&!p.deleted)R.push({i:'◆',l:t.title,m:'Étape, '+(p.title||'projet'),f:go('projets',()=>{PJ.filter=pjStat(p);PJ.id=p.id;renderProjects()})})});
+  infos().filter(x=>hit(x.title)).slice(0,3).forEach(x=>R.push({i:'ℹ︎',l:x.title,m:'Info, '+fd(x.date),f:go('agenda',()=>{AG.mode='week';AG.ref=x.date;renderAgenda();openInfo(x)})}));return R}
+function ckDraw(){const q=$('ckQ').value.trim(),nav=TABS.map((k,i)=>({i:document.querySelector(`#tabs [data-tab="${k}"] .ti`).textContent,l:'Aller à '+document.querySelector(`#tabs [data-tab="${k}"] span:last-child`).textContent,k:i+1,f:()=>showTab(k)}));let h='';
+  const F1=q?ckFind(q):[],act=q?[{i:'＋',l:`Créer la tâche « ${q} »`,k:'⇧ ↵',f:()=>quickAdd(q,ymd(new Date()))},...nav.filter(n=>norm(n.l).includes(norm(q)))]:[...nav,{i:'＋',l:'Nouvelle activité',f:()=>openEv(null,{date:ymd(new Date())})},{i:'ℹ︎',l:'Nouvelle info',f:()=>openInfo(null)},{i:'◆',l:'Nouveau projet',f:()=>{showTab('projets');pjNew()}}];
+  CK.r=[...F1,...act];CK.i=Math.max(0,Math.min(CK.i,CK.r.length-1));const row=(x,i)=>`<button type="button" role="option" id="ck${i}" class="${i===CK.i?'on':''}" aria-selected="${i===CK.i}" data-ck="${i}"><span>${x.i}</span><b>${esc(x.l)}</b>${x.m?`<small>${esc(x.m)}</small>`:''}${x.k?`<kbd>${x.k}</kbd>`:''}</button>`;
+  if(F1.length)h+='<p>Trouvé</p>'+F1.map(row).join('');else if(q)h+='<p>Aucun résultat</p>';h+=`<p>${q?'Actions':'Raccourcis'}</p>`+act.map((x,i)=>row(x,i+F1.length)).join('');$('ckL').innerHTML=h;$('ckQ').setAttribute('aria-activedescendant','ck'+CK.i)}
+const ckRun=i=>{const x=CK.r[i];$('ckDlg').close();if(x)x.f()};
+$('ckQ').addEventListener('input',()=>{CK.i=0;ckDraw()});
+$('ckQ').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();CK.i=(CK.i+(e.key==='ArrowDown'?1:-1)+CK.r.length)%CK.r.length;ckDraw();const o=$('ck'+CK.i);if(o)o.scrollIntoView({block:'nearest'})}else if(e.key==='Enter'){e.preventDefault();const q=$('ckQ').value.trim();if(e.shiftKey&&q){$('ckDlg').close();quickAdd(q,ymd(new Date()))}else ckRun(CK.i)}});
+$('ckDlg').addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(b)ckRun(+b.dataset.ck);else if(e.target===$('ckDlg'))$('ckDlg').close()});
+$('ckBtn').onclick=ckOpen;$('ckBtn').querySelector('kbd').textContent=/Mac|iP/.test(navigator.platform)?'⌘ K':'Ctrl K';
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&!e.altKey&&e.key.toLowerCase()==='k'){e.preventDefault();ckOpen()}});
 
 /* ===== Démarrage ===== */
 /* Nettoyage : retire les tâches d'exemple jamais modifiées (une seule fois) */
@@ -2570,11 +2562,11 @@ if(!localStorage.getItem('focus.cleaned.v1')){
   let n=0;DB.tasks.forEach(t=>{if(/^(exemple-|demo-)/.test(String(t.id))&&!t.deleted&&(t.kind||EX.includes(t.title))){t.deleted=true;t.updated=Date.now();n++}});
   localStorage.setItem('focus.cleaned.v1','1');if(n)localStorage.setItem(KEY,JSON.stringify(DB));
 }
-if(matchMedia('(max-width:760px)').matches)$('composer').q.placeholder='Nouvelle tâche…  ex. « Appel Durand 48h »';
+if(matchMedia('(max-width:760px)').matches)$('composer').q.placeholder='Nouvelle tâche…';
 renderComposer();renderRecUI();render();aiBadge();showTab(TAB);if(document.fonts)document.fonts.ready.then(refreshLiquids);
 if(SYNC.url){setSync('busy','Synchro…');doSync()}
 {const add=new URLSearchParams(location.search).get('add');if(add){history.replaceState(null,'',location.pathname);setTimeout(()=>handleVoice(add),300)}}
-setInterval(()=>{render();if(SYNC.url&&!document.hidden)doSync()},60e3);
+setInterval(()=>{if(DG.drag||dragId||SWP)return;render();if(SYNC.url&&!document.hidden)doSync()},60e3);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();if(SYNC.url)doSync()}});
 </script>
 </body>
