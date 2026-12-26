@@ -891,8 +891,9 @@ dialog{background:rgba(14,15,18,.94)!important;border:1px solid rgba(255,255,255
 .md .mics{display:none}
 @media (max-width:640px){.md .mls,.md .msp{display:none}.md .mics{display:flex;flex-wrap:wrap;gap:2px;margin-top:auto}.md .mic{width:15px;height:15px;font-size:9px;border-radius:4px}.md .mwk{display:none}}
 .md{background:rgba(255,255,255,.03)}
-.md.mtop{border-top:2px solid rgba(255,255,255,.85)!important}
-.md.mleft{border-left:2px solid rgba(255,255,255,.85)!important}
+.md{position:relative;overflow:visible}
+.md.mtop::before{content:"";position:absolute;left:-4px;right:-4px;top:-5px;height:2px;border-radius:2px;background:rgba(255,255,255,.85);pointer-events:none}
+.md.mleft::after{content:"";position:absolute;top:-5px;bottom:-4px;left:-5px;width:2px;border-radius:2px;background:rgba(255,255,255,.85);pointer-events:none}
 .md.today{border:2px solid #ff7a2a!important;box-shadow:0 0 0 3px rgba(255,106,26,.22),0 0 24px rgba(255,106,26,.35)!important;background:rgba(255,106,26,.10)!important;opacity:1!important}
 .md.m1 .mdh b{color:#fff}
 .md .mmn{font-style:normal;font-family:var(--sans);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-left:5px;color:#fff}
@@ -1021,6 +1022,11 @@ dialog{background:rgba(14,15,18,.94)!important;border:1px solid rgba(255,255,255
 .md .mev.minf{background:rgba(255,255,255,.08);cursor:pointer}.md .mev.minf .mic,.md .mic.minf{background:rgba(255,255,255,.14);font-size:10px}
 .nh-inf{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 10px}.nh-inf .if{display:inline-block;font-size:13px;padding:5px 11px;border-radius:99px}
 .if-hint{color:var(--muted);font-size:13px;margin:-4px 0 12px}
+
+dialog .row>.field{min-width:0}
+dialog input[type=date],dialog input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;width:100%;max-width:100%;box-sizing:border-box;min-height:42px;text-align:left}
+dialog input::-webkit-date-and-time-value{text-align:left}
+@media (max-width:640px){#infoDlg .row{grid-template-columns:1fr!important}.md .mdh span{display:none}.md.mtop::before{left:-2px;right:-2px;top:-3.5px}.md.mleft::after{left:-3.5px;top:-3.5px;bottom:-2px}}
 </style>
 </head>
 <body>
