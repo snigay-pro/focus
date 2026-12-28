@@ -1811,8 +1811,8 @@ function showTab(k){
 /* ===== Agenda ===== */
 const EVT={travail:{l:'Travail',c:'#8a97b3',i:'💼'},sport:{l:'Sport',c:'#41d69a',i:'⚡'},deplacement:{l:'Déplacement pro',c:'#ffb547',i:'✈️'},transport:{l:'Transport',c:'#5ac8fa',i:'🚆'},sortie:{l:'Sortie',c:'#ff5fa2',i:'🍸'},perso:{l:'Activité perso',c:'#b18cff',i:'✦'}};
 const SPORTC='#41d69a';
-const SHADE={muscu:'#41d69a',running:'#22a877',etirement:'#8ff0c6',foot:'#137a56',autres:'#c4f7df'};
-const SPT={muscu:{l:'Muscu',i:'🏋️',c:SPORTC},running:{l:'Running',i:'🏃',c:SPORTC},etirement:{l:'Étirement',i:'🧘',c:SPORTC},foot:{l:'Foot',i:'⚽',c:SPORTC},autres:{l:'Autres',i:'⚡',c:SPORTC}};
+const SHADE={muscu:'#41d69a',running:'#22a877',etirement:'#8ff0c6',abdos:'#5fe0c0',foot:'#137a56',autres:'#c4f7df'};
+const SPT={muscu:{l:'Muscu',i:'🏋️',c:SPORTC},running:{l:'Running',i:'🏃',c:SPORTC},etirement:{l:'Étirement',i:'🧘',c:SPORTC},abdos:{l:'Abdos',i:'🔥',c:SPORTC},foot:{l:'Foot',i:'⚽',c:SPORTC},autres:{l:'Autres',i:'⚡',c:SPORTC}};
 const ZONES=[{k:'matin',l:'Matin',s:'avant 9h',from:'07:00'},{k:'matinee',l:'Matinée',s:'9h – 12h',from:'09:00'},{k:'midi',l:'Midi',s:'12h – 14h',from:'12:00'},{k:'aprem',l:'Après-midi',s:'14h – 17h',from:'14:00'},{k:'soir',l:'Soirée',s:'après 17h',from:'18:00'}];
 const WORKZ={matinee:'9h–12h',aprem:'14h–17h'};
 const wkStart=d=>{const x=sod(d);return addD(x,-((x.getDay()+6)%7))};
@@ -2175,13 +2175,13 @@ function setName(v){v=v.trim().slice(0,30);const p=DB.tasks.find(t=>t.id==='pref
 let nhEditing=false;
 
 /* ===== Barre de saisie libre ===== */
-const SPRE=/\b(sport|s[ée]ance|muscu(?:lation)?|salle|running|course à pied|courir|footing|jogging|[ée]tirements?|stretching|yoga|foot(?:ball)?|five|natation|piscine|v[ée]lo)\b/i;
+const SPRE=/\b(sport|s[ée]ance|muscu(?:lation)?|salle|running|course à pied|courir|footing|jogging|[ée]tirements?|stretching|yoga|abdos?|abdominaux|gainage|foot(?:ball)?|five|natation|piscine|v[ée]lo)\b/i;
 function nhItems(s){const out=[];s.split(/\s*(?:[,;\n]|\bpuis\b)\s*/i).map(x=>x.trim()).filter(Boolean).forEach(seg=>{
     const p=parseQuick(seg);if(!p.title&&out.length){const last=out.pop();seg=last.seg+' '+seg;out.push(nhItem(seg));return}if(p.title)out.push(nhItem(seg))});return out}
 function nhItem(seg){const p=parseQuick(seg),today=ymd(new Date());
   const date=p.date||(p.hz&&p.hz!=='date'?ymd(addD(new Date(),p.hz==='d0'?0:HZ.find(h=>h[0]===p.hz)[2])):today);
   const sp=SPRE.test(seg);let sport=null,title=p.title;
-  if(sp){sport=/muscu|salle/i.test(seg)?'muscu':/running|course|courir|footing|jogging/i.test(seg)?'running':/[ée]tirement|stretching|yoga/i.test(seg)?'etirement':/foot|five/i.test(seg)?'foot':'autres';
+  if(sp){sport=/muscu|salle/i.test(seg)?'muscu':/running|course|courir|footing|jogging/i.test(seg)?'running':/[ée]tirement|stretching|yoga/i.test(seg)?'etirement':/\babdos?\b|abdominaux|gainage/i.test(seg)?'abdos':/foot|five/i.test(seg)?'foot':'autres';
     const rest=title.replace(/\b(sport|s[ée]ance(?: de)?|faire(?: du| de la)?|aller (?:à la|au))\b/gi,'').replace(/\s+/g,' ').trim();
     title=rest?rest.charAt(0).toUpperCase()+rest.slice(1):(sport==='autres'?'Sport':'')}
   return {seg,p,sp,sport,date,time:p.time||null,title}}
@@ -2318,8 +2318,9 @@ document.addEventListener('paste',e=>{if(e.target.id!=='pjAddQ')return;const t=(
 /* ===== Semaine sport (blocs glisser-déposer) ===== */
 const SBL={push:{l:'Push',d:'Pectoraux, épaules, triceps',s:'muscu',i:'🏋️'},pull:{l:'Pull',d:'Dos, biceps, arrière d\'épaules',s:'muscu',i:'🏋️'},legs:{l:'Legs',d:'Quadriceps, ischios, fessiers, mollets',s:'muscu',i:'🦵'},
   full:{l:'Full body',d:'Renforcement global',s:'muscu',i:'💪'},foot:{l:'Foot à 5',d:'Cardio intermittent, explosivité',s:'foot',i:'⚽'},run:{l:'Running',d:'Endurance ou séance qualitative',s:'running',i:'🏃'},
-  mob:{l:'Récupération',d:'20 min de mobilité',s:'etirement',i:'🧘'},etir:{l:'Étirements',d:'20 min, en plus de la séance',s:'etirement',i:'🤸',add:true}};
-const SWC={muscu:'#41d69a',running:'#5bb8ff',foot:'#f7c948',etirement:'#b68cff'};const swc=B=>SWC[B.s]||'#41d69a';
+  mob:{l:'Récupération',d:'20 min de mobilité',s:'etirement',i:'🧘'},etir:{l:'Étirements',d:'20 min, en plus de la séance',s:'etirement',i:'🤸',add:true},
+  abdos:{l:'Abdos',d:'10 min, en plus de la séance',s:'abdos',i:'🔥',add:true}};
+const SWC={muscu:'#41d69a',running:'#5bb8ff',foot:'#f7c948',etirement:'#b68cff',abdos:'#ff7d9c'};const swc=B=>SWC[B.s]||'#41d69a';
 const SW_DEF={0:['push'],1:['foot'],2:['pull','etir'],3:['legs'],4:['mob','etir'],5:['full'],6:['run']};
 const SWK={ref:null,arm:null};
 const swMon=()=>ymd(wkStart(new Date((SWK.ref||ymd(new Date()))+'T12:00')));
