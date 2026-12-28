@@ -1110,6 +1110,7 @@ kbd{font:600 12px var(--sans);padding:3px 7px;border-radius:7px;background:rgba(
  .dg-tray{border-left:1px solid rgba(255,255,255,.09);padding-left:14px;display:flex;flex-direction:column;min-width:0}.dg-tray h3{margin:4px 0 2px;font-size:17px}.dg-tray p{margin:0 0 10px;color:var(--muted);font-size:13.5px}.dg-tray .l{overflow:auto;flex:1 1 0;min-height:200px;display:flex;flex-direction:column;gap:8px;padding:2px}.dg-k{border:1px solid rgba(255,255,255,.1);border-left:3px solid #8f88a0;border-radius:12px;background:rgba(255,255,255,.045);padding:9px 11px;cursor:grab}.dg-k:hover{background:rgba(255,255,255,.08)}.dg-k[data-cat=client]{border-left-color:var(--cli)}.dg-k[data-cat=interne]{border-left-color:var(--int)}.dg-k[data-cat=perso]{border-left-color:var(--per)}.dg-k b{display:block;font-size:14px;font-weight:600;line-height:1.3}.dg-k small{color:var(--muted);font-size:12.5px}.dg-k.late small{color:#ff8d83}
 }
 @media (min-width:761px) and (max-width:1199px){#v-focus:not([hidden]){grid-template-columns:minmax(0,1.2fr) minmax(280px,1fr)}#v-todo:not([hidden]){grid-template-columns:minmax(0,1fr) 290px}#v-todo.dx-open .board{grid-template-columns:repeat(2,minmax(0,1fr))!important}.lane{min-height:180px}#agGrid.dx-ag{grid-template-columns:minmax(0,1fr) 190px}.dx-pj{grid-template-columns:260px minmax(0,1fr)}}
+.ical{margin:16px 0;padding:14px 16px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.03)}.ical p,.ical li{color:var(--muted);font-size:13.5px;line-height:1.5;margin:6px 0 10px}.ical ol{padding-left:20px;margin:0}.ical .btn,.ical .go{min-height:44px}.ical li a{color:#ffb37a}.ical-b{display:flex;flex-wrap:wrap;gap:8px}.ical-b a{display:inline-flex;align-items:center;padding:0 18px;text-decoration:none;color:#fff}
 </style>
 </head>
 <body>
@@ -1250,6 +1251,7 @@ kbd{font:600 12px var(--sans);padding:3px 7px;border-radius:7px;background:rgba(
   <div class="field"><label>Clé API Claude <span style="text-transform:none;letter-spacing:0">(facultatif : résumé intelligent hors de l'app Claude)</span></label><input name="apikey" type="password" autocomplete="off" placeholder="sk-ant-..."></div>
   <div class="field"><label>URL de l'application Web</label><input name="url" placeholder="https://script.google.com/macros/s/…/exec"></div>
   <div class="field"><label>Mot de passe</label><input name="token" type="password" autocomplete="off"></div>
+  <div class="ical"><b>📅 Agenda de l'iPhone</b><p>Affiche tes activités, infos et congés dans l'app Calendrier, sauf Travail et Sport. Les changements suivent automatiquement.</p><button type="button" class="btn" id="icalBtn">Connecter à mon iPhone</button><div id="icalOut" aria-live="polite"></div></div>
   <div class="dacts"><button class="btn" value="export">Exporter (sauvegarde)</button><span class="sp"></span><button class="btn" value="cancel">Fermer</button><button class="go" value="save">Enregistrer</button></div>
 </form></dialog>
 
@@ -1680,10 +1682,11 @@ document.addEventListener('keydown',e=>{if(e.key==='m'&&!/INPUT|TEXTAREA|SELECT/
 const GS=`// Focus — synchronisation de la TODO (Google Apps Script)
 const TOKEN = 'change-moi';
 const KEEP = 45 * 864e5;
-function doGet(e){ return handle({ t: e.parameter.t, tasks: [] }); }
+function doGet(e){ return e.parameter.cal ? calendrier(e.parameter.cal) : handle({ t: e.parameter.t, tasks: [] }); }
 function doPost(e){ return handle(JSON.parse(e.postData.contents)); }
 function handle(body){
   if (body.t !== TOKEN) return out({ error: 'Mot de passe incorrect' });
+  if (body.cal) return out({ cal: cle() });
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
     const f = file(), cur = JSON.parse(f.getBlob().getDataAsString() || '{"tasks":[]}');
@@ -1701,7 +1704,62 @@ function file(){
   const it = DriveApp.getFilesByName('focus-todo.json');
   return it.hasNext() ? it.next() : DriveApp.createFile('focus-todo.json', '{"tasks":[]}');
 }
-function out(o){ return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }`;
+function out(o){ return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+
+// Agenda iPhone : lien d'abonnement en lecture seule, sans « Travail » ni « Sport »
+const HORS = ['travail', 'sport'];
+const NOMS = { deplacement: 'Déplacement pro', transport: 'Transport', sortie: 'Sortie', perso: 'Activité perso' };
+const BLOCS = { matin: ['07:00','09:00'], matinee: ['09:00','12:00'], midi: ['12:00','14:00'], aprem: ['14:00','17:00'], soir: ['18:00','20:00'] };
+function cle(){
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, TOKEN + '|' + file().getId())
+    .map(function(b){ return ('0' + (b & 255).toString(16)).slice(-2); }).join('').slice(0, 40);
+}
+function calendrier(k){
+  if (k !== cle()) return ContentService.createTextOutput('Lien invalide');
+  const tasks = JSON.parse(file().getBlob().getDataAsString() || '{"tasks":[]}').tasks || [];
+  return ContentService.createTextOutput(ics(tasks, new Date())).setMimeType(ContentService.MimeType.ICAL);
+}
+function ics(tasks, now){
+  const jour = function(d, n){ const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+  const nu = function(d){ return d.replace(/-/g, ''); };
+  const txt = function(v){ return String(v).replace(/[\\\\;,]/g, function(c){ return '\\\\' + c; }).replace(/\\s+/g, ' ').trim(); };
+  const stamp = function(ms){ return new Date(ms).toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z'; };
+  const min = jour(now.toISOString().slice(0, 10), -30);
+  const L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Focus//Agenda//FR','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Focus','X-WR-TIMEZONE:Europe/Paris','REFRESH-INTERVAL;VALUE=DURATION:PT1H','X-PUBLISHED-TTL:PT1H',
+    'BEGIN:VTIMEZONE','TZID:Europe/Paris','BEGIN:DAYLIGHT','DTSTART:19700329T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU','TZOFFSETFROM:+0100','TZOFFSETTO:+0200','TZNAME:CEST','END:DAYLIGHT',
+    'BEGIN:STANDARD','DTSTART:19701025T030000','RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU','TZOFFSETFROM:+0200','TZOFFSETTO:+0100','TZNAME:CET','END:STANDARD','END:VTIMEZONE'];
+  const ajoute = function(t, titre, debut, fin, libre){
+    L.push('BEGIN:VEVENT', 'UID:' + String(t.id).replace(/[^\\w-]/g, '') + '@focus', 'DTSTAMP:' + stamp(t.updated || now.getTime()), 'SUMMARY:' + txt(titre), debut, fin);
+    if (libre) L.push('TRANSP:TRANSPARENT');
+    L.push('END:VEVENT'); };
+  const entier = function(t, titre, fin, libre){ ajoute(t, titre, 'DTSTART;VALUE=DATE:' + nu(t.date), 'DTEND;VALUE=DATE:' + nu(jour(fin, 1)), libre); };
+  tasks.forEach(function(t){
+    if (t.deleted || !t.date || (t.end && t.kind === 'info' ? t.end : t.date) < min) return;
+    if (t.kind === 'info') return entier(t, t.title, t.end && t.end > t.date ? t.end : t.date, true);
+    if (t.kind === 'off') return entier(t, 'Congés', t.date, true);
+    if (t.kind !== 'event' || HORS.indexOf(t.type) >= 0) return;
+    const b = BLOCS[t.zone] || BLOCS.soir, de = t.start || b[0];
+    let a = t.start ? t.end : b[1], j = t.date;
+    if (!a){ const h = +de.slice(0, 2) + 1; a = h > 23 ? '23:59' : ('0' + h).slice(-2) + de.slice(2); }
+    if (a <= de) j = jour(t.date, 1);
+    const h = function(d, x){ return ';TZID=Europe/Paris:' + nu(d) + 'T' + x.replace(':', '') + '00'; };
+    ajoute(t, t.title || NOMS[t.type] || 'Activité', 'DTSTART' + h(t.date, de), 'DTEND' + h(j, a));
+  });
+  L.push('END:VCALENDAR');
+  return L.map(function(l){ const c = Array.from(l), r = []; while (c.length) r.push(c.splice(0, r.length ? 36 : 37).join('')); return l.length > 70 ? r.join('\\r\\n ') : l; }).join('\\r\\n') + '\\r\\n';
+}`;
+/* copie du script avec le mot de passe déjà rempli : il reste sur l'appareil */
+const gsMine=()=>GS.replace("const TOKEN = 'change-moi';",()=>'const TOKEN = '+(SYNC.token?JSON.stringify(SYNC.token):"'change-moi'")+';');
+async function icalLink(){const b=$('icalBtn'),o=$('icalOut');if(!SYNC.url){o.innerHTML='<p>Active d\'abord la synchronisation ci-dessus.</p>';return}
+  b.disabled=true;o.innerHTML='<p>Vérification…</p>';
+  try{const r=await fetch(SYNC.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t:SYNC.token,cal:1,tasks:[]})}),j=await r.json();if(j.error)throw new Error(j.error);
+    if(!j.cal){o.innerHTML='<p>Ton script Google est encore l\'ancienne version. Copie la nouvelle, puis redéploie-la.</p><ol><li>Touche « Copier mon script » et colle-le dans ton projet sur <a href="https://script.google.com" target="_blank" rel="noopener">script.google.com</a>, à la place de tout l\'ancien. Enregistre.</li><li><b>Déployer</b>, <b>Gérer les déploiements</b>, puis le crayon.</li><li>Version : <b>Nouvelle version</b>, puis <b>Déployer</b>. L\'adresse ne change pas.</li><li>Reviens ici et touche à nouveau le bouton.</li></ol><button type="button" class="btn" id="icalCopy">Copier mon script</button>';
+      $('icalCopy').onclick=async()=>{try{await navigator.clipboard.writeText(gsMine());toast('Script copié, mot de passe compris')}catch(e){toast('Copie impossible sur cet appareil')}};return}
+    const u=SYNC.url.split('?')[0]+'?cal='+encodeURIComponent(j.cal);
+    o.innerHTML=`<p>Sur ton iPhone, touche le bouton orange, puis « S'abonner ».</p><div class="ical-b"><a class="go" href="${esc(u.replace(/^https?:/,'webcal:'))}">Ajouter à mon agenda</a><button type="button" class="btn" id="icalUrl">Copier le lien</button></div><p>Garde ce lien pour toi : il donne accès à ces rendez-vous.</p>`;
+    $('icalUrl').onclick=async()=>{try{await navigator.clipboard.writeText(u);toast('Lien copié')}catch(e){toast('Copie impossible sur cet appareil')}}
+  }catch(e){o.innerHTML=`<p>Impossible de joindre ton script : ${esc(e.message)}</p>`}finally{b.disabled=false}}
+document.addEventListener('click',e=>{if(e.target.closest('#icalBtn'))icalLink()});
 let pushT=null,syncing=false,again=false;
 function setSync(state,msg){const s=$('sync');s.className='sync '+state;s.querySelector('span').textContent=msg;s.title=msg}
 function schedulePush(){if(!SYNC.url)return;clearTimeout(pushT);pushT=setTimeout(doSync,700)}
