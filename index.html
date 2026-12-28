@@ -1111,6 +1111,20 @@ kbd{font:600 12px var(--sans);padding:3px 7px;border-radius:7px;background:rgba(
 }
 @media (min-width:761px) and (max-width:1199px){#v-focus:not([hidden]){grid-template-columns:minmax(0,1.2fr) minmax(280px,1fr)}#v-todo:not([hidden]){grid-template-columns:minmax(0,1fr) 290px}#v-todo.dx-open .board{grid-template-columns:repeat(2,minmax(0,1fr))!important}.lane{min-height:180px}#agGrid.dx-ag{grid-template-columns:minmax(0,1fr) 190px}.dx-pj{grid-template-columns:260px minmax(0,1fr)}}
 .ical{margin:16px 0;padding:14px 16px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.03)}.ical p,.ical li{color:var(--muted);font-size:13.5px;line-height:1.5;margin:6px 0 10px}.ical ol{padding-left:20px;margin:0}.ical .btn,.ical .go{min-height:44px}.ical li a{color:#ffb37a}.ical-b{display:flex;flex-wrap:wrap;gap:8px}.ical-b a{display:inline-flex;align-items:center;padding:0 18px;text-decoration:none;color:#fff}
+
+/* ===== Congés : menu et demi-journée ===== */
+.offmenu{position:fixed;z-index:90;min-width:232px;padding:5px;border-radius:16px;background:rgba(30,33,41,.97);border:1px solid rgba(255,255,255,.17);box-shadow:0 18px 44px rgba(0,0,0,.55);animation:offIn .2s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes offIn{from{opacity:0;transform:translateY(-6px) scale(.96)}}
+.offmenu button{display:flex;justify-content:space-between;align-items:center;gap:18px;width:100%;min-height:44px;padding:0 13px;border:0;border-radius:11px;background:none;color:var(--ink);font:500 15px var(--sans);text-align:left;cursor:pointer}
+.offmenu button:hover,.offmenu button:focus-visible{background:rgba(255,255,255,.09);outline:none}.offmenu small{font-size:13px;color:var(--muted);font-weight:400}
+.offmenu .on{background:rgba(247,210,106,.16);color:var(--offc)}.offmenu .on small{color:inherit}.offmenu .rm{color:var(--red)}
+.md.half{background:linear-gradient(135deg,transparent 50%,rgba(247,210,106,.26) 50.4%),rgba(255,255,255,.02)!important;border-color:rgba(247,210,106,.42)!important}.md.half.out{opacity:.5}
+.dg-h .half .offbtn{opacity:1}.dh.half:not(.today) .dd{color:var(--offc)}
+.mx-strip button.half:not(.on){background:linear-gradient(135deg,transparent 50%,rgba(247,210,106,.22) 50.4%)}
+.ev.offc{--ec:#f7d26a;cursor:default}
+.dg-o{position:absolute;left:0;right:0;bottom:0;pointer-events:none;padding:5px 11px;font-size:12.5px;color:#f7d98a;background:repeating-linear-gradient(135deg,rgba(247,210,106,.16) 0 8px,rgba(247,210,106,.07) 8px 16px)}
+.ical-up{margin-top:10px}.ical-up summary{cursor:pointer;min-height:36px}
+@media (prefers-reduced-motion:reduce){.offmenu{animation:none}}
 </style>
 </head>
 <body>
@@ -1686,7 +1700,7 @@ function doGet(e){ return e.parameter.cal ? calendrier(e.parameter.cal) : handle
 function doPost(e){ return handle(JSON.parse(e.postData.contents)); }
 function handle(body){
   if (body.t !== TOKEN) return out({ error: 'Mot de passe incorrect' });
-  if (body.cal) return out({ cal: cle() });
+  if (body.cal) return out({ cal: cle(), v: 2 });
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
     const f = file(), cur = JSON.parse(f.getBlob().getDataAsString() || '{"tasks":[]}');
@@ -1736,6 +1750,7 @@ function ics(tasks, now){
   tasks.forEach(function(t){
     if (t.deleted || !t.date || (t.end && t.kind === 'info' ? t.end : t.date) < min) return;
     if (t.kind === 'info') return entier(t, t.title, t.end && t.end > t.date ? t.end : t.date, true);
+    if (t.kind === 'off' && t.half) return ajoute(t, 'Congés', 'DTSTART;TZID=Europe/Paris:' + nu(t.date) + 'T140000', 'DTEND;TZID=Europe/Paris:' + nu(t.date) + 'T190000', true);
     if (t.kind === 'off') return entier(t, 'Congés', t.date, true);
     if (t.kind !== 'event' || HORS.indexOf(t.type) >= 0) return;
     const b = BLOCS[t.zone] || BLOCS.soir, de = t.start || b[0];
@@ -1753,10 +1768,10 @@ const gsMine=()=>GS.replace("const TOKEN = 'change-moi';",()=>'const TOKEN = '+(
 async function icalLink(){const b=$('icalBtn'),o=$('icalOut');if(!SYNC.url){o.innerHTML='<p>Active d\'abord la synchronisation ci-dessus.</p>';return}
   b.disabled=true;o.innerHTML='<p>Vérification…</p>';
   try{const r=await fetch(SYNC.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t:SYNC.token,cal:1,tasks:[]})}),j=await r.json();if(j.error)throw new Error(j.error);
-    if(!j.cal){o.innerHTML='<p>Ton script Google est encore l\'ancienne version. Copie la nouvelle, puis redéploie-la.</p><ol><li>Touche « Copier mon script » et colle-le dans ton projet sur <a href="https://script.google.com" target="_blank" rel="noopener">script.google.com</a>, à la place de tout l\'ancien. Enregistre.</li><li><b>Déployer</b>, <b>Gérer les déploiements</b>, puis le crayon.</li><li>Version : <b>Nouvelle version</b>, puis <b>Déployer</b>. L\'adresse ne change pas.</li><li>Reviens ici et touche à nouveau le bouton.</li></ol><button type="button" class="btn" id="icalCopy">Copier mon script</button>';
-      $('icalCopy').onclick=async()=>{try{await navigator.clipboard.writeText(gsMine());toast('Script copié, mot de passe compris')}catch(e){toast('Copie impossible sur cet appareil')}};return}
+    const steps='<ol><li>Touche « Copier mon script » et colle-le dans ton projet sur <a href="https://script.google.com" target="_blank" rel="noopener">script.google.com</a>, à la place de tout l\'ancien. Enregistre.</li><li><b>Déployer</b>, <b>Gérer les déploiements</b>, puis le crayon.</li><li>Version : <b>Nouvelle version</b>, puis <b>Déployer</b>. L\'adresse ne change pas.</li><li>Reviens ici et touche à nouveau le bouton.</li></ol><button type="button" class="btn" id="icalCopy">Copier mon script</button>',copy=()=>{$('icalCopy').onclick=async()=>{try{await navigator.clipboard.writeText(gsMine());toast('Script copié, mot de passe compris')}catch(e){toast('Copie impossible sur cet appareil')}}};
+    if(!j.cal){o.innerHTML='<p>Ton script Google est encore l\'ancienne version. Copie la nouvelle, puis redéploie-la.</p>'+steps;copy();return}
     const u=SYNC.url.split('?')[0]+'?cal='+encodeURIComponent(j.cal);
-    o.innerHTML=`<p>Sur ton iPhone, touche le bouton orange, puis « S'abonner ».</p><div class="ical-b"><a class="go" href="${esc(u.replace(/^https?:/,'webcal:'))}">Ajouter à mon agenda</a><button type="button" class="btn" id="icalUrl">Copier le lien</button></div><p>Garde ce lien pour toi : il donne accès à ces rendez-vous.</p>`;
+    o.innerHTML=`<p>Sur ton iPhone, touche le bouton orange, puis « S'abonner ».</p><div class="ical-b"><a class="go" href="${esc(u.replace(/^https?:/,'webcal:'))}">Ajouter à mon agenda</a><button type="button" class="btn" id="icalUrl">Copier le lien</button></div><p>Garde ce lien pour toi : il donne accès à ces rendez-vous.</p>${j.v>=2?'':`<details class="ical-up"><summary>Mettre à jour le script pour les demi-journées de congés</summary>${steps}</details>`}`;if(!(j.v>=2))copy();
     $('icalUrl').onclick=async()=>{try{await navigator.clipboard.writeText(u);toast('Lien copié')}catch(e){toast('Copie impossible sur cet appareil')}}
   }catch(e){o.innerHTML=`<p>Impossible de joindre ton script : ${esc(e.message)}</p>`}finally{b.disabled=false}}
 document.addEventListener('click',e=>{if(e.target.closest('#icalBtn'))icalLink()});
@@ -1817,7 +1832,9 @@ const ZONES=[{k:'matin',l:'Matin',s:'avant 9h',from:'07:00'},{k:'matinee',l:'Mat
 const WORKZ={matinee:'9h–12h',aprem:'14h–17h'};
 const wkStart=d=>{const x=sod(d);return addD(x,-((x.getDay()+6)%7))};
 const evs=()=>DB.tasks.filter(x=>x.kind==='event'&&!x.deleted);
-const offDays=()=>new Set(DB.tasks.filter(x=>x.kind==='off'&&!x.deleted).map(x=>x.date));
+/* congés : journée entière, ou après-midi (half) à partir de 14h */
+const offDays=()=>{const l=DB.tasks.filter(x=>x.kind==='off'&&!x.deleted),S=new Set(l.filter(x=>!x.half).map(x=>x.date));S.half=new Set(l.filter(x=>x.half).map(x=>x.date));return S};
+const offCls=(d,OFF)=>OFF.has(d)?'off':OFF.half.has(d)?'half':'',offAt=(d,z,OFF)=>OFF.has(d)||(OFF.half.has(d)&&(z.k==='aprem'||z.k==='soir'));
 const toMin=s=>+s.slice(0,2)*60+ +s.slice(3,5);
 const fromMin=m=>{m=Math.max(0,Math.min(1439,m));return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const ZR={matin:[0,540],matinee:[540,720],midi:[720,840],aprem:[840,1020],soir:[1020,1440]};
@@ -1836,14 +1853,15 @@ const isMobile=()=>matchMedia('(max-width:760px)').matches;
 function cellData(d,z,OFF){
   const all=evs().filter(e=>e.date===d&&inZone(e,z.k)).sort((a,b)=>(a.start?1:0)-(b.start?1:0)||(a.start||'').localeCompare(b.start||''));
   const items=all.filter(shown);
-  const work=!!WORKZ[z.k]&&isWeekday(d)&&!OFF.has(d)&&!AF.off.includes('t:travail')&&!all.some(e=>!e.start||(toMin(e.start)<=ZR[z.k][0]&&toMin(e.end||e.start)>=Math.min(ZR[z.k][1],z.k==='soir'?1140:ZR[z.k][1])));
+  const work=!!WORKZ[z.k]&&isWeekday(d)&&!offAt(d,z,OFF)&&!AF.off.includes('t:travail')&&!all.some(e=>!e.start||(toMin(e.start)<=ZR[z.k][0]&&toMin(e.end||e.start)>=Math.min(ZR[z.k][1],z.k==='soir'?1140:ZR[z.k][1])));
   return {items,work};
 }
 function evChip(e,cont){return `<div class="ev ${e.start?'':'full'} ${cont?'cont':''}" draggable="true" data-ev="${esc(e.id)}" style="--ec:${evColor(e)};${cont?'':`view-transition-name:${vtn(e.id)}`}" title="${esc(evLabel(e))}${e.start?' · '+e.start+(e.end?'–'+e.end:''):''}"><span class="ei">${evIcon(e)}</span><span class="et">${cont?'↳ ':''}${esc(evLabel(e))}</span>${e.start?`<span class="eh">${e.start}${e.end?' – '+e.end:''}</span>`:''}</div>`}
 const workChip=z=>`<div class="ev work full" style="--ec:${EVT.travail.c}" title="Travail (automatique)"><span class="ei">💼</span><span class="et">Travail</span><span class="eh">${WORKZ[z.k]}</span></div>`;
+const offChip=(d,z,OFF)=>OFF.half.has(d)&&z.k==='aprem'?'<div class="ev full offc"><span class="ei">🏖</span><span class="et">Congés</span><span class="eh">dès 14h</span></div>':'';
 function cellHTML(d,z,OFF,today){const {items,work}=cellData(d,z,OFF);
-  return `<div class="cell ${OFF.has(d)?'off':''} ${d===today?'today':''}" data-date="${d}" data-zone="${z.k}">${work?workChip(z):''}${items.map(e=>evChip(e,e.zone!==z.k)).join('')}<button class="cadd" data-addev="1" data-date="${d}" data-zone="${z.k}" title="Ajouter une activité">+</button></div>`}
-function offBtn(d,OFF){const on=OFF.has(d);return `<button class="offbtn ${on?'on':''}" data-off="${d}" title="${on?'Retirer les congés':'Marquer ce jour en congés'}">🏖 ${on?'En congés':'Congés'}</button>`}
+  return `<div class="cell ${offAt(d,z,OFF)?'off':''} ${d===today?'today':''}" data-date="${d}" data-zone="${z.k}">${work?workChip(z):''}${offChip(d,z,OFF)}${items.map(e=>evChip(e,e.zone!==z.k)).join('')}<button class="cadd" data-addev="1" data-date="${d}" data-zone="${z.k}" title="Ajouter une activité">+</button></div>`}
+function offBtn(d,OFF){const c=offCls(d,OFF);return `<button class="offbtn ${c?'on':''} ${c==='half'?'hf':''}" data-off="${d}" aria-haspopup="menu" title="${c?'Modifier les congés':'Ajouter des congés'}">🏖 ${c==='off'?'En congés':c?'Dès 14h':'Congés'}</button>`}
 function renderAgenda(){
   if(!$('agGrid'))return;
   const ref=new Date(AG.ref+'T12:00'),today=ymd(new Date()),OFF=offDays();
@@ -1855,9 +1873,9 @@ function renderAgenda(){
     const ws=wkStart(ref),days=[...Array(7)].map((_,i)=>ymd(addD(ws,i))),we=addD(ws,6);
     $('agTitle').innerHTML=`Semaine ${isoWeek(ws)}<small>${ws.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})} – ${we.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'})}</small>`;
     if(isMobile()){
-      h='<div class="mlist">'+days.map(d=>{const dt=new Date(d+'T12:00');return `<div class="mday ${d===today?'today':''} ${OFF.has(d)?'off':''}" data-wd="${d}"><div class="mdhd"><span class="dd">${dt.getDate()}</span><span class="dn">${dt.toLocaleDateString('fr-FR',{weekday:'long'})}${d===today?' · aujourd\'hui':''}</span>${offBtn(d,OFF)}</div>${infoChips(d)}${ZONES.map(z=>`<div class="mz2"><div class="zl"><b>${z.l}</b><small>${z.s}</small></div>${cellHTML(d,z,OFF,today)}</div>`).join('')}</div>`}).join('')+'</div>';
+      h='<div class="mlist">'+days.map(d=>{const dt=new Date(d+'T12:00');return `<div class="mday ${d===today?'today':''} ${offCls(d,OFF)}" data-wd="${d}"><div class="mdhd"><span class="dd">${dt.getDate()}</span><span class="dn">${dt.toLocaleDateString('fr-FR',{weekday:'long'})}${d===today?' · aujourd\'hui':''}</span>${offBtn(d,OFF)}</div>${infoChips(d)}${ZONES.map(z=>`<div class="mz2"><div class="zl"><b>${z.l}</b><small>${z.s}</small></div>${cellHTML(d,z,OFF,today)}</div>`).join('')}</div>`}).join('')+'</div>';
     }else{
-      h='<div class="wk"><div></div>'+days.map(d=>{const dt=new Date(d+'T12:00');return `<div class="dh ${d===today?'today':''} ${OFF.has(d)?'off':''}" data-wd="${d}"><div class="dn">${dt.toLocaleDateString('fr-FR',{weekday:'short'})}</div><div class="dd">${dt.getDate()}</div>${offBtn(d,OFF)}${infoChips(d)}</div>`}).join('');
+      h='<div class="wk"><div></div>'+days.map(d=>{const dt=new Date(d+'T12:00');return `<div class="dh ${d===today?'today':''} ${offCls(d,OFF)}" data-wd="${d}"><div class="dn">${dt.toLocaleDateString('fr-FR',{weekday:'short'})}</div><div class="dd">${dt.getDate()}</div>${offBtn(d,OFF)}${infoChips(d)}</div>`}).join('');
       ZONES.forEach(z=>{h+=`<div class="zl"><b>${z.l}</b><small>${z.s}</small></div>`+days.map(d=>cellHTML(d,z,OFF,today)).join('')});
       h+='</div>';
     }
@@ -1865,23 +1883,35 @@ function renderAgenda(){
     const s=wkStart(ref),n=5,last=addD(s,n*7-1),MN=x=>x.toLocaleDateString('fr-FR',{month:'long'}).replace(/^./,c=>c.toUpperCase());
     $('agTitle').innerHTML=`${s.getMonth()===last.getMonth()?MN(s)+' '+last.getFullYear():s.getFullYear()!==last.getFullYear()?MN(s)+' '+s.getFullYear()+' – '+MN(last)+' '+last.getFullYear():MN(s)+' – '+MN(last)+' '+last.getFullYear()}<small>${s.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})} – ${last.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</small>`;
     h='<div class="mo">'+['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map(x=>`<div class="mh">${x}</div>`).join('');
-    for(let i=0;i<n*7;i++){const dt=addD(s,i),d=ymd(dt),off=OFF.has(d),seen=new Set(),list=[];let work=false;
+    for(let i=0;i<n*7;i++){const dt=addD(s,i),d=ymd(dt),off=OFF.has(d),hf=OFF.half.has(d),seen=new Set(),list=[];let work=false;
       ZONES.forEach(z=>{const c=cellData(d,z,OFF);if(c.work)work=true;c.items.forEach(e=>{if(!seen.has(e.id)){seen.add(e.id);list.push(e)}})});
       list.sort((a,b)=>(a.start||ZONES.find(z=>z.k===a.zone).from).localeCompare(b.start||ZONES.find(z=>z.k===b.zone).from));
       const tip=infosOn(d).map(x=>'ℹ︎ '+x.title).concat(list.map(e=>`${e.start?e.start.replace(':','h')+' ':''}${evLabel(e)}`)),spt=list.filter(e=>e.type==='sport'),oth=list.filter(e=>e.type!=='sport'),MAX=3;
       const rows=oth.slice(0,MAX).map(e=>`<div class="mev" style="--ec:${evColor(e)}"><span class="mic">${evIcon(e)}</span><span class="mt">${esc(evLabel(e))}</span></div>`).join('')+(oth.length>MAX?`<div class="mmore">+${oth.length-MAX}</div>`:'');
       const icons=infosOn(d).map(()=>'<span class="mic minf">ℹ︎</span>').join('')+list.map(e=>`<span class="mic ${e.type==='sport'?'sp':''}" style="--ec:${evColor(e)}">${evIcon(e)}</span>`).join('');
       const dn=dt.getDate(),mcls=[dt.getMonth()%2?'ma':'',dn===1?'m1':'',dn<=7&&i>=7?'mtop':'',dn===1&&i%7?'mleft':'',d<today?'past':''].join(' ');
-      h+=`<div class="md ${mcls} ${d===today?'today':''} ${off?'off':''}" data-day="${d}" title="${esc((off?'Congés\n':'')+(tip.join('\n')||(off?'':'Aucune activité')))}"><div class="mdh"><b>${dn}${dn===1||i===0?`<em class="mmn">${dt.toLocaleDateString('fr-FR',{month:'short'}).replace('.','')}</em>`:''}</b><span>${off?'🏖':work&&!list.length?'<em class="mwk" title="Travail">💼</em>':''}</span></div>
+      h+=`<div class="md ${mcls} ${d===today?'today':''} ${off?'off':hf?'half':''}" data-day="${d}" title="${esc((off?'Congés\n':hf?'Congés dès 14h\n':'')+(tip.join('\n')||(off||hf?'':'Aucune activité')))}"><div class="mdh"><b>${dn}${dn===1||i===0?`<em class="mmn">${dt.toLocaleDateString('fr-FR',{month:'short'}).replace('.','')}</em>`:''}</b><span>${off||hf?'🏖':work&&!list.length?'<em class="mwk" title="Travail">💼</em>':''}</span></div>
         <div class="mls">${infosOn(d).map(x=>`<div class="mev minf" data-info="${esc(x.id)}"><span class="mic">ℹ︎</span><span class="mt">${esc(x.title)}</span></div>`).join('')}${rows}</div>${spt.length?`<div class="msp">${spt.map(e=>`<span class="mic sp" style="--ec:${evColor(e)}" title="${esc(evLabel(e))}">${evIcon(e)}</span>`).join('')}</div>`:''}<div class="mics">${icons}</div></div>`}
     h+='</div>';
   }
   $('agGrid').innerHTML=h;
   if(TAB==='agenda')requestAnimationFrame(()=>liquid($('agMode')));
 }
-function toggleOff(d){const id='off-'+d;let o=DB.tasks.find(x=>x.id===id);const on=!(o&&!o.deleted);
-  if(o){o.deleted=!on;o.updated=Date.now()}else DB.tasks.push({id,kind:'off',date:d,updated:Date.now(),deleted:false});
-  vt(()=>persist());toast(on?'Jour en congés 🏖':'Congés retirés')}
+function setOff(d,v){const id='off-'+d;let o=DB.tasks.find(x=>x.id===id);const was=o&&!o.deleted?(o.half?'half':'full'):'';if(v===was)return;
+  const put=k=>{if(!o){o={id,kind:'off',date:d};DB.tasks.push(o)}o.half=k==='half';o.deleted=!k;o.updated=Date.now();vt(()=>persist())};
+  put(v);toast(v==='full'?'Jour en congés 🏖':v?'En congés dès 14h 🏖':'Congés retirés',()=>{o=DB.tasks.find(x=>x.id===id);put(was)})}
+let offFrom=null,offY=0;
+function offClose(back){const m=$('offMenu');if(!m)return;m.remove();const b=back&&offFrom&&document.querySelector(`[data-off="${offFrom}"]`);if(b)b.focus({preventScroll:true});offFrom=null}
+function offMenu(b){const d=b.dataset.off;if(offFrom===d){offClose(true);return}offClose();offFrom=d;offY=scrollY;const c=offCls(d,offDays()),m=document.createElement('div');m.id='offMenu';m.className='offmenu';m.setAttribute('role','menu');
+  m.innerHTML=[['full','Journée entière','','off'],['half','Après-midi','dès 14h','half'],...(c?[['','Retirer les congés','','']]:[])].map(([v,l,n,k])=>`<button role="menuitem" data-offset="${v}" class="${k&&k===c?'on':''} ${v?'':'rm'}">${l}${k&&k===c?'<small>✓</small>':n?`<small>${n}</small>`:''}</button>`).join('');
+  document.body.append(m);const R=b.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight,low=innerHeight-(isMobile()?96:12);
+  m.style.left=Math.max(12,Math.min(innerWidth-w-12,R.right-w))+'px';m.style.top=(R.bottom+6+h>low?Math.max(12,R.top-h-6):R.bottom+6)+'px';m.querySelector('.on,button').focus({preventScroll:true})}
+document.addEventListener('click',e=>{const o=e.target.closest('#offMenu [data-offset]');if(o){e.stopPropagation();const d=offFrom;offClose();setOff(d,o.dataset.offset);return}
+  if(offFrom&&!e.target.closest('[data-off]')){e.stopPropagation();e.preventDefault();offClose()}},true);
+document.addEventListener('keydown',e=>{const m=$('offMenu');if(!m)return;if(e.key==='Escape'){e.preventDefault();e.stopPropagation();offClose(true)}
+  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();e.stopPropagation();const l=[...m.children],i=l.indexOf(document.activeElement);l[(i+(e.key==='ArrowDown'?1:-1)+l.length)%l.length].focus()}
+  else if(e.key==='Tab')offClose(true);else if(e.key!=='Enter'&&e.key!==' ')e.stopPropagation()},true);
+addEventListener('scroll',()=>{if(offFrom&&Math.abs(scrollY-offY)>40)offClose()},{passive:true});addEventListener('resize',()=>offClose());
 function agNav(n){if(n===0)AG.ref=ymd(new Date());else{const r=new Date(AG.ref+'T12:00');AG.ref=ymd(addD(r,(AG.mode==='week'?7:28)*n))}vt(renderAgenda)}
 
 /* ===== Fenêtre d'activité ===== */
@@ -1956,7 +1986,7 @@ document.addEventListener('click',e=>{
   const am=e.target.closest('[data-agmode]');if(am){AG.mode=am.dataset.agmode;saveAG();vt(renderAgenda);return}
   const an=e.target.closest('[data-agnav]');if(an){agNav(+an.dataset.agnav);return}
   const af=e.target.closest('[data-af]');if(af){const k=af.dataset.af;if(k==='reset')AF.off=[];else AF.off=AF.off.includes(k)?AF.off.filter(x=>x!==k):[...AF.off,k];saveAG();vt(renderAgenda);return}
-  const of=e.target.closest('[data-off]');if(of){toggleOff(of.dataset.off);return}
+  const of=e.target.closest('[data-off]');if(of){offMenu(of);return}
   const md=e.target.closest('[data-day]');if(md){const d=md.dataset.day;AG.mode='week';AG.ref=d;saveAG();vt(renderAgenda);setTimeout(()=>{const el=document.querySelector(`#v-agenda [data-wd="${d}"]`);if(!el)return;if(isMobile()){window.scrollTo({top:0,behavior:'smooth'});return}
     const y=el.getBoundingClientRect().top+scrollY-(isMobile()?14:90);window.scrollTo({top:Math.max(0,y),behavior:'smooth'});el.classList.remove('wd-flash');void el.offsetWidth;el.classList.add('wd-flash')},380);return}
   const de=e.target.closest('[data-delev]');if(de){e.stopPropagation();const ev=DB.tasks.find(x=>x.id===de.dataset.delev);if(ev){touch(ev,{deleted:true});toast('Séance supprimée',()=>touch(ev,{deleted:false}))}return}
@@ -2054,12 +2084,12 @@ function taskRow(t){const today=ymd(new Date()),late=t.due<today;
    <button class="tt" data-act="edit" data-id="${t.id}">${t.star?'<span style="color:var(--o)">★ </span>':''}${esc(t.title)}</button>
    <div class="meta">${late?`<span class="tag r">${-daysTo(t.due)} j retard</span>`:''}${t.time?`<span class="tag o">${t.time}</span>`:''}${t.dur?`<span class="tag">⏱ ${fmtDur(t.dur)}</span>`:''}${t.rec?'<span class="tag rec">🔁</span>':''}${t.client?`<span class="tag who-t">🏢 ${esc(t.client)}</span>`:''}</div></div>`}
 function dayCard(d,isToday,OFF){
-  const dt=new Date(d+'T12:00'),off=OFF.has(d),cz=isToday?zoneOf(hmNow()):null;
-  const rows=ZONES.map(z=>{const {items,work}=cellData(d,z,OFF);if(!items.length&&!work&&z.k!==cz)return '';
-    return `<div class="tz ${z.k===cz?'now':''}"><div class="zl"><b>${z.l}</b><small>${z.s}</small></div><div class="chips">${work?workChip(z):''}${items.map(e=>evChip(e,e.zone!==z.k)).join('')}${!items.length&&!work?'<span class="dy-empty">Libre</span>':''}</div></div>`}).join('');
+  const dt=new Date(d+'T12:00'),off=OFF.has(d),hf=OFF.half.has(d),cz=isToday?zoneOf(hmNow()):null;
+  const rows=ZONES.map(z=>{const {items,work}=cellData(d,z,OFF);const oc=offChip(d,z,OFF);if(!items.length&&!work&&!oc&&z.k!==cz)return '';
+    return `<div class="tz ${z.k===cz?'now':''}"><div class="zl"><b>${z.l}</b><small>${z.s}</small></div><div class="chips">${work?workChip(z):''}${oc}${items.map(e=>evChip(e,e.zone!==z.k)).join('')}${!items.length&&!work&&!oc?'<span class="dy-empty">Libre</span>':''}</div></div>`}).join('');
   const ts=dayTasks(d),load=ts.reduce((a,t)=>a+(t.dur||0),0);
   return `<section class="glass dy-day ${isToday?'today':''} ${off?'off':''}">
-   <div class="dy-hd"><h2>${isToday?"Aujourd'hui":'Demain'}</h2><span>${dt.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</span><span class="badge ${off?'off':''}">${off?'🏖 Congés':isWeekday(d)?'Jour travaillé':'Week-end'}</span></div>
+   <div class="dy-hd"><h2>${isToday?"Aujourd'hui":'Demain'}</h2><span>${dt.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</span><span class="badge ${off||hf?'off':''}">${off?'🏖 Congés':hf?'🏖 Congés dès 14h':isWeekday(d)?'Jour travaillé':'Week-end'}</span></div>
    <div><div class="dy-sec">Agenda<button class="btn sm" data-addev="1" data-date="${d}" data-zone="${cz&&cz!=='matin'?cz:'soir'}">+ Activité</button></div>
      <div class="tl2" style="margin-top:8px">${rows||'<div class="dy-empty">Rien de prévu — journée libre ✨</div>'}</div></div>
    <div><div class="dy-sec">À faire <span class="meta">${ts.length} tâche${ts.length>1?'s':''}${load?' · '+fmtDur(load):''}</span></div>
@@ -2200,18 +2230,20 @@ function nhSubmit(){const q=document.getElementById('nhQ'),its=nhItems(q.value);
 function nhDay(today,ts,hm){const OFF=offDays(),fmt=t=>t.replace(/^0/,'').replace(/:00$/,'h').replace(':','h'),zf=k=>ZONES.find(z=>z.k===k).from;
   const inf=infosOn(today),infH=inf.length?`<div class="nh-inf">${inf.map(x=>`<span class="if" data-info="${esc(x.id)}">ℹ︎ ${esc(x.title)}</span>`).join('')}</div>`:'';
   if(OFF.has(today))return `<h2>Ta journée</h2>${infH}<div class="nh-sum">Jour de congé 🌴 Profite.${ts.length?` <span class="lk" data-tab="todo">${ts.length} tâche${ts.length>1?'s':''} en attente</span>`:''}</div>`;
-  const ev=evs().filter(e=>e.date===today&&shown(e)).map(e=>({e,s:e.start||zf(e.zone),en:e.end||null})),work=[];
+  const hf=OFF.half.has(today),ev=evs().filter(e=>e.date===today&&shown(e)).map(e=>({e,s:e.start||zf(e.zone),en:e.end||null})),work=[];
   ZONES.forEach(z=>{if(cellData(today,z,OFF).work)work.push(z)});
   const rows=[...ev.map(o=>({s:o.s,en:o.en,html:`<span class="nh-ic" style="--ec:${evColor(o.e)}">${evIcon(o.e)}</span><span class="lb">${esc(evLabel(o.e))}</span>`,id:o.e.id,timed:!!o.e.start,zone:o.e.zone})),
-    ...work.map(z=>({s:z.from,en:z.k==='matinee'?'12:00':'17:00',html:`<span class="nh-ic" style="--ec:#5b8def">💼</span><span class="lb">Travail</span>`,timed:true}))].sort((a,b)=>a.s.localeCompare(b.s));
-  const nEv=ev.length,first=rows[0],last=rows[rows.length-1];
-  let sum;if(!rows.length)sum='Rien à l\'agenda aujourd\'hui. Journée libre.';
-  else{const bits=[];if(work.length)bits.push('journée travaillée');if(nEv)bits.push(`${nEv} activité${nEv>1?'s':''}`);
-    sum=bits.join(' et ').replace(/^./,c=>c.toUpperCase())+(rows.length>1?`, de ${fmt(first.s)} à ${fmt(last.en||last.s)}.`:`, à ${fmt(first.s)}.`);
+    ...work.map(z=>({s:z.from,en:z.k==='matinee'?'12:00':'17:00',html:`<span class="nh-ic" style="--ec:#5b8def">💼</span><span class="lb">Travail</span>`,timed:true})),
+    ...(hf?[{s:'14:00',en:null,off:true,html:'<span class="nh-ic" style="--ec:#f7d26a">🏖</span><span class="lb">Congés</span>',timed:true}]:[])].sort((a,b)=>a.s.localeCompare(b.s));
+  const nEv=ev.length,act=rows.filter(r=>!r.off),first=act[0],last=act[act.length-1];
+  let sum;if(hf&&!act.length)sum=hm<'14:00'?'Tu es en congés dès 14h 🌴':'Tu es en congés 🌴 Profite.';
+  else if(!rows.length)sum='Rien à l\'agenda aujourd\'hui. Journée libre.';
+  else{const bits=[];if(work.length)bits.push(hf?'matinée travaillée':'journée travaillée');if(nEv)bits.push(`${nEv} activité${nEv>1?'s':''}`);
+    sum=bits.join(' et ').replace(/^./,c=>c.toUpperCase())+(act.length>1||(hf&&last.en)?`, de ${fmt(first.s)} à ${fmt(last.en||last.s)}.`:`, à ${fmt(first.s)}.`);
     const nm=r=>r.html.replace(/<span class="nh-ic"[^>]*>.*?<\/span>/,'').replace(/<[^>]+>/g,'').trim(),cur=rows.find(r=>r.s<=hm&&(r.en||r.s)>hm),nx=rows.find(r=>r.s>hm);
-    if(cur)sum+=` En ce moment : <b>${nm(cur)}</b>.`;if(nx)sum+=` Ensuite : <b>${nm(nx)}</b> à ${fmt(nx.s)}.`;if(!cur&&!nx)sum+=' Tout est passé, bonne fin de journée.'}
+    if(cur)sum+=` En ce moment : <b>${nm(cur)}</b>.`;if(nx)sum+=` Ensuite : <b>${nm(nx)}</b> à ${fmt(nx.s)}.`;if(hf&&hm>='14:00')sum+=' Tu es en congés 🌴';else if(hf&&!(nx&&nx.off))sum+=' Congés dès 14h.';else if(!cur&&!nx)sum+=' Tout est passé, bonne fin de journée.'}
   if(ts.length)sum+=` <span class="lk" data-tab="todo">${ts.length} tâche${ts.length>1?'s':''} à caser</span>`;
-  return `<h2>Ta journée</h2>${infH}<div class="nh-sum">${sum}</div>${rows.length?`<div class="nh-ag">${rows.map(r=>`<div class="r ${(r.en||r.s)<=hm?'past':''} ${r.s<=hm&&(r.en||r.s)>hm?'now':''}" ${r.id?`data-ev="${esc(r.id)}"`:''}><span class="t">${r.timed?fmt(r.s):ZONES.find(z=>z.k===r.zone).l}${r.en&&r.timed?`<small>${fmt(r.en)}</small>`:''}</span>${r.html}</div>`).join('')}</div>`:''}
+  return `<h2>Ta journée</h2>${infH}<div class="nh-sum">${sum}</div>${rows.length?`<div class="nh-ag">${rows.map(r=>`<div class="r ${!r.off&&(r.en||r.s)<=hm?'past':''} ${r.s<=hm&&(r.off||(r.en||r.s)>hm)?'now':''}" ${r.id?`data-ev="${esc(r.id)}"`:''}><span class="t">${r.timed?fmt(r.s):ZONES.find(z=>z.k===r.zone).l}${r.en&&r.timed?`<small>${fmt(r.en)}</small>`:''}</span>${r.html}</div>`).join('')}</div>`:''}
     <span class="more" data-tab="agenda">Voir l'agenda</span>`}
 /* ===== Rendu du hero ===== */
 function renderNH(){if(!document.getElementById('nhDate'))return;const now=new Date(),h=now.getHours(),today=ymd(now),name=getName();
@@ -2415,7 +2447,7 @@ const _rNH=renderNH;renderNH=function(){mxKeep($('nhThree'),()=>{_rNH();const bo
   mxQuick();mxFolds()};
 function mxFolds(){if(!$('mxfDemain'))return;const tom=ymd(addD(new Date(),1)),OFF=offDays(),ne=evs().filter(e=>e.date===tom&&shown(e)).length,nt=dayTasks(tom).length,wk=ZONES.some(z=>cellData(tom,z,OFF).work),S=lifeScore(ymd(new Date()));
   const set=(id,l,v)=>{$(id).innerHTML=`<b>${l}</b><span>${v}</span><i>›</i>`};
-  set('mxfDemain','Demain',[OFF.has(tom)?'Congés':wk?'Travail':'',ne?mxPl(ne,'activité'):'',nt?mxPl(nt,'tâche'):''].filter(Boolean).join(', ')||'Rien de prévu');
+  set('mxfDemain','Demain',[OFF.has(tom)?'Congés':wk?'Travail':'',OFF.half.has(tom)?'Congés dès 14h':'',ne?mxPl(ne,'activité'):'',nt?mxPl(nt,'tâche'):''].filter(Boolean).join(', ')||'Rien de prévu');
   set('mxfLife','Lifestyle',`${S.score} sur 100`);
   set('mxfMeteo','Météo',WX&&WX.j?`${wmo(WX.j.current.weather_code)[0]} ${Math.round(WX.j.current.temperature_2m)}° ${esc(WX.loc.name)}`:'Choisir ma ville');
   const n=DB.tasks.find(t=>t.id==='note-main'&&!t.deleted),nv=n&&(n.text||n.value||n.note||'')||($('noteText')&&$('noteText').value)||'';set('mxfNotes','Bloc-notes',esc(nv.trim().split('\n')[0].slice(0,28))||'Vide');mxApply()}
@@ -2506,9 +2538,9 @@ const agAddDate=()=>{if(AG.mode!=='week')return ymd(new Date());if(isMobile())re
 const _rA=renderAgenda;renderAgenda=function(){_rA();if(!$('agGrid'))return;if(!isMobile()){dxAgenda();return}const fb=$('mxFilt');if(fb)fb.innerHTML='Filtres'+(AF.off.length?` <b>${AF.off.length}</b>`:'');$('v-agenda').classList.toggle('mx-week',AG.mode==='week');if(AG.mode!=='week'){const a=wkStart(new Date(AG.ref+'T12:00')),b=addD(a,34),m=x=>x.toLocaleDateString('fr-FR',{month:'short'});$('agTitle').innerHTML=(a.getMonth()===b.getMonth()?m(a):m(a)+' – '+m(b)).replace(/^./,c=>c.toUpperCase())+`<small>${b.getFullYear()}</small>`;return}
   const ref=new Date(AG.ref+'T12:00'),today=ymd(new Date()),OFF=offDays(),ws=wkStart(ref),days=[...Array(7)].map((_,i)=>ymd(addD(ws,i)));
   $('agTitle').innerHTML=ref.toLocaleDateString('fr-FR',{month:'long'}).replace(/^./,c=>c.toUpperCase())+`<small>Semaine ${isoWeek(ws)}</small>`;
-  const strip=`<div class="mx-strip">${days.map((d,i)=>{const l=evs().filter(e=>e.date===d&&shown(e)),w=ZONES.some(z=>cellData(d,z,OFF).work),c=[...(w?['#8a97b3']:[]),...l.map(evColor)].slice(0,4);return `<button data-mxday="${d}" class="${d===AG.ref?'on':''} ${d===today?'today':''} ${OFF.has(d)?'off':''}" aria-label="${new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric'})}" aria-pressed="${d===AG.ref}"><small>${'LMMJVSD'[i]}</small><b>${new Date(d+'T12:00').getDate()}</b><i>${infosOn(d).length?'<u style="background:#fff"></u>':''}${c.map(x=>`<u style="background:${x}"></u>`).join('')}</i></button>`}).join('')}</div>`;
-  const day=d=>{const dt=new Date(d+'T12:00'),C=ZONES.map(z=>[z,cellData(d,z,OFF)]),full=C.filter(([,c])=>c.items.length||c.work),free=C.filter(([,c])=>!c.items.length&&!c.work);
-    return `<div class="mday ${d===today?'today':''} ${OFF.has(d)?'off':''}" data-wd="${d}"><div class="mdhd"><span class="dd">${dt.getDate()}</span><span class="dn">${dt.toLocaleDateString('fr-FR',{weekday:'long'})}${d===today?' · aujourd\'hui':''}</span>${offBtn(d,OFF)}</div>${infoChips(d)}${full.map(([z])=>`<div class="mz2"><div class="zl"><b>${z.l}</b><small>${z.s}</small></div>${cellHTML(d,z,OFF,today)}</div>`).join('')}
+  const strip=`<div class="mx-strip">${days.map((d,i)=>{const l=evs().filter(e=>e.date===d&&shown(e)),w=ZONES.some(z=>cellData(d,z,OFF).work),c=[...(w?['#8a97b3']:[]),...l.map(evColor)].slice(0,4);return `<button data-mxday="${d}" class="${d===AG.ref?'on':''} ${d===today?'today':''} ${offCls(d,OFF)}" aria-label="${new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric'})}${OFF.has(d)?', congés':OFF.half.has(d)?', congés dès 14h':''}" aria-pressed="${d===AG.ref}"><small>${'LMMJVSD'[i]}</small><b>${new Date(d+'T12:00').getDate()}</b><i>${infosOn(d).length?'<u style="background:#fff"></u>':''}${c.map(x=>`<u style="background:${x}"></u>`).join('')}</i></button>`}).join('')}</div>`;
+  const day=d=>{const dt=new Date(d+'T12:00'),C=ZONES.map(z=>[z,cellData(d,z,OFF)]),hf=z=>OFF.half.has(d)&&z.k==='aprem',full=C.filter(([z,c])=>c.items.length||c.work||hf(z)),free=C.filter(([z,c])=>!c.items.length&&!c.work&&!hf(z));
+    return `<div class="mday ${d===today?'today':''} ${offCls(d,OFF)}" data-wd="${d}"><div class="mdhd"><span class="dd">${dt.getDate()}</span><span class="dn">${dt.toLocaleDateString('fr-FR',{weekday:'long'})}${d===today?' · aujourd\'hui':''}</span>${offBtn(d,OFF)}</div>${infoChips(d)}${full.map(([z])=>`<div class="mz2"><div class="zl"><b>${z.l}</b><small>${z.s}</small></div>${cellHTML(d,z,OFF,today)}</div>`).join('')}
      ${(l=>l.length?`<div class="tk mx-tt">${l.map(taskRow).join('')}</div>`:'')(open().filter(t=>t.due===d&&t.time))}
      ${free.length?`<div class="mx-free"><span>${full.length?'Libre':'Journée libre'}</span>${free.map(([z])=>`<button data-addev="1" data-date="${d}" data-zone="${z.k}">+ ${z.l}</button>`).join('')}</div>`:''}</div>`};
   $('agGrid').innerHTML=strip+`<div class="mlist">${day(AG.ref)}${day(ymd(addD(ref,1)))}</div>`};
@@ -2573,9 +2605,9 @@ function dxAgenda(){const g=$('agGrid'),fb=$('mxFilt');if(fb)fb.innerHTML='Filtr
       :`<div class="dg-e ${o.e.start?'':'zone'} ${sh?'sh':''}" draggable="true" tabindex="0" data-ev="${esc(o.e.id)}" data-dge="${esc(o.e.id)}" style="${st};--c:${evColor(o.e)}" title="${esc(evLabel(o.e))}"><span><b>${evIcon(o.e)} ${esc(evLabel(o.e))}</b><small>${o.e.start?mxH(o.e.start)+(o.e.end?' – '+mxH(o.e.end):''):ZONES.find(z=>z.k===o.e.zone).l}</small></span></div>`};
   const lim=ymd(addD(new Date(),7)),tray=open().filter(t=>t.due<=lim&&(!t.time||t.due<today)).sort(sortT);
   const sc=g.querySelector('.dg-tray .l'),st=sc?sc.scrollTop:0;
-  g.innerHTML=`<div class="dg"><div class="dg-h"><span></span>${days.map(d=>{const dt=new Date(d+'T12:00');return `<div class="dh ${d===today?'today':''} ${OFF.has(d)?'off':''}" data-wd="${d}"><div class="dt"><span class="dn">${dt.toLocaleDateString('fr-FR',{weekday:'short'})}</span><span class="dd">${dt.getDate()}</span></div>${offBtn(d,OFF)}${infoChips(d)}</div>`}).join('')}</div>
+  g.innerHTML=`<div class="dg"><div class="dg-h"><span></span>${days.map(d=>{const dt=new Date(d+'T12:00');return `<div class="dh ${d===today?'today':''} ${offCls(d,OFF)}" data-wd="${d}"><div class="dt"><span class="dn">${dt.toLocaleDateString('fr-FR',{weekday:'short'})}</span><span class="dd">${dt.getDate()}</span></div>${offBtn(d,OFF)}${infoChips(d)}</div>`}).join('')}</div>
    <div class="dg-b" style="height:${H}px;--px:${DG.px}px"><div class="dg-t">${[...Array(DG.h1-DG.h0)].map((_,i)=>`<span style="top:${i*DG.px}px">${DG.h0+i}h</span>`).join('')}</div>
-   ${days.map((d,i)=>`<div class="dg-c ${d===today?'today':''} ${OFF.has(d)?'off':''}" data-dgd="${d}">${ZONES.filter(z=>cellData(d,z,OFF).work).map(z=>`<div class="dg-w" style="top:${y(ZT[z.k][0])}px;height:${(ZT[z.k][1]-ZT[z.k][0])/60*DG.px-2}px">Travail</div>`).join('')}${D[i].map(blk).join('')}${d===today&&hm>=DG.h0*60&&hm<=DG.h1*60?`<div class="dg-n" style="top:${y(hm)}px"></div>`:''}</div>`).join('')}</div></div>
+   ${days.map((d,i)=>`<div class="dg-c ${d===today?'today':''} ${OFF.has(d)?'off':''}" data-dgd="${d}">${OFF.half.has(d)?`<div class="dg-o" style="top:${y(840)}px">Congés</div>`:''}${ZONES.filter(z=>cellData(d,z,OFF).work).map(z=>`<div class="dg-w" style="top:${y(ZT[z.k][0])}px;height:${(ZT[z.k][1]-ZT[z.k][0])/60*DG.px-2}px">Travail</div>`).join('')}${D[i].map(blk).join('')}${d===today&&hm>=DG.h0*60&&hm<=DG.h1*60?`<div class="dg-n" style="top:${y(hm)}px"></div>`:''}</div>`).join('')}</div></div>
    <aside class="dg-tray" data-dgtray="1"><h3>À caser</h3><p>Glisse une tâche sur un créneau.</p><div class="l">${tray.map(t=>`<div class="dg-k ${t.due<today?'late':''}" draggable="true" data-dgt="${t.id}" ${t.cat?`data-cat="${t.cat}"`:''}><b>${esc(t.title)}</b><small>${dueLabel(t)[0]}${t.dur?', '+fmtDur(t.dur):''}</small></div>`).join('')||'<p>Tout est casé 🎉</p>'}</div></aside>`;
   const n=g.querySelector('.dg-tray .l');if(n)n.scrollTop=st}
 const dgAt=(c,Y)=>{const m=DG.h0*60+(Y-c.getBoundingClientRect().top)/DG.px*60;return Math.max(DG.h0*60,Math.min(DG.h1*60-15,Math.round(m/15)*15))};
