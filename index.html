@@ -1886,7 +1886,7 @@ const SPORTC='#41d69a';
 const SHADE={muscu:'#41d69a',running:'#22a877',etirement:'#8ff0c6',abdos:'#5fe0c0',foot:'#137a56',autres:'#c4f7df'};
 const SPT={muscu:{l:'Muscu',i:'🏋️',c:SPORTC},running:{l:'Running',i:'🏃',c:SPORTC},etirement:{l:'Étirement',i:'🧘',c:SPORTC},abdos:{l:'Abdos',i:'🔥',c:SPORTC},foot:{l:'Foot',i:'⚽',c:SPORTC},autres:{l:'Autres',i:'⚡',c:SPORTC}};
 const ZONES=[{k:'matin',l:'Matin',s:'avant 9h',from:'07:00'},{k:'matinee',l:'Matinée',s:'9h – 12h',from:'09:00'},{k:'midi',l:'Midi',s:'12h – 14h',from:'12:00'},{k:'aprem',l:'Après-midi',s:'14h – 17h',from:'14:00'},{k:'soir',l:'Soirée',s:'après 17h',from:'18:00'}];
-const WORKZ={matinee:'9h–12h',aprem:'14h–17h'};
+const WORKZ={}; /* plages de travail automatiques retirées : seules les activités ajoutées s'affichent */
 const wkStart=d=>{const x=sod(d);return addD(x,-((x.getDay()+6)%7))};
 const evs=()=>DB.tasks.filter(x=>x.kind==='event'&&!x.deleted);
 /* congés : journée entière, ou après-midi (half) à partir de 14h */
